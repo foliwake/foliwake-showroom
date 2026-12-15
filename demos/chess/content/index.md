@@ -1,5 +1,5 @@
 ---
-id: chess-index
+id: chess-board
 title: Every Opening
 description: Play a move and see what other people did in the same position, how often, and who won.
 template: chess

@@ -72,8 +72,9 @@ Then change, in the demo: the commands in section 4 of its guide and in its READ
      are allowed. A file over 64 MiB also needs the engine of PUBLISH.md, step 1.
    - The site on the server needs the same setting (PUBLISH.md, step 4).
    - A demo can show larger data here than in its own folder. Then `content/showroom.md` is its first page here, and
-     `index.md` the one of the demo. Each place ignores the other's page in its `mappings`. Every Opening does this, and
-     a test checks that the two pages differ in the link to the data only.
+     `index.md` the one of the demo. Each place ignores the other's page in its `mappings`. The two need different ids,
+     because a sync compares ignored pages too. Every Opening does this, and a test checks that its two pages differ in
+     the id and the link to the data only.
 2. **`content/frame/<demo>.md`**: copy `content/frame/kitchen-notes.md`; a new `id`, `path`, title and three links.
 3. **`references/demo.json`**: two lines, `<demo>` and `<demo>-guide`.
 4. **`content/index.md`**: its entry (section 5), and a picture `content/images/<demo>.png`, 1440 × 1260 pixels, of the

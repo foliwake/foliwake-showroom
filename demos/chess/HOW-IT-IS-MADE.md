@@ -171,7 +171,7 @@ In `site.yaml`, `delivery.csp: strict` makes live pages load scripts, styles and
 
 Foliwake reads the whole file when it accepts it, stores it under the hash of its bytes, and puts that address into the page. So a page always reads the file it was published with. The script takes the month from the file's name, and every other number from the file.
 
-**In the showroom** the same pages live below `/chess`, and `content/showroom.md` takes the place of `index.md`. The two differ in the link to the data only. The showroom has its own address rules for this folder, the same `files` setting, and a header with the way back. It puts `/chess` in front of every address in the link table.
+**In the showroom** the same pages live below `/chess`, and `content/showroom.md` takes the place of `index.md`. The two differ in their ids and in the link to the data. The showroom has its own address rules for this folder, the same `files` setting, and a header with the way back. It puts `/chess` in front of every address in the link table.
 
 ## 8. The page
 

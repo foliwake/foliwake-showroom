@@ -7,6 +7,7 @@ const MAX_COLUMNS = 120;
 const FROM_CREATE_FOLIWAKE = 'scripts/components.js'; // the block loader, kept as `foliwake create` wrote it
 const CODE_FOLDERS = ['components', 'scripts', 'styles', 'templates', 'tests', 'tools'];
 const DATA_LINK = /^\[.*\]\(\.\/data\/(.*\.fwix)\)$/m;
+const PAGE_ID = /^id: (.+)$/m;
 const IMPORT = /(?:from|import)\s*\(?\s*['"]([^'"]+)['"]/g;
 
 const urlOf = (path) => new URL(`../${path}`, import.meta.url);
@@ -79,10 +80,19 @@ test('the showroom allows every kind of data file that a demo needs', () => {
   }
 });
 
-test('a first page for the showroom differs from the one of the demo in its data file only', () => {
+test('a first page for the showroom differs from the one of the demo in its id and its data file only', () => {
   for (const demo of demos.filter((name) => firstPageOf(name) === 'showroom.md')) {
-    const withoutData = (page) => read(`demos/${demo}/content/${page}`).replace(DATA_LINK, '');
-    assert.equal(withoutData('showroom.md'), withoutData('index.md'), demo);
+    const common = (page) => read(`demos/${demo}/content/${page}`).replace(PAGE_ID, '').replace(DATA_LINK, '');
+    assert.equal(common('showroom.md'), common('index.md'), demo);
+  }
+});
+
+test('every page of a demo has an id of its own, the ignored ones too', () => {
+  for (const demo of demos) {
+    const folder = `demos/${demo}/content/`;
+    const pages = readdirSync(urlOf(folder)).filter((file) => file.endsWith('.md'));
+    const ids = pages.map((page) => PAGE_ID.exec(read(folder + page))?.[1]);
+    assert.equal(new Set(ids).size, pages.length, `${demo}: a sync refuses a source in which two pages share an id`);
   }
 });
 
