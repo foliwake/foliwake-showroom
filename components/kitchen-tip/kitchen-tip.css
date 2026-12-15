@@ -1,0 +1,13 @@
+@layer blocks {
+  [data-component="kitchen-tip"] {
+    max-width: 36rem;
+    margin-top: 2rem;
+    padding: 1.1rem 1.25rem;
+    border: 2px solid var(--color-accent);
+    border-radius: 1.25rem;
+    background: var(--color-surface);
+
+    & [data-field="title"] { margin-bottom: 0.25rem; }
+    & p:last-child { margin-bottom: 0; }
+  }
+}

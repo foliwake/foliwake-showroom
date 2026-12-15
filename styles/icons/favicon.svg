@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Foliwake</title>
+  <style>
+    .leaf { fill: #0b603c }
+    .stem { fill: none; stroke: #23824a; stroke-width: 2.8; stroke-linecap: round }
+    @media (prefers-color-scheme: dark) {
+      .leaf { fill: #8fd6a9 }
+      .stem { stroke: #5fb882 }
+    }
+  </style>
+  <path class="stem" d="M13.6 30.2C12.2 25.6 17.8 23 16.3 18C15 14.2 15.6 12.6 16.8 11"/>
+  <path class="leaf" d="M16.2 11.5Q23.71 12.2 26 2.5Q16.14 3.96 16.2 11.5Z"/>
+  <path class="leaf" d="M15.2 18Q12.77 10.66 2.5 12Q7.98 20.78 15.2 18Z"/>
+  <path class="leaf" d="M16.6 24Q24.22 26.75 30 17.5Q19.16 16.31 16.6 24Z"/>
+</svg>

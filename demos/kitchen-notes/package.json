@@ -1,0 +1,20 @@
+{
+  "name": "kitchen-notes",
+  "private": true,
+  "type": "module",
+  "description": "Kitchen Notes: a small cookbook in Markdown, published with Foliwake.",
+  "license": "Apache-2.0",
+  "scripts": {
+    "check": "npx @foliwake/site-check@0.14.1",
+    "check:pages": "foliwake page check",
+    "dev": "foliwake dev --watch",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "crawl": "node tools/crawl.mjs",
+    "guide": "cp HOW-IT-IS-MADE.md content/how-this-is-made.md",
+    "drawings": "sh tools/drawings.sh"
+  },
+  "engines": {
+    "node": ">=22.22"
+  },
+  "pages": 12
+}

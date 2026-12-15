@@ -1,0 +1,91 @@
+# Publishes showroom.foliwake.org from GitHub: one key and one queue. It starts by hand only.
+#
+# SWITCHED OFF: every job is skipped until the repository variable SHOWROOM_PUBLISHING_ENABLED is `true`.
+# PUBLISH.md, "After the first time", lists what it needs.
+#
+# action: content         sync one section, build the preview, wait for an approval, publish that section only
+# action: prepare-code    rebuild every page with the code of this commit in the preview; live does not change
+# action: release-code    make a reviewed preview of new code live, code and pages in one step (needs `expect`)
+name: Publish
+run-name: "${{ inputs.action }} ${{ inputs.section }}"
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        type: choice
+        options: [content, prepare-code, release-code]
+      section:
+        description: "content: `home` or the name of a folder in demos/"
+        type: string
+      expect:
+        description: "release-code: the reviewed preview, sr_…@cd_…"
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: showroom
+  cancel-in-progress: false
+env:
+  FOLIWAKE_SERVER: ${{ vars.FOLIWAKE_SERVER }}
+  FOLIWAKE_SITE: showroom
+  CLI: "@foliwake/cli@0.15.0"
+jobs:
+  preview:
+    if: inputs.action == 'content' && vars.SHOWROOM_PUBLISHING_ENABLED == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: showroom-preview
+    outputs:
+      release: ${{ steps.preview.outputs.release }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: { node-version: "22" }
+      - name: Sync the section and build the preview
+        id: preview
+        env:
+          FOLIWAKE_TOKEN: ${{ secrets.FOLIWAKE_TOKEN }}
+          SECTION: ${{ inputs.section }}
+        run: |
+          npx --yes "$CLI" source sync --site "$FOLIWAKE_SITE" --server "$FOLIWAKE_SERVER" --source "$SECTION"
+          release=$(node tools/publish.mjs preview)
+          echo "release=$release" >> "$GITHUB_OUTPUT"
+  publish:
+    needs: preview
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: showroom-live # its required reviewers look at the preview before this job starts
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with: { node-version: "22" }
+      - name: Publish the section from the reviewed preview
+        env:
+          FOLIWAKE_TOKEN: ${{ secrets.FOLIWAKE_TOKEN }}
+          SECTION: ${{ inputs.section }}
+          RELEASE: ${{ needs.preview.outputs.release }}
+        run: node tools/publish.mjs publish "$SECTION" "$RELEASE"
+  prepare-code:
+    if: inputs.action == 'prepare-code' && vars.SHOWROOM_PUBLISHING_ENABLED == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: showroom-preview
+    steps:
+      - name: Rebuild every page with this commit; the site's setting `codeRelease` must be `manual`
+        env: { FOLIWAKE_TOKEN: "${{ secrets.FOLIWAKE_TOKEN }}" }
+        run: >-
+          npx --yes "$CLI" code deploy --site "$FOLIWAKE_SITE" --server "$FOLIWAKE_SERVER"
+          --rev "$GITHUB_SHA" --sequence "$GITHUB_RUN_ID" --json
+  release-code:
+    if: inputs.action == 'release-code' && vars.SHOWROOM_PUBLISHING_ENABLED == 'true' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: showroom-live
+    steps:
+      - name: Make the reviewed code and pages live
+        env:
+          FOLIWAKE_TOKEN: ${{ secrets.FOLIWAKE_TOKEN }}
+          EXPECT: ${{ inputs.expect }}
+        run: npx --yes "$CLI" migration commit --site "$FOLIWAKE_SITE" --server "$FOLIWAKE_SERVER" --expect "$EXPECT"

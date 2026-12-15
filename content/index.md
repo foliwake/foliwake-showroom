@@ -1,0 +1,80 @@
+---
+id: home
+path: /
+title: Foliwake showroom
+description: Small sites made with Foliwake. Open them, read how they are made, and make your own copy.
+template: home
+authoring: blocks-v3
+---
+
+# Sites you can open, read and copy
+
+Every demo here is a working section of this site, with a guide that takes you from an empty folder to the same pages on a server of your own.
+
+No demo has a database or an API behind it: pages and data are prepared files in an S3-compatible bucket, published together.
+
+---
+
+:::showroom-demo
+
+![A chess board with yellow arrows for the most played first moves, and the list of replies beside it.](./images/chess.png)
+
+## Every Opening
+
+[Open Every Opening](demo:chess)
+
+- **What you see** A chess board, and how often each reply was played from the position on it.
+- **What to try** Play a few moves, then take one back and choose another reply.
+- **What it shows** A large file read in small pieces: each move reads a few kilobytes of one 31 MB file.
+- **The guide** [How Every Opening is made](demo:chess-guide)
+- **Data and licence** Games from the Lichess open database, CC0. Texts and chess pieces made for this demo, under CC0 1.0. The code is Apache-2.0.
+- **What it does not show** More than one month at a time, advice on good moves, and a file of gigabytes.
+
+:::
+
+---
+
+:::showroom-demo
+
+![The first page of Six colonies, one country: a map of Australia with its states in different colours, a button that plays the story, and below the map the word Today and a strip of years.](./images/australia.png)
+
+## Australia
+
+[Open Australia](demo:australia)
+
+- **What you see** A story in ten chapters, and a map that shows the borders of the year you are reading about, from 1788 to 1940.
+- **What to try** Press "Play the story": a voice tells it, and the text, the years, the borders and the pictures follow. Or scroll: the year in red is the year of the map.
+- **What it shows** Text, data, pictures and voice as one unit: a border, the sentence about it and its recording are published together.
+- **The guide** [How Australia is made](demo:australia-guide)
+- **Data and licence** Outlines from Natural Earth and four historical pictures, all in the public domain. Our own texts and border data are CC0 1.0, the code is Apache-2.0. The voice is made with ElevenLabs and is not for reuse.
+- **What it does not show** The borders of Aboriginal and Torres Strait Islander nations, and exact survey lines.
+
+:::
+
+---
+
+:::showroom-demo
+
+![The first page of Kitchen Notes: ten recipes with a bar for the time each one takes, and a slider set to 45 minutes.](./images/kitchen-notes.png)
+
+## Kitchen Notes
+
+[Open Kitchen Notes](demo:kitchen-notes)
+
+- **What you see** Ten recipes on one time scale, and a page for each.
+- **What to try** Move the handle to the time you have. Then open a recipe and change the servings.
+- **What it shows** The author's cycle: write Markdown, look at a preview, publish the pages you looked at.
+- **The guide** [How Kitchen Notes is made](demo:kitchen-notes-guide)
+- **Data and licence** Recipes, texts and drawings made for this demo, free to copy under CC0 1.0. The code is Apache-2.0.
+- **What it does not show** Photographs, data files, and publishing on a schedule.
+
+:::
+
+---
+
+## In the works
+
+These two are designed and not here yet.
+
+- **Quakes** The earthquakes of the last 30 days on one page, published again every day.
+- **Near me** Toilets, drinking water and camp sites around you, from OpenStreetMap.

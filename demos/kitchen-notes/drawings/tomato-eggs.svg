@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480">
+<title>Three eggs in tomato sauce</title>
+<circle cx="240" cy="240" r="222" fill="#fcfdfe" stroke="#1d3f94" stroke-width="16"/>
+<circle cx="240" cy="240" r="170" fill="none" stroke="#dbe4f1" stroke-width="4"/>
+  <circle cx="240" cy="240" r="164" fill="#c9391f"/>
+  <ellipse cx="174" cy="221" rx="20" ry="13" fill="#e2593a" transform="rotate(67 174 221)"/>
+  <ellipse cx="163" cy="163" rx="20" ry="13" fill="#e2593a" transform="rotate(12 163 163)"/>
+  <ellipse cx="248" cy="226" rx="20" ry="13" fill="#e2593a" transform="rotate(47 248 226)"/>
+  <ellipse cx="308" cy="238" rx="20" ry="13" fill="#e2593a" transform="rotate(85 308 238)"/>
+  <ellipse cx="113" cy="259" rx="20" ry="13" fill="#e2593a" transform="rotate(115 113 259)"/>
+  <ellipse cx="206" cy="342" rx="20" ry="13" fill="#e2593a" transform="rotate(6 206 342)"/>
+  <ellipse cx="326" cy="158" rx="20" ry="13" fill="#e2593a" transform="rotate(129 326 158)"/>
+  <ellipse cx="134" cy="322" rx="20" ry="13" fill="#e2593a" transform="rotate(144 134 322)"/>
+  <ellipse cx="347" cy="315" rx="20" ry="13" fill="#e2593a" transform="rotate(24 347 315)"/>
+  <ellipse cx="185" cy="119" rx="20" ry="13" fill="#e2593a" transform="rotate(167 185 119)"/>
+  <ellipse cx="369" cy="233" rx="20" ry="13" fill="#e2593a" transform="rotate(121 369 233)"/>
+  <ellipse cx="272" cy="184" rx="20" ry="13" fill="#e2593a" transform="rotate(103 272 184)"/>
+  <ellipse cx="292" cy="313" rx="20" ry="13" fill="#e2593a" transform="rotate(53 292 313)"/>
+  <ellipse cx="249" cy="358" rx="20" ry="13" fill="#e2593a" transform="rotate(54 249 358)"/>
+  <ellipse cx="231" cy="123" rx="20" ry="13" fill="#e2593a" transform="rotate(4 231 123)"/>
+  <ellipse cx="188" cy="300" rx="20" ry="13" fill="#e2593a" transform="rotate(56 188 300)"/>
+  <ellipse cx="240" cy="162" rx="56" ry="48" fill="#fffdf6" transform="rotate(-90 240 162)"/>
+  <circle cx="244" cy="160" r="22" fill="#f5b021"/>
+  <ellipse cx="308" cy="279" rx="56" ry="48" fill="#fffdf6" transform="rotate(30 308 279)"/>
+  <circle cx="312" cy="277" r="22" fill="#f5b021"/>
+  <ellipse cx="172" cy="279" rx="56" ry="48" fill="#fffdf6" transform="rotate(150 172 279)"/>
+  <circle cx="176" cy="277" r="22" fill="#f5b021"/>
+  <path d="M0 -13Q9 0 0 13Q-9 0 0 -13Z" fill="#3f7d3a" transform="translate(149 204) rotate(166)"/>
+  <path d="M0 -13Q9 0 0 13Q-9 0 0 -13Z" fill="#3f7d3a" transform="translate(284 342) rotate(92)"/>
+  <path d="M0 -13Q9 0 0 13Q-9 0 0 -13Z" fill="#3f7d3a" transform="translate(271 129) rotate(17)"/>
+  <path d="M0 -13Q9 0 0 13Q-9 0 0 -13Z" fill="#3f7d3a" transform="translate(307 283) rotate(146)"/>
+  <path d="M0 -13Q9 0 0 13Q-9 0 0 -13Z" fill="#3f7d3a" transform="translate(380 208) rotate(118)"/>
+  <path d="M0 -13Q9 0 0 13Q-9 0 0 -13Z" fill="#3f7d3a" transform="translate(223 237) rotate(11)"/>
+  <path d="M0 -13Q9 0 0 13Q-9 0 0 -13Z" fill="#3f7d3a" transform="translate(186 153) rotate(82)"/>
+  <path d="M0 -13Q9 0 0 13Q-9 0 0 -13Z" fill="#3f7d3a" transform="translate(191 352) rotate(41)"/>
+  <path d="M0 -13Q9 0 0 13Q-9 0 0 -13Z" fill="#3f7d3a" transform="translate(137 314) rotate(152)"/>
+</svg>

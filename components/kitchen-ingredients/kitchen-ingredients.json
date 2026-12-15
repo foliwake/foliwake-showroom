@@ -1,0 +1,41 @@
+{
+  "$schema": "../../.foliwake/schemas/block-1.schema.json",
+  "label": {
+    "en": "Ingredients"
+  },
+  "description": {
+    "en": "Ingredients for a number of servings; the reader can change the number."
+  },
+  "fields": [
+    {
+      "name": "title",
+      "type": "heading",
+      "level": 2,
+      "label": {
+        "en": "Title"
+      }
+    },
+    {
+      "name": "makes",
+      "type": "text",
+      "label": {
+        "en": "What the amounts make, starting with a number: 4 servings"
+      }
+    },
+    {
+      "name": "items",
+      "type": "list",
+      "label": {
+        "en": "Ingredients, each starting with its amount"
+      }
+    }
+  ],
+  "ui": {
+    "en": {
+      "fewer": "Fewer",
+      "more": "More",
+      "showOunces": "Show ounces",
+      "showGrams": "Show grams"
+    }
+  }
+}

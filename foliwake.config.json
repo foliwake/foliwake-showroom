@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "sites": [
+    {
+      "id": "showroom",
+      "code": { "root": "." },
+      "files": { "allow": ["indexed"] },
+      "sources": [
+        {
+          "id": "home",
+          "plugin": "local-markdown",
+          "owns": ["=/", "/frame"],
+          "settings": { "root": "./content" }
+        },
+        {
+          "id": "chess",
+          "plugin": "local-markdown",
+          "owns": ["/chess"],
+          "settings": { "root": "./demos/chess/content" },
+          "mappings": [
+            { "match": "nav.md", "ignore": true, "note": "the showroom has content/frame/chess.md" },
+            { "match": "footer.md", "path": "/chess/footer" },
+            {
+              "match": "index.md",
+              "path": "/chess",
+              "metadata": { "header": "/frame/chess", "footer": "/chess/footer" }
+            },
+            {
+              "match": "{page}.md",
+              "path": "/chess/{page}",
+              "metadata": { "header": "/frame/chess", "footer": "/chess/footer" }
+            }
+          ]
+        },
+        {
+          "id": "australia",
+          "plugin": "local-markdown",
+          "owns": ["/australia"],
+          "settings": { "root": "./demos/australia/content" },
+          "mappings": [
+            { "match": "nav.md", "ignore": true, "note": "the showroom has content/frame/australia.md" },
+            { "match": "footer.md", "path": "/australia/footer" },
+            {
+              "match": "index.md",
+              "path": "/australia",
+              "metadata": { "header": "/frame/australia", "footer": "/australia/footer" }
+            },
+            {
+              "match": "{page}.md",
+              "path": "/australia/{page}",
+              "metadata": { "header": "/frame/australia", "footer": "/australia/footer" }
+            }
+          ]
+        },
+        {
+          "id": "kitchen-notes",
+          "plugin": "local-markdown",
+          "owns": ["/kitchen-notes"],
+          "settings": { "root": "./demos/kitchen-notes/content" },
+          "mappings": [
+            { "match": "nav.md", "ignore": true, "note": "the showroom has content/frame/kitchen-notes.md" },
+            { "match": "footer.md", "path": "/kitchen-notes/footer" },
+            {
+              "match": "index.md",
+              "path": "/kitchen-notes",
+              "metadata": { "header": "/frame/kitchen-notes", "footer": "/kitchen-notes/footer" }
+            },
+            {
+              "match": "{page}.md",
+              "path": "/kitchen-notes/{page}",
+              "metadata": { "header": "/frame/kitchen-notes", "footer": "/kitchen-notes/footer" }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

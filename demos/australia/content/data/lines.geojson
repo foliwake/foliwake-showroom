@@ -1,0 +1,11 @@
+{"type": "FeatureCollection", "features": [
+{"type":"Feature","properties":{"text":"135° E","from":1788,"to":1825},"geometry":{"type":"LineString","coordinates":[[135,-6],[135,-48]]}},
+{"type":"Feature","properties":{"text":"129° E","from":1825,"to":1836},"geometry":{"type":"LineString","coordinates":[[129,-6],[129,-48]]}},
+{"type":"Feature","properties":{"text":"132° E","from":1836,"to":1861},"geometry":{"type":"LineString","coordinates":[[132,-6],[132,-48]]}},
+{"type":"Feature","properties":{"text":"141° E","from":1836,"to":1862},"geometry":{"type":"LineString","coordinates":[[141,-6],[141,-48]]}},
+{"type":"Feature","properties":{"text":"26° S","from":1836,"to":1851},"geometry":{"type":"LineString","coordinates":[[105,-26],[160,-26]]}},
+{"type":"Feature","properties":{"text":"29° S","from":1859,"to":1863},"geometry":{"type":"LineString","coordinates":[[105,-29],[160,-29]]}},
+{"type":"Feature","properties":{"text":"129° E","from":1861,"to":1901},"geometry":{"type":"LineString","coordinates":[[129,-6],[129,-48]]}},
+{"type":"Feature","properties":{"text":"138° E","from":1862,"to":1901},"geometry":{"type":"LineString","coordinates":[[138,-6],[138,-48]]}},
+{"type":"Feature","properties":{"text":"26° S","from":1863,"to":1901},"geometry":{"type":"LineString","coordinates":[[105,-26],[160,-26]]}}
+]}

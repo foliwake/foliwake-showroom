@@ -1,0 +1,97 @@
+// What the engine cannot know about the showroom: that the demos stay apart and the configuration agrees.
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
+import { test } from 'node:test';
+
+const MAX_COLUMNS = 120;
+const FROM_CREATE_FOLIWAKE = 'scripts/components.js'; // the block loader, kept as `foliwake create` wrote it
+const CODE_FOLDERS = ['components', 'scripts', 'styles', 'templates', 'tests', 'tools'];
+const IMPORT = /(?:from|import)\s*\(?\s*['"]([^'"]+)['"]/g;
+
+const urlOf = (path) => new URL(`../${path}`, import.meta.url);
+const read = (path) => readFileSync(urlOf(path), 'utf8');
+const readJson = (path) => JSON.parse(read(path));
+const demos = readdirSync(urlOf('demos/'), { withFileTypes: true })
+  .filter((entry) => entry.isDirectory())
+  .map((entry) => entry.name);
+
+/** The word that starts the names of a demo's blocks: the name of its one template. */
+const codeName = (demo) => readdirSync(urlOf(`demos/${demo}/templates/`))[0];
+const frameOf = (demo) => ({ header: `/frame/${demo}`, footer: `/${demo}/footer` });
+
+function codeFiles() {
+  return CODE_FOLDERS.flatMap((folder) => readdirSync(urlOf(`${folder}/`), { recursive: true })
+    .map((file) => `${folder}/${file}`))
+    .filter((file) => /\.(css|js|mjs)$/.test(file) && file !== FROM_CREATE_FOLIWAKE);
+}
+
+/** A block may import the kit, its own files and the blocks with the same first word: `kitchen-…`. */
+function isAllowedImport(file, specifier) {
+  if (specifier === '@foliwake/block-kit') return true;
+  const owner = file.split('/')[1].split('-')[0];
+  const target = new URL(specifier, `file:///${file}`).pathname;
+  return target.startsWith(`/components/${owner}-`);
+}
+
+test('a block imports nothing from another demo', () => {
+  for (const file of codeFiles().filter((name) => name.startsWith('components/') && name.endsWith('.js'))) {
+    for (const [, specifier] of read(file).matchAll(IMPORT)) {
+      assert.ok(isAllowedImport(file, specifier), `${file} imports ${specifier}`);
+    }
+  }
+});
+
+test("every file of a demo's code carries the demo's code name", () => {
+  for (const demo of demos) {
+    const name = codeName(demo);
+    const allowed = [`components/${name}-`, `templates/${name}/`, `references/${name}.json`];
+    for (const folder of ['components', 'templates', 'references']) {
+      for (const file of readdirSync(urlOf(`demos/${demo}/${folder}/`))) {
+        const path = folder === 'references' ? `${folder}/${file}` : `${folder}/${file}/`;
+        assert.ok(allowed.some((start) => path.startsWith(start)), `${demo}: ${path}`);
+      }
+    }
+  }
+});
+
+test('every demo has a source that gives its pages their place in the showroom', () => {
+  const { sources } = readJson('foliwake.config.json').sites[0];
+  assert.deepEqual(sources.map(({ id }) => id).sort(), ['home', ...demos].sort());
+  for (const demo of demos) {
+    const source = sources.find(({ id }) => id === demo);
+    assert.deepEqual(source.owns, [`/${demo}`]);
+    assert.equal(source.settings.root, `./demos/${demo}/content`);
+    const rule = source.mappings.find(({ match }) => match === 'index.md');
+    assert.deepEqual(rule, { match: 'index.md', path: `/${demo}`, metadata: frameOf(demo) });
+  }
+});
+
+test('the showroom allows every kind of data file that a demo needs', () => {
+  const { files } = readJson('foliwake.config.json').sites[0];
+  for (const demo of demos) {
+    const needed = readJson(`demos/${demo}/foliwake.config.json`).sites[0].files;
+    if (!needed) continue;
+    assert.ok(files, `${demo} has data files: the showroom needs "files"`);
+    for (const kind of needed.allow ?? []) assert.ok(files.allow?.includes(kind), `${demo} needs "${kind}"`);
+  }
+});
+
+test('the home page lists every demo, with its guide', () => {
+  const home = read('content/index.md');
+  const listed = [...home.matchAll(/^\[Open [^\]]+\]\(demo:([a-z0-9-]+)\)$/gm)].map((match) => match[1]);
+  assert.deepEqual(listed.sort(), [...demos].sort());
+  const links = readJson('references/demo.json').sets['*'];
+  for (const demo of demos) {
+    assert.equal(links[demo]?.href, `/${demo}`);
+    assert.equal(links[`${demo}-guide`]?.href, `/${demo}/how-this-is-made`);
+    assert.ok(home.includes(`(demo:${demo}-guide)`), `${demo}: no link to its guide`);
+  }
+});
+
+test(`code lines have at most ${MAX_COLUMNS} columns`, () => {
+  for (const file of codeFiles()) {
+    read(file).split('\n').forEach((line, index) => {
+      assert.ok(line.length <= MAX_COLUMNS, `${file}:${index + 1} has ${line.length} columns`);
+    });
+  }
+});

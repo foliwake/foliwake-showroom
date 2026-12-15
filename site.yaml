@@ -1,0 +1,11 @@
+version: 1
+delivery:
+  # Live pages load scripts, styles and images from their own host only. It holds for every demo.
+  csp: strict
+head:
+  icon: styles/icons/favicon.svg
+  siteName: Foliwake showroom
+chrome:
+  # The pages of a demo get a header and a footer of their own: see `mappings` in foliwake.config.json.
+  header: /frame/nav
+  footer: /frame/footer

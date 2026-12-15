@@ -1,0 +1,474 @@
+/* Washes of colour for the colonies, like a map coloured by hand. Red ink is for the lines the documents name. */
+
+@layer blocks {
+  :root {
+    --australia-sea: #b7d3d9;
+    --australia-land: #f1ead6;
+    --australia-abroad: #d3dcd0;
+    --australia-ink: #33291f;
+    --australia-halo: #f7f1e2;
+    --australia-read: #e4e6d6;
+    --australia-paper: #fbf7ec;
+    --australia-red: #a3271f;
+    --australia-nsw: #e8ab66;
+    --australia-tas: #8fb29a;
+    --australia-wa: #e7cf7c;
+    --australia-sa: #c3a5c4;
+    --australia-vic: #93acc0;
+    --australia-qld: #a9c072;
+    --australia-nt: #dd9580;
+    --australia-act: #a3271f;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --australia-sea: #12303b;
+      --australia-land: #4a463c;
+      --australia-abroad: #21414a;
+      --australia-ink: #f3e9d2;
+      --australia-halo: #10252d;
+      --australia-read: #2b5260;
+      --australia-paper: #2a2823;
+      --australia-red: #ff9c86;
+      --australia-nsw: #a5682c;
+      --australia-tas: #4f7a62;
+      --australia-wa: #8d7a35;
+      --australia-sa: #7c5f86;
+      --australia-vic: #54708a;
+      --australia-qld: #5f7c35;
+      --australia-nt: #9c5242;
+      --australia-act: #ff9c86;
+    }
+  }
+
+  [data-component="australia-map"]:has(.australia-drawing) {
+    --move: 1.1s cubic-bezier(0.3, 0, 0.2, 1);
+    --strip: 3.5rem;
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    background: var(--australia-sea);
+
+    /* The title stays for screen readers. The files are linked again below the story. */
+    & [data-field="title"] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    & [data-field="files"] { display: none; }
+  }
+
+  .australia-drawing {
+    position: absolute;
+    inset: 0;
+    padding: 0.75rem 3.25rem 4rem 0.75rem;
+
+    & svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    & path { vector-effect: non-scaling-stroke; }
+    &[data-still], &[data-still] * { transition: none !important; }
+  }
+
+  .australia-land { transition: transform var(--move); }
+  .australia-abroad { fill: var(--australia-abroad); }
+  .australia-unclaimed { fill: var(--australia-land); stroke: var(--australia-land); stroke-width: 1; }
+
+  .australia-area {
+    opacity: 0;
+    transition: opacity 0.5s;
+
+    &[data-shown] { opacity: 1; }
+  }
+
+  .australia-wash { fill: var(--wash); fill-opacity: 0.72; fill-rule: evenodd; }
+  .australia-band { fill: none; stroke: var(--wash); stroke-width: 14; stroke-linejoin: round; }
+  .australia-border { fill: none; stroke: var(--australia-ink); stroke-width: 0.9; stroke-linejoin: round; }
+  .australia-area[data-emphasized] .australia-wash { fill-opacity: 1; }
+  .australia-area[data-emphasized] .australia-border { stroke-width: 2; }
+
+  [data-id="new-south-wales"] { --wash: var(--australia-nsw); }
+  [data-id="van-diemens-land"], [data-id="tasmania"] { --wash: var(--australia-tas); }
+  [data-id="swan-river-colony"], [data-id="western-australia"] { --wash: var(--australia-wa); }
+  [data-id="south-australia"], [data-id="northern-territory-sa"] { --wash: var(--australia-sa); }
+  [data-id="victoria"] { --wash: var(--australia-vic); }
+  [data-id="queensland"] { --wash: var(--australia-qld); }
+  [data-id="northern-territory"] { --wash: var(--australia-nt); }
+  [data-id="federal-capital-territory"], [data-id="australian-capital-territory"], [data-id="jervis-bay-territory"] {
+    --wash: var(--australia-act);
+  }
+
+  /* Names. The element is a point on the map; its text hangs on it. */
+  .australia-name {
+    position: absolute;
+    top: 0;
+    left: 0;
+    visibility: hidden;
+    color: var(--australia-ink);
+    transition: transform var(--move);
+
+    &[data-shown] { visibility: visible; }
+  }
+
+  .australia-name-text { position: absolute; width: max-content; line-height: 1.05; }
+
+  /* A light edge, so that a coast or a border behind a town's name does not cross its letters. */
+  .australia-place-name .australia-name-text {
+    --edge: 0 0 2px var(--australia-halo);
+    --glow: 0 0 5px var(--australia-halo);
+    text-shadow: var(--edge), var(--edge), var(--edge), var(--glow), var(--glow);
+  }
+
+  .australia-area-name .australia-name-text {
+    max-width: 5rem;
+    translate: -50% -50%;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .australia-area-name[data-emphasized] { font-weight: 700; }
+  /* Small areas have room for their year only when they are drawn large. */
+  :is([data-id="victoria"], [data-id="tasmania"]):not([data-emphasized]) .australia-since { visibility: hidden; }
+  [data-map-enlarged] .australia-since.australia-since { display: block; visibility: inherit; }
+  .australia-since { display: none; font-weight: 400; font-variant-numeric: lining-nums; }
+
+  .australia-place-name {
+    &::before {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border: 1.5px solid var(--australia-ink);
+      border-radius: 50%;
+      translate: -50% -50%;
+      background: var(--australia-land);
+      content: "";
+    }
+
+    &[data-emphasized]::before { width: 11px; height: 11px; background: var(--australia-red); }
+
+    & .australia-name-text { display: none; font-size: 0.9375rem; }
+    &[data-emphasized] .australia-name-text { display: block; }
+    &[data-side="right"] .australia-name-text { translate: 0.6rem -50%; }
+    &[data-side="left"] .australia-name-text { translate: calc(-100% - 0.6rem) -50%; }
+    &[data-side="above"] .australia-name-text { translate: -50% calc(-100% - 0.5rem); }
+    &[data-side="below"] .australia-name-text { translate: -50% 0.5rem; }
+  }
+
+  /* The ruled lines: drawn from edge to edge when a document names them. */
+  .australia-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: var(--australia-red);
+    font-size: 0.9375rem;
+    font-variant-numeric: lining-nums;
+    transition: transform var(--move);
+
+    &::before { position: absolute; background: currentColor; transition: scale 1.1s ease-in-out; content: ""; }
+    &[data-direction="meridian"] { height: calc(100% - var(--strip)); }
+    &[data-direction="parallel"] { width: 100%; }
+    &[data-direction="meridian"]::before { width: 1px; height: 100%; scale: 1 0; transform-origin: top; }
+    &[data-direction="parallel"]::before { width: 100%; height: 1px; scale: 0 1; transform-origin: right; }
+    &[data-shown]::before { scale: 1 1; }
+  }
+
+  .australia-line-text {
+    position: absolute;
+    width: max-content;
+    opacity: 0;
+    transition: opacity 0.4s 0.5s;
+
+    [data-shown] > & { opacity: 1; }
+    [data-direction="meridian"] > & { top: 0.4rem; left: 0.35rem; }
+    [data-direction="parallel"] > & { top: 0.2rem; right: 0.75rem; }
+  }
+
+  /* The years: a scale bar with a slider over it. */
+  .australia-strip {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 0.25rem 1rem 0.5rem;
+    background: var(--australia-sea);
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    color: var(--australia-ink);
+  }
+
+  .australia-year {
+    width: 2.1em;
+    font: 600 2.25rem/1 var(--font-heading);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  .australia-year[data-words] { font-size: 1.25rem; }
+  .australia-scale { position: relative; flex: 1; }
+
+  /* Looking closer. */
+  .australia-drawing { touch-action: pan-y; user-select: none; }
+  [data-map-enlarged] .australia-drawing { cursor: grab; }
+  [data-map-enlarged] .australia-drawing:active { cursor: grabbing; }
+  [data-map-enlarged] .australia-picture[data-on-map], [data-map-enlarged] .australia-leader { visibility: hidden; }
+
+  .australia-zoom {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    display: grid;
+    color: var(--australia-ink);
+
+    & button {
+      width: 2.5rem;
+      height: 2.5rem;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      font: 500 1.625rem/1 system-ui, sans-serif;
+      cursor: pointer;
+    }
+
+    & button:hover { color: var(--australia-red); }
+    & button:disabled { visibility: hidden; }
+  }
+
+  /* The invitation on the first screen, and again at the end. */
+  .australia-play {
+    min-height: 3rem;
+    margin-bottom: 1rem;
+    padding: 0.4rem 1.4rem 0.5rem;
+    border: 0;
+    border-radius: 1.5rem;
+    background: var(--color-accent);
+    color: var(--color-page);
+    font: 600 1.25rem/1.2 var(--font-heading);
+    cursor: pointer;
+
+    &::before {
+      display: inline-block;
+      width: 0.8em;
+      height: 0.8em;
+      margin-inline-end: 0.6em;
+      background: currentColor;
+      clip-path: polygon(0 0, 100% 50%, 0 100%);
+      content: "";
+    }
+
+    &[hidden] { display: none; }
+  }
+
+  /* The voice: a circle with a triangle, or two bars while it plays. The symbol is cut out of the ink. */
+  .australia-voice {
+    display: grid;
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    place-items: center;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+
+    &[hidden] { display: none; }
+    &::before { width: 1rem; height: 1.125rem; background: currentColor; content: ""; }
+    &::before { translate: 0.125rem 0; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+    &:hover { border-color: var(--australia-red); color: var(--australia-red); }
+
+    &[data-playing]::before {
+      translate: 0 0;
+      clip-path: polygon(0 0, 34% 0, 34% 100%, 66% 100%, 66% 0, 100% 0, 100% 100%, 0 100%);
+    }
+  }
+
+  .australia-segments {
+    display: flex;
+    height: 10px;
+    margin-inline: 0.5rem;
+    border: 1px solid currentColor;
+
+    & i { flex-basis: 0; }
+    & i:nth-child(even) { background: currentColor; }
+  }
+
+  .australia-scale input {
+    position: absolute;
+    inset: 50% 0 auto;
+    width: 100%;
+    height: 2.75rem;
+    margin: 0;
+    translate: 0 -50%;
+    appearance: none;
+    background: none;
+    cursor: pointer;
+
+    &::-webkit-slider-thumb {
+      width: 1rem;
+      height: 2rem;
+      appearance: none;
+      border: 2px solid var(--australia-sea);
+      border-radius: 3px;
+      background: var(--australia-red);
+    }
+
+    &::-moz-range-thumb {
+      box-sizing: border-box;
+      width: 1rem;
+      height: 2rem;
+      border: 2px solid var(--australia-sea);
+      border-radius: 3px;
+      background: var(--australia-red);
+    }
+  }
+
+  /* One chapter at a time. The other cards keep their place in the page, for a search and for screen readers. */
+  .australia-card {
+    position: sticky;
+    top: min(var(--place), calc(var(--place) + var(--space) - var(--card)));
+    opacity: 0;
+    pointer-events: none;
+
+    &[data-shown] { opacity: 1; pointer-events: auto; transition: opacity 0.25s; }
+
+    /* There is more to read below. */
+    &[data-more]::after {
+      position: fixed;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 4.5rem;
+      background: linear-gradient(transparent, var(--australia-sea));
+      pointer-events: none;
+      content: "";
+    }
+  }
+
+  /* Under the map of a phone, a long chapter begins a little lower. Otherwise its title would move under the map with
+     the first touch, before anybody has read it. */
+  @media (max-width: 55.99rem) {
+    [data-long] > .australia-card { padding-top: 6rem; }
+  }
+
+  /* A picture: at the end of the text, or on the map in a paper mount. */
+  .australia-picture {
+    margin: 1.5rem 0 0;
+
+    & p { margin: 0.4rem 0 0; font-size: 1rem; line-height: 1.35; color: var(--color-muted); }
+
+    &[data-on-map] {
+      position: fixed;
+      width: calc(var(--width) + 12px);
+      margin: 0;
+      padding: 6px;
+      background: var(--australia-paper);
+      box-shadow: 0 1px 2px rgb(0 0 0 / 0.35), 0 6px 18px rgb(0 0 0 / 0.18);
+
+      & p { margin-top: 0.3rem; font-size: 0.875rem; line-height: 1.25; }
+    }
+  }
+
+  .australia-picture:not([data-on-map]) img { width: min(100%, 34svh * var(--ratio)); }
+
+  .australia-open {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: zoom-in;
+
+    [data-on-map] > & img { width: 100%; }
+  }
+
+  .australia-leader {
+    stroke: var(--australia-ink);
+    stroke-width: 1;
+    opacity: 0;
+
+    &[data-shown] { opacity: 1; transition: opacity 0.4s 0.8s; }
+  }
+
+  .australia-dialog {
+    max-width: min(94vw, 56rem);
+    max-height: 94vh;
+    padding: 1rem;
+    border: 0;
+    background: var(--australia-paper);
+    color: var(--color-text);
+    cursor: zoom-out;
+
+    &::backdrop { background: rgb(0 0 0 / 0.55); }
+    & img { width: auto; max-width: 100%; max-height: 75vh; margin-inline: auto; }
+    & p { margin: 0.75rem 0; font-size: 1.0625rem; text-align: center; }
+  }
+
+  .australia-close {
+    display: block;
+    min-height: 2.75rem;
+    margin-inline: auto;
+    padding: 0 1.5rem;
+    border: 1.5px solid currentColor;
+    border-radius: 1.375rem;
+    background: none;
+    font: inherit;
+    font-size: 1.0625rem;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  /* The year at which the map stands, in red ink; and the sentence that the voice is reading. */
+  ::highlight(australia-year) { color: var(--color-accent); }
+  ::highlight(australia-voice) { background-color: var(--australia-read); }
+
+  /* A word of the story that shows its place on the map. */
+  .australia-word {
+    text-decoration: underline dotted var(--color-accent) 2px;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+
+    &:hover { color: var(--color-accent); }
+  }
+
+  @media (min-width: 56rem) {
+    .australia-card[data-more]::after { right: auto; width: calc(var(--column) + var(--gutter)); }
+
+    [data-component="australia-map"]:has(.australia-drawing) { --strip: 8rem; }
+
+    .australia-drawing {
+      padding: 2rem 3.5rem 9rem calc(var(--column) + var(--gutter) + 3rem);
+
+      /* Open sea under the text, so that no coast of another country crosses the lines. */
+      &::after {
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: calc(var(--column) + var(--gutter) + 5rem);
+        background: linear-gradient(90deg, var(--australia-sea) calc(100% - 5rem), transparent);
+        content: "";
+      }
+    }
+
+    .australia-zoom { top: auto; right: 0.75rem; bottom: 8.5rem; }
+    .australia-strip { left: calc(var(--column) + var(--gutter) + 3rem); padding: 0.5rem 3.5rem 3.5rem 0; }
+    .australia-year { font-size: 3.5rem; }
+    .australia-year[data-words] { width: 3.8em; font-size: 1.9375rem; }
+    .australia-area-name .australia-name-text { max-width: 10rem; font-size: 1.375rem; }
+    .australia-since { display: block; font-size: 1.0625rem; }
+    .australia-place-name .australia-name-text { display: block; font-size: 1.0625rem; }
+  }
+
+  /* A small phone: the names share less room. */
+  @media (max-width: 56rem) and (max-height: 44rem) {
+    .australia-area-name .australia-name-text { max-width: 4rem; font-size: 0.75rem; line-height: 0.95; }
+  }
+
+  /* A small laptop: less room around the map, so that the map and its pictures stay large. */
+  @media (min-width: 56rem) and (max-height: 50rem) {
+    [data-component="australia-map"]:has(.australia-drawing) { --strip: 6rem; }
+    .australia-drawing { padding-top: 1.25rem; padding-bottom: 6.25rem; }
+    .australia-strip { padding-bottom: 1rem; }
+    .australia-year { font-size: 3rem; }
+    .australia-zoom { bottom: 6rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .australia-card, .australia-drawing *, .australia-drawing *::before { transition: none !important; }
+  }
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>A ruled line across a map</title>
+  <rect width="32" height="32" rx="6" fill="#8fbac4"/>
+  <path d="M4 20L7 14L13 11L16 8L21 8L21 12L23 6L26 12L28 18L25 25L20 24L16 20L8 23Z" fill="#e2a65f"/>
+  <path d="M15 2V30" stroke="#a3271f" stroke-width="2"/>
+</svg>

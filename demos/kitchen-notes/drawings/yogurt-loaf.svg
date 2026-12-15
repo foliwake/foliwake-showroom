@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480">
+<title>A slice of yogurt loaf</title>
+<circle cx="240" cy="240" r="222" fill="#fcfdfe" stroke="#1d3f94" stroke-width="16"/>
+<circle cx="240" cy="240" r="170" fill="none" stroke="#dbe4f1" stroke-width="4"/>
+  <path d="M96 222Q96 150 170 150H310Q384 150 384 222V300Q384 318 366 318H114Q96 318 96 300Z" fill="#b87432"/>
+  <path d="M112 226Q112 168 172 168H308Q368 168 368 226V290Q368 302 356 302H124Q112 302 112 290Z" fill="#f7dfa6"/>
+  <path d="M150 150Q240 178 330 150" stroke="#8d4f1b" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <ellipse cx="305" cy="269" rx="6" ry="3" fill="#e3bd73" transform="rotate(0 305 269)"/>
+  <ellipse cx="188" cy="195" rx="7" ry="3" fill="#e3bd73" transform="rotate(0 188 195)"/>
+  <ellipse cx="233" cy="263" rx="5" ry="3" fill="#e3bd73" transform="rotate(0 233 263)"/>
+  <ellipse cx="299" cy="220" rx="7" ry="3" fill="#e3bd73" transform="rotate(0 299 220)"/>
+  <ellipse cx="291" cy="232" rx="6" ry="3" fill="#e3bd73" transform="rotate(0 291 232)"/>
+  <ellipse cx="280" cy="212" rx="6" ry="3" fill="#e3bd73" transform="rotate(0 280 212)"/>
+  <ellipse cx="307" cy="219" rx="7" ry="3" fill="#e3bd73" transform="rotate(0 307 219)"/>
+  <ellipse cx="281" cy="271" rx="5" ry="3" fill="#e3bd73" transform="rotate(0 281 271)"/>
+  <ellipse cx="150" cy="267" rx="7" ry="3" fill="#e3bd73" transform="rotate(0 150 267)"/>
+  <ellipse cx="228" cy="203" rx="5" ry="3" fill="#e3bd73" transform="rotate(0 228 203)"/>
+  <ellipse cx="270" cy="221" rx="8" ry="3" fill="#e3bd73" transform="rotate(0 270 221)"/>
+  <ellipse cx="259" cy="213" rx="7" ry="3" fill="#e3bd73" transform="rotate(0 259 213)"/>
+  <ellipse cx="209" cy="279" rx="8" ry="3" fill="#e3bd73" transform="rotate(0 209 279)"/>
+  <ellipse cx="243" cy="253" rx="7" ry="3" fill="#e3bd73" transform="rotate(0 243 253)"/>
+  <ellipse cx="307" cy="283" rx="4" ry="3" fill="#e3bd73" transform="rotate(0 307 283)"/>
+  <ellipse cx="210" cy="249" rx="5" ry="3" fill="#e3bd73" transform="rotate(0 210 249)"/>
+  <ellipse cx="260" cy="203" rx="8" ry="3" fill="#e3bd73" transform="rotate(0 260 203)"/>
+  <ellipse cx="246" cy="206" rx="7" ry="3" fill="#e3bd73" transform="rotate(0 246 206)"/>
+  <ellipse cx="199" cy="213" rx="6" ry="3" fill="#e3bd73" transform="rotate(0 199 213)"/>
+  <ellipse cx="160" cy="214" rx="7" ry="3" fill="#e3bd73" transform="rotate(0 160 214)"/>
+  <ellipse cx="284" cy="196" rx="7" ry="3" fill="#e3bd73" transform="rotate(0 284 196)"/>
+  <ellipse cx="134" cy="225" rx="8" ry="3" fill="#e3bd73" transform="rotate(0 134 225)"/>
+  <ellipse cx="266" cy="223" rx="6" ry="3" fill="#e3bd73" transform="rotate(0 266 223)"/>
+  <ellipse cx="216" cy="206" rx="8" ry="3" fill="#e3bd73" transform="rotate(0 216 206)"/>
+  <ellipse cx="142" cy="233" rx="7" ry="3" fill="#e3bd73" transform="rotate(0 142 233)"/>
+  <ellipse cx="218" cy="283" rx="5" ry="3" fill="#e3bd73" transform="rotate(0 218 283)"/>
+  <circle cx="150" cy="280" r="4" fill="#f0bd1e"/>
+  <circle cx="210" cy="215" r="4" fill="#f0bd1e"/>
+  <circle cx="265" cy="262" r="4" fill="#f0bd1e"/>
+  <circle cx="330" cy="225" r="4" fill="#f0bd1e"/>
+  <circle cx="300" cy="200" r="4" fill="#f0bd1e"/>
+  <circle cx="180" cy="250" r="4" fill="#f0bd1e"/>
+</svg>

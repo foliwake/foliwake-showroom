@@ -1,0 +1,108 @@
+/* The look of Kitchen Notes: enamel kitchenware. By day white enamel with a cobalt rim, by night the
+   speckled blue of a camping pot. Cobalt is work, butter yellow is waiting and everything you can move. */
+
+@layer template {
+  :root {
+    --color-page: #f5f8fb;
+    --color-surface: #ffffff;
+    --color-text: #16213d;
+    --color-muted: #4a5675;
+    --color-border: #cdd7e6;
+    --color-accent: #1d3f94;
+    --color-code: #e6edf6;
+    --kitchen-work: #1d3f94;
+    --kitchen-wait: #f2c230;
+    --kitchen-speckle: transparent;
+    --font-body: Seravek, "Gill Sans Nova", Ubuntu, Calibri, "DejaVu Sans", source-sans-pro, sans-serif;
+    --font-heading: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Hiragino Maru Gothic ProN",
+      "Varela Round", Nunito, system-ui, sans-serif;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-page: #131e47;
+      --color-surface: #1c2a5c;
+      --color-text: #f1f4fb;
+      --color-muted: #bac6e6;
+      --color-border: #3b4b86;
+      --color-accent: #b4c7ff;
+      --color-code: #1c2a5c;
+      --kitchen-work: #8fadff;
+      --kitchen-wait: #ffd257;
+      --kitchen-speckle: rgb(255 255 255 / 0.13);
+    }
+  }
+
+  body {
+    font-size: 1.125rem;
+    background:
+      radial-gradient(circle at 17px 23px, var(--kitchen-speckle) 1px, transparent 1.6px) 0 0 / 61px 67px,
+      radial-gradient(circle at 41px 9px, var(--kitchen-speckle) 1.2px, transparent 1.9px) 0 0 / 83px 71px,
+      radial-gradient(circle at 29px 53px, var(--kitchen-speckle) 0.8px, transparent 1.4px) 0 0 / 47px 89px,
+      var(--color-page);
+  }
+
+  /* The rim of the plate runs along the top of every page. */
+  body > header { border-top: 6px solid #1d3f94; border-bottom: 0; }
+  body > footer { border-top-width: 2px; }
+
+  h1 { font-size: clamp(2.1rem, 1.5rem + 3vw, 3.5rem); line-height: 1.08; }
+  h2 { font-size: 1.5rem; }
+  h3 { font-size: 1.125rem; }
+  h1, h2, h3 { font-weight: 700; }
+  h1 + p { max-width: 34rem; font-size: 1.25rem; line-height: 1.5; color: var(--color-muted); }
+
+  /* The guide: one readable column. */
+  main > section { max-width: var(--text-width); }
+  main > section:has([data-component="kitchen-shelf"]) { max-width: none; }
+  main > section h2 { margin-top: 2.5rem; }
+
+  /* A recipe: the title beside its plate, then ingredients beside the method. */
+  main:has([data-component="kitchen-ingredients"]) {
+    display: grid;
+    gap: 2.5rem clamp(2rem, 6vw, 5rem);
+  }
+
+  main:has([data-component="kitchen-ingredients"]) > section { min-width: 0; max-width: none; }
+  main:has([data-component="kitchen-ingredients"]) h2 { margin-top: 0; }
+
+  section:has(> [data-component="kitchen-time"]) { display: grid; align-content: center; }
+  section:has(> [data-component="kitchen-time"]) > p:has(> img) { width: min(17rem, 70%); margin-bottom: 1.5rem; }
+
+  ol { padding: 0; list-style: none; counter-reset: step; }
+
+  ol > li {
+    position: relative;
+    max-width: 36rem;
+    margin-bottom: 1.1rem;
+    padding-inline-start: 2.75rem;
+    counter-increment: step;
+  }
+
+  ol > li::before {
+    position: absolute;
+    inset-inline-start: 0;
+    content: counter(step);
+    font: 700 1.5rem/1.15 var(--font-heading);
+    color: var(--color-accent);
+  }
+
+  @media (min-width: 52rem) {
+    main:has([data-component="kitchen-ingredients"]) { grid-template-columns: minmax(0, 19rem) minmax(0, 1fr); }
+    main > section:has(> [data-component="kitchen-time"]) { grid-column: 1 / -1; }
+
+    section:has(> [data-component="kitchen-time"]) {
+      grid-template: 1fr auto 1fr / minmax(0, 1fr) 21rem;
+      column-gap: 3rem;
+    }
+
+    section:has(> [data-component="kitchen-time"]) > * { grid-column: 1; }
+    section:has(> [data-component="kitchen-time"]) > h1 { align-self: end; }
+
+    section:has(> [data-component="kitchen-time"]) > p:has(> img) {
+      grid-area: 1 / 2 / 4 / 3;
+      width: 100%;
+      margin: 0;
+    }
+  }
+}

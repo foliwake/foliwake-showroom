@@ -1,0 +1,155 @@
+{
+  "names": {
+    "new-south-wales": {"name": "New South Wales", "labels": [[145.6, -32.3]]},
+    "van-diemens-land": {"name": "Van Diemen's Land", "labels": [[142.9, -42.3]]},
+    "tasmania": {"name": "Tasmania", "labels": [[142.9, -42.3]]},
+    "swan-river-colony": {"name": "Swan River Colony", "labels": [[122.3, -25.6]]},
+    "western-australia": {"name": "Western Australia", "labels": [[122.3, -25.6]]},
+    "south-australia": {"name": "South Australia", "labels": [[135.4, -30.1]]},
+    "victoria": {"name": "Victoria", "labels": [[143.9, -36.8]]},
+    "queensland": {"name": "Queensland", "labels": [[144.8, -23.2]]},
+    "northern-territory-sa": {"name": "Northern Territory of South Australia", "labels": [[133.5, -19.6]]},
+    "northern-territory": {"name": "Northern Territory", "labels": [[133.5, -19.6]]},
+    "federal-capital-territory": {"name": "Federal Capital Territory", "labels": []},
+    "australian-capital-territory": {"name": "Australian Capital Territory", "labels": []},
+    "jervis-bay-territory": {"name": "Jervis Bay Territory", "labels": []}
+  },
+  "areas": [
+    {
+      "id": "new-south-wales", "from": 1788, "to": 1825, "labels": [[146.2, -25.2]],
+      "land": ["NSW", "ACT", "JBT", "VIC", "TAS", "QLD south of 10.617", "NT east of 135", "SA east of 135"],
+      "source": "Governor Phillip's commission, 25 April 1787, read on 7 February 1788"
+    },
+    {
+      "id": "new-south-wales", "from": 1825, "to": 1836, "labels": [[142.6, -25.2]],
+      "land": ["NSW", "ACT", "JBT", "VIC", "QLD south of 10.617", "NT", "SA"],
+      "source": "Governor Darling's commission, 16 July 1825"
+    },
+    {
+      "id": "new-south-wales", "from": 1836, "to": 1851, "labels": [[144.6, -24.2]],
+      "land": ["NSW", "ACT", "JBT", "VIC", "QLD south of 10.617", "NT", "SA west of 132"],
+      "source": "What the letters patent of South Australia left"
+    },
+    {
+      "id": "new-south-wales", "from": 1851, "to": 1859, "labels": [[144.6, -24.2]],
+      "land": ["NSW", "ACT", "JBT", "QLD south of 10.617", "NT", "SA west of 132"],
+      "source": "Australian Constitutions Act 1850"
+    },
+    {
+      "id": "new-south-wales", "from": 1859, "to": 1861, "labels": [[145.6, -32.3], [134.6, -19.8]],
+      "land": ["NSW", "ACT", "JBT", "QLD west of 141", "NT", "SA west of 132"],
+      "source": "What the letters patent of Queensland left"
+    },
+    {
+      "id": "new-south-wales", "from": 1861, "to": 1862, "labels": [[145.6, -32.3], [134.6, -19.8]],
+      "land": ["NSW", "ACT", "JBT", "QLD west of 141", "NT"],
+      "source": "Letters patent, 10 October 1861"
+    },
+    {
+      "id": "new-south-wales", "from": 1862, "to": 1863, "labels": [[145.6, -32.3], [133.4, -19.8]],
+      "land": ["NSW", "ACT", "JBT", "NT"],
+      "source": "Letters patent, 13 March 1862"
+    },
+    {
+      "id": "new-south-wales", "from": 1863, "to": 1911,
+      "land": ["NSW", "ACT", "JBT"],
+      "source": "Letters patent, 6 July 1863"
+    },
+    {
+      "id": "new-south-wales", "from": 1911, "to": 1915,
+      "land": ["NSW", "JBT"],
+      "source": "Seat of Government Acceptance Act 1909, in force on 1 January 1911"
+    },
+    {
+      "id": "new-south-wales", "from": 1915, "to": null,
+      "land": ["NSW"],
+      "source": "Jervis Bay Territory Acceptance Act 1915"
+    },
+    {
+      "id": "van-diemens-land", "from": 1825, "to": 1856,
+      "land": ["TAS"],
+      "source": "Order in Council, 14 June 1825, proclaimed on 3 December 1825"
+    },
+    {
+      "id": "tasmania", "from": 1856, "to": null,
+      "land": ["TAS"],
+      "source": "Order in Council, 21 July 1855, in force on 1 January 1856"
+    },
+    {
+      "id": "swan-river-colony", "from": 1829, "to": 1832,
+      "land": ["WA"],
+      "source": "Fremantle's claim, 2 May 1829; Stirling's proclamation, 18 June 1829"
+    },
+    {
+      "id": "western-australia", "from": 1832, "to": null,
+      "land": ["WA"],
+      "source": "Stirling's commission as Governor, proclaimed on 6 February 1832"
+    },
+    {
+      "id": "south-australia", "from": 1836, "to": 1861, "labels": [[136.5, -30.1]],
+      "land": ["SA east of 132"],
+      "source": "Letters patent, 19 February 1836, proclaimed on 28 December 1836"
+    },
+    {
+      "id": "south-australia", "from": 1861, "to": null,
+      "land": ["SA"],
+      "source": "Letters patent, 10 October 1861"
+    },
+    {
+      "id": "victoria", "from": 1851, "to": null,
+      "land": ["VIC"],
+      "source": "Australian Constitutions Act 1850, in force on 1 July 1851"
+    },
+    {
+      "id": "queensland", "from": 1859, "to": 1862, "labels": [[145.4, -23.2]],
+      "land": ["QLD east of 141, south of 10.617"],
+      "source": "Letters patent, 6 June 1859, proclaimed on 10 December 1859"
+    },
+    {
+      "id": "queensland", "from": 1862, "to": 1879,
+      "land": ["QLD south of 10.617"],
+      "source": "Letters patent, 13 March 1862"
+    },
+    {
+      "id": "queensland", "from": 1879, "to": null,
+      "land": ["QLD"],
+      "source": "Queensland Coast Islands Act 1879"
+    },
+    {
+      "id": "northern-territory-sa", "from": 1863, "to": 1911,
+      "land": ["NT"],
+      "source": "Letters patent, 6 July 1863"
+    },
+    {
+      "id": "northern-territory", "from": 1911, "to": null,
+      "land": ["NT"],
+      "source": "Northern Territory Acceptance Act 1910, in force on 1 January 1911"
+    },
+    {
+      "id": "federal-capital-territory", "from": 1911, "to": 1938,
+      "land": ["ACT"],
+      "source": "Seat of Government Acceptance Act 1909, in force on 1 January 1911"
+    },
+    {
+      "id": "australian-capital-territory", "from": 1938, "to": null,
+      "land": ["ACT"],
+      "source": "Seat of Government (Administration) Act 1938"
+    },
+    {
+      "id": "jervis-bay-territory", "from": 1915, "to": null,
+      "land": ["JBT"],
+      "source": "Jervis Bay Territory Acceptance Act 1915"
+    }
+  ],
+  "lines": [
+    {"text": "135° E", "from": 1788, "to": 1825},
+    {"text": "129° E", "from": 1825, "to": 1836},
+    {"text": "132° E", "from": 1836, "to": 1861},
+    {"text": "141° E", "from": 1836, "to": 1862},
+    {"text": "26° S", "from": 1836, "to": 1851},
+    {"text": "29° S", "from": 1859, "to": 1863},
+    {"text": "129° E", "from": 1861, "to": 1901},
+    {"text": "138° E", "from": 1862, "to": 1901},
+    {"text": "26° S", "from": 1863, "to": 1901}
+  ]
+}

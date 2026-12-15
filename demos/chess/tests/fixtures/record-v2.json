@@ -1,0 +1,97 @@
+{
+  "format": "chess-openings/2",
+  "means": [
+    {"why": "no rated game: unknown", "rated": 0, "ratingSum": 0, "rating": 0},
+    {"why": "one rated game", "rated": 1, "ratingSum": 1500, "rating": 1500},
+    {"why": "tie, even quotient: stays", "rated": 2, "ratingSum": 3001, "rating": 1500},
+    {"why": "tie, odd quotient: goes up", "rated": 2, "ratingSum": 3003, "rating": 1502},
+    {"why": "tie below one: 0.5 is 0", "rated": 2, "ratingSum": 1, "rating": 0},
+    {"why": "tie at 1.5: goes up", "rated": 2, "ratingSum": 3, "rating": 2},
+    {"why": "tie with four games", "rated": 4, "ratingSum": 6010, "rating": 1502},
+    {"why": "just below half", "rated": 3, "ratingSum": 4501, "rating": 1500},
+    {"why": "just above half", "rated": 3, "ratingSum": 4502, "rating": 1501},
+    {"why": "sum over 32 bits", "rated": 3000000, "ratingSum": 4801500000, "rating": 1600},
+    {"why": "sum over 32 bits, one above the tie", "rated": 3000000, "ratingSum": 4801500001, "rating": 1601},
+    {"why": "largest mean", "rated": 1, "ratingSum": 65535, "rating": 65535},
+    {"why": "capped", "rated": 1, "ratingSum": 65536, "rating": 65535},
+    {"why": "capped after rounding up", "rated": 2, "ratingSum": 131071, "rating": 65535},
+    {"why": "huge tie, even quotient", "rated": 5000000000000, "ratingSum": 7502500000000000, "rating": 1500},
+    {"why": "huge, one above the tie", "rated": 5000000000000, "ratingSum": 7502500000000001, "rating": 1501},
+    {"why": "huge tie, odd quotient", "rated": 5000000000000, "ratingSum": 7507500000000000, "rating": 1502},
+    {"why": "huge, one below the tie", "rated": 5000000000000, "ratingSum": 7507499999999999, "rating": 1501},
+    {"why": "just above half, where a plain division rounds to the tie", "rated": 7000000000001,
+      "ratingSum": 7171500000001025, "rating": 1025},
+    {"why": "largest sum", "rated": 9007199254740991, "ratingSum": 9007199254740991, "rating": 1},
+    {"why": "largest rated sum, capped", "rated": 1, "ratingSum": 9007199254740991, "rating": 65535}
+  ],
+  "moveFields": ["uci", "white", "draws", "black", "rated", "ratingSum", "rating"],
+  "positions": [
+    {
+      "why": "one move, no rated game",
+      "payload": "010c070100000000",
+      "moves": [
+        ["e2e4", 1, 0, 0, 0, 0, 0]
+      ]
+    },
+    {
+      "why": "a tie of two ratings, 1500 and 1501",
+      "payload": "010c0701000102b917",
+      "moves": [
+        ["e2e4", 1, 0, 1, 2, 3001, 1500]
+      ]
+    },
+    {
+      "why": "several moves, some games unrated",
+      "payload": "030c07e8073284079d0feba3c401460501010001e80bcb060000010000",
+      "moves": [
+        ["e2e4", 1000, 50, 900, 1949, 3215851, 1650],
+        ["g1f3", 1, 1, 0, 1, 1512, 1512],
+        ["d2d4", 0, 0, 1, 0, 0, 0]
+      ]
+    },
+    {
+      "why": "castling and a promotion with capture",
+      "payload": "02840102000002bb17311e000100018407",
+      "moves": [
+        ["e1g1", 2, 0, 0, 2, 3003, 1502],
+        ["b7a8n", 0, 1, 0, 1, 900, 900]
+      ]
+    },
+    {
+      "why": "varint limits: 127, 128, 16383, 16384",
+      "payload": "0108047f8001ff7f8080018080dc0b",
+      "moves": [
+        ["a2a3", 127, 128, 16383, 16384, 24576000, 1500]
+      ]
+    },
+    {
+      "why": "counts and sums over 32 bits",
+      "payload": "01f74f808080801001008180808010d18f8080c0bb01",
+      "moves": [
+        ["h7h8q", 4294967296, 1, 0, 4294967297, 6442450946001, 1500]
+      ]
+    },
+    {
+      "why": "the largest integers",
+      "payload": "013f00ffffffffffffff0f0000ffffffffffffff0fffffffffffffff0f",
+      "moves": [
+        ["h8a1", 9007199254740991, 0, 0, 9007199254740991, 9007199254740991, 1]
+      ]
+    }
+  ],
+  "refused": [
+    {"why": "empty payload", "payload": ""},
+    {"why": "no moves", "payload": "00"},
+    {"why": "ends inside the move code", "payload": "010c"},
+    {"why": "ends inside a varint", "payload": "010c070180"},
+    {"why": "ends before the rating sum", "payload": "010c0701000000"},
+    {"why": "bytes left over", "payload": "010c07010000000000"},
+    {"why": "a varint not in its shortest form", "payload": "010c07810000000000"},
+    {"why": "promotion code 5", "payload": "010c570100000000"},
+    {"why": "more rated games than games", "payload": "010c0701000002b817"},
+    {"why": "a rating sum without rated games", "payload": "010c070100000005"},
+    {"why": "rated games without a rating sum", "payload": "010c070100000100"},
+    {"why": "a varint over 2^53 - 1", "payload": "010c07ffffffffffffff7f00000000"},
+    {"why": "a varint longer than 8 bytes", "payload": "010c07ffffffffffffffff0100000000"}
+  ]
+}

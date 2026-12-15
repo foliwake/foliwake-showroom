@@ -1,0 +1,47 @@
+{
+  "$schema": "../../.foliwake/schemas/block-1.schema.json",
+  "label": {
+    "en": "Demo"
+  },
+  "description": {
+    "en": "One demo on the home page: a picture of it and the lines every demo has."
+  },
+  "fields": [
+    {
+      "name": "picture",
+      "type": "image",
+      "label": {
+        "en": "The demo's first page"
+      }
+    },
+    {
+      "name": "title",
+      "type": "heading",
+      "level": 2,
+      "label": {
+        "en": "Name"
+      }
+    },
+    {
+      "name": "open",
+      "type": "text",
+      "label": {
+        "en": "Link to the demo"
+      }
+    },
+    {
+      "name": "lines",
+      "type": "list",
+      "minItems": 6,
+      "maxItems": 6,
+      "label": {
+        "en": "What you see, what to try, what it shows, guide, data and licence, what it does not show"
+      }
+    }
+  ],
+  "ui": {
+    "en": {
+      "more": "Licence, and what it does not show"
+    }
+  }
+}

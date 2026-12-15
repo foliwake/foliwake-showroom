@@ -1,0 +1,5 @@
+# The Python packages, the games from Lichess and the builder's intermediate files
+.venv/
+__pycache__/
+download/
+work/

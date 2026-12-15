@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480">
+<title>Two flatbreads</title>
+<circle cx="240" cy="240" r="222" fill="#fcfdfe" stroke="#1d3f94" stroke-width="16"/>
+<circle cx="240" cy="240" r="170" fill="none" stroke="#dbe4f1" stroke-width="4"/>
+  <ellipse cx="196" cy="206" rx="118" ry="92" fill="#e8c88f" transform="rotate(-25 196 206)"/>
+  <ellipse cx="196" cy="206" rx="106" ry="80" fill="#f3dcae" transform="rotate(-25 196 206)"/>
+  <ellipse cx="161" cy="168" rx="18" ry="12" fill="#b9772f" transform="rotate(38 161 168)"/>
+  <ellipse cx="146" cy="227" rx="19" ry="12" fill="#b9772f" transform="rotate(128 146 227)"/>
+  <ellipse cx="217" cy="230" rx="10" ry="8" fill="#b9772f" transform="rotate(55 217 230)"/>
+  <ellipse cx="186" cy="258" rx="16" ry="7" fill="#b9772f" transform="rotate(130 186 258)"/>
+  <ellipse cx="151" cy="190" rx="16" ry="9" fill="#b9772f" transform="rotate(11 151 190)"/>
+  <ellipse cx="165" cy="182" rx="10" ry="13" fill="#b9772f" transform="rotate(51 165 182)"/>
+  <ellipse cx="213" cy="164" rx="20" ry="10" fill="#b9772f" transform="rotate(34 213 164)"/>
+  <ellipse cx="163" cy="166" rx="16" ry="8" fill="#b9772f" transform="rotate(107 163 166)"/>
+  <ellipse cx="242" cy="194" rx="19" ry="11" fill="#b9772f" transform="rotate(81 242 194)"/>
+  <ellipse cx="288" cy="278" rx="118" ry="92" fill="#e8c88f" transform="rotate(30 288 278)"/>
+  <ellipse cx="288" cy="278" rx="106" ry="80" fill="#f3dcae" transform="rotate(30 288 278)"/>
+  <ellipse cx="322" cy="266" rx="15" ry="11" fill="#b9772f" transform="rotate(85 322 266)"/>
+  <ellipse cx="233" cy="275" rx="9" ry="11" fill="#b9772f" transform="rotate(136 233 275)"/>
+  <ellipse cx="308" cy="313" rx="15" ry="12" fill="#b9772f" transform="rotate(171 308 313)"/>
+  <ellipse cx="289" cy="259" rx="19" ry="9" fill="#b9772f" transform="rotate(23 289 259)"/>
+  <ellipse cx="329" cy="270" rx="11" ry="10" fill="#b9772f" transform="rotate(176 329 270)"/>
+  <ellipse cx="265" cy="289" rx="15" ry="10" fill="#b9772f" transform="rotate(101 265 289)"/>
+  <ellipse cx="285" cy="287" rx="17" ry="11" fill="#b9772f" transform="rotate(84 285 287)"/>
+  <ellipse cx="354" cy="293" rx="13" ry="11" fill="#b9772f" transform="rotate(132 354 293)"/>
+  <ellipse cx="222" cy="286" rx="20" ry="9" fill="#b9772f" transform="rotate(3 222 286)"/>
+</svg>

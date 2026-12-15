@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "sites": [
+    {
+      "id": "australia",
+      "code": { "root": "." },
+      "files": {},
+      "sources": [
+        {
+          "id": "content",
+          "plugin": "local-markdown",
+          "owns": ["/"],
+          "settings": { "root": "./content" },
+          "mappings": [
+            { "match": "index.md", "path": "/" },
+            { "match": "{page}.md", "path": "/{page}" }
+          ]
+        }
+      ]
+    }
+  ]
+}

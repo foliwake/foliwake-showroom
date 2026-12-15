@@ -1,0 +1,26 @@
+{
+  "$schema": "../../.foliwake/schemas/block-1.schema.json",
+  "label": {
+    "en": "Recipe shelf"
+  },
+  "description": {
+    "en": "The list of recipes, drawn on one time scale, with a slider for the time you have."
+  },
+  "fields": [
+    {
+      "name": "recipes",
+      "type": "list",
+      "label": {
+        "en": "Recipes: picture, link, hands-on and waiting minutes"
+      }
+    }
+  ],
+  "ui": {
+    "en": {
+      "question": "Time I have",
+      "minutes": "min",
+      "of": "of",
+      "fits": "recipes fit"
+    }
+  }
+}

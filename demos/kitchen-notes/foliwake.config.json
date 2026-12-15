@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "sites": [
+    {
+      "id": "kitchen",
+      "code": { "root": "." },
+      "sources": [
+        {
+          "id": "content",
+          "plugin": "local-markdown",
+          "owns": ["/"],
+          "settings": { "root": "./content" },
+          "mappings": [
+            { "match": "index.md", "path": "/" },
+            { "match": "{page}.md", "path": "/{page}" }
+          ]
+        }
+      ]
+    }
+  ]
+}

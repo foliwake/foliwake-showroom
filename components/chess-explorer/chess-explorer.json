@@ -1,0 +1,96 @@
+{
+  "$schema": "../../.foliwake/schemas/block-1.schema.json",
+  "label": {
+    "en": "Chess openings"
+  },
+  "description": {
+    "en": "A chess board that shows what people played in each position. The numbers come from one indexed file (.fwix) that the block links. The site must allow the kind: \"files\": {\"allow\": [\"indexed\"]}."
+  },
+  "fields": [
+    {
+      "name": "data",
+      "type": "text",
+      "label": {
+        "en": "Data file"
+      },
+      "help": {
+        "en": "One link to the .fwix file. The month in its name is shown: openings-2013-01.fwix."
+      }
+    },
+    {
+      "name": "title",
+      "type": "heading",
+      "level": 2,
+      "label": {
+        "en": "Title of the list of openings"
+      }
+    },
+    {
+      "name": "openings",
+      "type": "list",
+      "label": {
+        "en": "Openings"
+      },
+      "help": {
+        "en": "A name, a colon and the moves: \"Italian Game: 1. e4 e5 2. Nf3 Nc6 3. Bc4\"."
+      }
+    }
+  ],
+  "ui": {
+    "en": {
+      "board": "Chess board. Arrow keys move between squares, Enter picks a piece up and puts it down.",
+      "empty": "No game of {month} went on from here.",
+      "canMoveHere": "can move here",
+      "white": "White",
+      "draws": "Draw",
+      "black": "Black",
+      "p": "Pawn",
+      "n": "Knight",
+      "b": "Bishop",
+      "r": "Rook",
+      "q": "Queen",
+      "k": "King",
+      "to": "to",
+      "takes": "takes",
+      "castlesKingside": "Castles kingside",
+      "castlesQueenside": "Castles queenside",
+      "becomes": "becomes a",
+      "check": "check",
+      "mate": "checkmate",
+      "promotion": "The pawn becomes a",
+      "start": "The first move",
+      "after": "After {move}",
+      "hint": "Drag a piece, or choose a reply from the list.",
+      "line": "Moves so far",
+      "refused": "The link asks for {move}, which is not possible here. This is the position before it.",
+      "whiteToMove": "White to move.",
+      "blackToMove": "Black to move.",
+      "games": "{side} {count} games of {month} went on from here.",
+      "oneGame": "{side} One game of {month} went on from here.",
+      "loading": "Reading the games…",
+      "emptySquare": "empty",
+      "emptyHelp": "One month of games covers the common openings well and runs out a few moves later. Take a move back, or start from an opening below.",
+      "isMate": "Checkmate. The game is over.",
+      "isDraw": "The game is over: a draw.",
+      "offline": "No connection, so the numbers cannot be read. The board still works, and the numbers come back with the connection.",
+      "unavailable": "The server did not send the part of the file with this position.",
+      "changed": "The file of games was replaced while you were reading. Open the new one to go on.",
+      "damaged": "The file of games is damaged, so its numbers are not shown.",
+      "retry": "Read again",
+      "back": "Take back",
+      "restart": "Start over",
+      "turn": "Turn board",
+      "copy": "Copy link",
+      "copied": "Link copied",
+      "move": "Reply",
+      "played": "Played",
+      "results": "White won, draw, Black won",
+      "rating": "Mean rating",
+      "unknown": "unknown",
+      "more": "Show {n} rarer replies",
+      "holds": "The file holds {games} rated games of {month} on lichess.org: {positions} different positions.",
+      "cost": "Read so far: {read} of one {size} file, in {requests} requests.",
+      "noDatabase": "There is no database and no chess program behind this board."
+    }
+  }
+}

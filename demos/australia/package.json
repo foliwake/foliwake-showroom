@@ -1,0 +1,22 @@
+{
+  "name": "australia",
+  "private": true,
+  "type": "module",
+  "description": "Six colonies, one country: a story with a map that changes by year, published with Foliwake.",
+  "license": "Apache-2.0",
+  "scripts": {
+    "borders": "node pipeline/borders.mjs",
+    "voice": "node voice/voice.mjs",
+    "check": "npx @foliwake/site-check@0.14.1",
+    "check:pages": "foliwake page check",
+    "dev": "foliwake dev --watch",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "crawl": "node tools/crawl.mjs",
+    "walk": "node tests/browser/walk.mjs",
+    "guide": "cp HOW-IT-IS-MADE.md content/how-this-is-made.md"
+  },
+  "engines": {
+    "node": ">=22.22"
+  },
+  "pages": 2
+}

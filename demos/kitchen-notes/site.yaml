@@ -1,0 +1,11 @@
+version: 1
+delivery:
+  # Live pages load scripts, styles and images from their own host only.
+  csp: strict
+head:
+  icon: styles/icons/favicon.svg
+  themeColor: { light: "#f5f8fb", dark: "#131e47" }
+  siteName: Kitchen Notes
+chrome:
+  header: /nav
+  footer: /footer

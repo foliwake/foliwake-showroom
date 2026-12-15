@@ -1,0 +1,3 @@
+# python-chess is GPL-3.0-or-later: DATA-SOURCES.md, "Build tools".
+chess==1.11.2
+numpy==2.5.5

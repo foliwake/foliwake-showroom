@@ -1,0 +1,11 @@
+{"type": "FeatureCollection", "features": [
+{"type": "Feature", "properties": {"id": "sydney", "side": "right", "name": "Sydney", "from": 1788, "to": null}, "geometry": {"type": "Point", "coordinates": [151.209, -33.859]}},
+{"type": "Feature", "properties": {"id": "hobart", "side": "right", "name": "Hobart", "from": 1804, "to": null}, "geometry": {"type": "Point", "coordinates": [147.329, -42.883]}},
+{"type": "Feature", "properties": {"id": "brisbane", "side": "right", "name": "Brisbane", "from": 1825, "to": null}, "geometry": {"type": "Point", "coordinates": [153.025, -27.47]}},
+{"type": "Feature", "properties": {"id": "perth", "side": "left", "name": "Perth", "from": 1829, "to": null}, "geometry": {"type": "Point", "coordinates": [115.861, -31.953]}},
+{"type": "Feature", "properties": {"id": "melbourne", "side": "below", "name": "Melbourne", "from": 1835, "to": null}, "geometry": {"type": "Point", "coordinates": [144.963, -37.814]}},
+{"type": "Feature", "properties": {"id": "adelaide", "side": "left", "name": "Adelaide", "from": 1836, "to": null}, "geometry": {"type": "Point", "coordinates": [138.601, -34.929]}},
+{"type": "Feature", "properties": {"id": "darwin", "side": "above", "name": "Palmerston", "from": 1869, "to": 1911}, "geometry": {"type": "Point", "coordinates": [130.846, -12.463]}},
+{"type": "Feature", "properties": {"id": "darwin", "side": "above", "name": "Darwin", "from": 1911, "to": null}, "geometry": {"type": "Point", "coordinates": [130.846, -12.463]}},
+{"type": "Feature", "properties": {"id": "canberra", "side": "right", "name": "Canberra", "from": 1913, "to": null}, "geometry": {"type": "Point", "coordinates": [149.128, -35.293]}}
+]}

@@ -1,0 +1,60 @@
+# Instructions for an AI agent
+
+Read `HOW-IT-IS-MADE.md` first: it explains every file. This file lists the steps with the result to expect.
+Stop and report when a result is different.
+
+## Acceptance check (no account)
+
+Needs Docker, Python 3.12 or newer, `zstd`, and the downloads of section 4 of the guide.
+
+| Command | Expected |
+| --- | --- |
+| `shasum -a 256 content/data/openings-2013-01.fwix` after section 4 | `c369cd36db44…cc565a8`, the hash in the `.ptr` file beside it |
+| `npm test` | `pass 70`, `fail 0`; without `FOLIWAKE_ENGINE` 8 of them are skipped |
+| `npm run test:pipeline` | `Ran 17 tests`, `OK`; without `FOLIWAKE_ENGINE` 5 of them are skipped |
+| `npm run check` | `0 errors, 0 warnings` |
+| `foliwake dev --port 3000` (keep it running) | `content OK, no diagnostics` |
+| `node tools/crawl.mjs http://127.0.0.1:3000 2` | `2 pages, 8 addresses, 0 problems` |
+| `/#moves=e4.c5` in a browser | "Sicilian Defence", "11,434 games of January 2013" |
+
+Without the data file, `foliwake dev` still says that the content is OK, because the pointer is there. The link checker
+then says `Not checked: the data file is not here, only its pointer`, and the page says that the server did not send the
+part of the file.
+
+## Change the month
+
+1. Follow section 11 of the guide. The only line to change is the link in `content/index.md`.
+2. Keep the form of the file name, `openings-YYYY-MM.fwix`: the page reads the month from it.
+3. Do not write a number of games into a text or a script. The page takes it from the file.
+
+## Add an opening
+
+Add a line `- Name: 1. e4 e5 2. …` to the list in `content/index.md`. `npm test` plays it.
+
+## Publish on a local server
+
+This needs a `foliwake` command newer than 0.15.0; with 0.15.0, `foliwake preview` stops with
+`CONTENT_POINTER_INVALID`. Follow sections 9 and 10 of the guide. Without a terminal, the commands that ask need
+`--yes`.
+`foliwake preview` sends the files of `content/` as they are, but the code of the last commit: commit code first.
+
+## Code rules
+
+- At most 120 columns, one statement per line, small named functions. Comments give a reason, not a description.
+- A block's name starts with `chess-`, and it imports only `@foliwake/block-kit` and files of `chess-*` blocks.
+- Do not edit `components/chess-explorer/vendor/`: change `tools/vendor.mjs` and run it. `polyglot-keys.js` and
+  `tests/fixtures/zobrist.json` are written by `pipeline/make_fixtures.py`.
+- The record has two implementations, `pipeline/opening_record.py` and `components/chess-explorer/opening-record.js`.
+  Change both, and the cases in `tests/fixtures/record-v2.json`.
+- A failure of the file is a state of the page with words of its own, never an empty list.
+- Scripts, styles and data come from the site itself only.
+
+## Do not
+
+- Do not commit a `.fwix` file or a download. Git keeps them forever.
+- In the showroom's repository, do not edit the shared files here (`styles/styles.css`, `scripts/components.js`,
+  `tools/crawl.mjs`, `access.yaml`, `jsconfig.json`, `.gitignore`, `LICENSE`). Edit the ones at the top and run
+  `npm run copies` there. The same command copies the block of this folder to the top.
+- Do not edit `content/how-this-is-made.md`: edit `HOW-IT-IS-MADE.md` and run `npm run guide`.
+- Do not publish, roll back or delete on a server unless the person who asked you said so.
+- Do not commit keys, tokens or the folder `.foliwake/`.

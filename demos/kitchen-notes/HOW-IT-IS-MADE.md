@@ -1,0 +1,270 @@
+---
+id: kitchen-how-this-is-made
+title: How this is made
+description: From an empty folder to Kitchen Notes on a server of your own, then one step back.
+template: kitchen
+authoring: blocks-v3
+---
+
+# How Kitchen Notes is made
+
+Follow this guide from an empty folder, and you end with the same pages on a server on your own computer: published, changed, and taken one step back.
+
+## 1. What you get
+
+- A cookbook of ten recipes, a list of them on one time scale, and this guide: 12 pages.
+- Every page is a Markdown file. The scripts add to pages that already work without them.
+- The author's cycle: change a file, look at a preview, publish exactly what you looked at. On your own copy, one command takes the change back.
+
+What it does not do: there is no search, no form, no account for readers and no build step.
+
+## 2. What is in this folder
+
+| Path | What it is |
+| --- | --- |
+| `content/` | The pages, one Markdown file each, and their pictures. Authors work here. |
+| `components/kitchen-*/` | The four blocks: their fields, styles and scripts |
+| `templates/kitchen/` | The look of every page of this demo |
+| `references/kitchen.json` | The link table: the name of each page and its address |
+| `styles/styles.css` | The frame that all demos of the showroom share: header, footer, plain defaults |
+| `scripts/components.js` | The loader that starts the blocks, as `foliwake create` wrote it |
+| `drawings/` | The drawings as SVG. `npm run drawings` writes the pictures of `content/images/` |
+| `tools/`, `tests/` | A link checker, and checks that the parts of the folder agree |
+| `foliwake.config.json` | Where the code and the pages are, for work on your own computer |
+| `site.yaml`, `access.yaml` | Settings that travel with the code |
+
+## 3. Versions
+
+This guide was followed on 15 December 2026 with Node.js 22.23, the `foliwake` command 0.15.0 and the server image `ghcr.io/foliwake/foliwake:main` at commit `cf965e75`. You need Node.js 22.22 or newer, Git, and Docker 23 or newer with Compose 2.24 or newer. The project has no dependencies, so there is no lockfile and nothing to install for it.
+
+```sh
+npm install -g foliwake@0.15.0
+foliwake --version
+```
+
+Foliwake is an early beta: commands can change between versions.
+
+## 4. Build the sample
+
+This demo has no data and no pipeline, so the sample is the site itself. It needs no account.
+
+The demo is one folder of the showroom's repository. Download the repository (about 6 MB), copy the folder out, and make it a repository of its own, because a Foliwake server takes code from commits:
+
+```sh
+git clone --depth 1 https://github.com/foliwake/foliwake-showroom
+cp -R foliwake-showroom/demos/kitchen-notes my-kitchen
+cd my-kitchen
+git init -b main && git add . && git commit -m "Start from Kitchen Notes"
+```
+
+Now check it and look at it:
+
+```sh
+npm test                # 12 tests pass
+npm run check           # 0 errors: the server runs the same checks on the code
+foliwake dev --watch    # leave it running; it starts the engine in Docker
+```
+
+In a second terminal, in the same folder:
+
+```sh
+node tools/crawl.mjs http://127.0.0.1:3000 12
+```
+
+It follows every link and must end with `12 pages, 41 addresses, 0 problems`.
+
+## 5. Run it locally
+
+Open `http://127.0.0.1:3000/`. With the handle at 45 minutes, 5 of 10 recipes fit. Open "Red lentil soup" and press "+" four times: the soup now serves 8 and needs 500 g of lentils. "Show ounces" turns that into 17¾ oz.
+
+Change a sentence in `content/lentil-soup.md` and save: the page in the browser follows. A mistake in a page is shown in the browser with its file and line. Stop the command with Ctrl+C.
+
+## 6. The data
+
+The recipes and the drawings were made for this demo; nothing comes from another source. They are dedicated to the public domain under CC0 1.0 (`DATA-LICENSE`), so you may copy and change them without asking. The code is under Apache-2.0 (`LICENSE`).
+
+The pictures in the folder take about 300 KB. Each drawing is written out at 720 pixels for its recipe and at 216 pixels for the list.
+
+## 7. The Foliwake configuration
+
+`foliwake.config.json` names the folder of the pages and gives each file its address:
+
+```json
+"mappings": [
+  { "match": "index.md", "path": "/" },
+  { "match": "{page}.md", "path": "/{page}" }
+]
+```
+
+The files themselves do not say where they are published. That is why the same files can be a site of their own and a section of the showroom.
+
+In `site.yaml`:
+
+- `delivery.csp: strict` makes live pages load scripts, styles and images from their own host only.
+- `chrome` names the two pages that every page shows as its header and footer.
+- `head` sets the icon, the colour of the browser's bar and the name in link previews.
+
+`access.yaml` opens every page to everyone, for delivery services that ask.
+
+**Links between pages** go through the link table, because an address such as `/flatbread` is wrong inside the showroom. An author writes a name, and the table turns it into an address:
+
+```md
+Good with a [skillet flatbread](kitchen:flatbread).
+```
+
+**In the showroom** the same pages live below `/kitchen-notes`. The showroom reads this folder with rules of its own, in the `foliwake.config.json` at the top of its repository. Its copy of the link table has `/kitchen-notes` in front of every address.
+
+## 8. The page
+
+What happens when a reader opens the list of recipes:
+
+1. The server answers with finished HTML made from `content/index.md`. The list, the links and the minutes are in it.
+2. The browser loads `styles/styles.css`, then `templates/kitchen/kitchen.css`, then the styles of the blocks on this page.
+3. `scripts/components.js` finds the blocks and loads the script of each one by itself. If one script fails, the other blocks still work.
+4. `components/kitchen-shelf/kitchen-shelf.js` reads the minutes from the text, draws the bars and adds the slider. It shares `components/kitchen-time/minutes.js` with the bar on the recipe pages.
+5. On a recipe, `components/kitchen-ingredients/kitchen-ingredients.js` does the same for the amounts. The arithmetic is in `amounts.js` beside it.
+
+`components/kitchen-tip/` has no script.
+
+An author writes a block between two lines of colons. Its fields are ordinary Markdown:
+
+```md
+:::kitchen-time
+
+- 10 min hands-on
+- 25 min waiting
+- Serves 4
+
+:::
+```
+
+## 9. Preview
+
+Start a server on your computer. It asks for an e-mail address, sends no mail, and prints a link that signs you in:
+
+```sh
+foliwake docker install
+foliwake login http://localhost:8080
+```
+
+Make a site for this folder and give it the address rules of section 7. The second command is needed once, because a new site does not take them from the project file:
+
+```sh
+foliwake connect --create kitchen --repository none --server http://localhost:8080
+foliwake site set --site kitchen sources.0.mappings \
+  "$(node -p 'JSON.stringify(require("./foliwake.config.json").sites[0].sources[0].mappings)')"
+```
+
+Now build the preview:
+
+```sh
+foliwake preview
+```
+
+It is at `http://kitchen.preview.localhost:8080/`. Only people with an account on your server can open it.
+
+## 10. Production
+
+**The first publication.** The command lists what will go live and asks. There are 14 pages, because the header and the footer are pages too:
+
+```sh
+foliwake publish
+node tools/crawl.mjs http://kitchen.live.localhost:8080 12
+```
+
+The site is at `http://kitchen.live.localhost:8080/`.
+
+**An update.** Change the amount of salt in `content/yogurt-loaf.md`, then:
+
+```sh
+foliwake preview
+foliwake publish
+```
+
+The list names one page, `/yogurt-loaf`. Nothing else on the site changes.
+
+**A rollback.** One command takes back the latest change to the live site:
+
+```sh
+foliwake release rollback
+```
+
+It shows what will change and asks. Reload the page: the old amount is back. Your file still has the new one, so undo it there too, or the next publication brings it back:
+
+```sh
+git checkout content/yogurt-loaf.md
+```
+
+A rollback returns the whole site to an earlier release. On your own copy that is what you want. On a site with other sections, such as the showroom, it would take them back as well. There, the older text of a page is published again instead.
+
+**A new page with new code.** A new recipe needs a line in the link table, and the table is code. Pages and code can go live in one step. Copy `content/tomato-eggs.md` to `content/garlic-toast.md` and give it another `id` and title. Add a line for it to the list in `content/index.md` and to `references/kitchen.json`. Then commit, because the server takes code from your last commit only:
+
+```sh
+git add content references
+git commit -m "Add garlic toast"
+foliwake preview
+```
+
+The answer names the new code, `cd_…`. Use it here, and the two names that this command prints in the next one:
+
+```sh
+foliwake migration prepare cd_… --add kitchen-garlic-toast
+foliwake migration commit --expect sr_…@cd_…
+node tools/crawl.mjs http://kitchen.live.localhost:8080 13
+```
+
+`foliwake release rollback` now takes back the page and the code together. The shorter `foliwake publish --with-code` also works, but it makes two releases, first the code and then the pages, so one rollback takes back only the pages.
+
+**A deletion.** First remove the line from the list and publish that, so that no link leads nowhere. Then take the page off the live site, and delete its file:
+
+```sh
+foliwake preview
+foliwake publish
+foliwake project unpublish content/garlic-toast.md
+git rm content/garlic-toast.md
+```
+
+Remove its line from `references/kitchen.json` too. That goes live with your next code release.
+
+**A cache that was not refreshed.** This setup has no cache, so there is nothing to refresh. With a cache, a publication can succeed while the refresh fails; `foliwake operation recover --wait` tries the refresh again.
+
+## 11. Update the data
+
+There is no data set. An update is an edited page: section 10.
+
+If nothing changed, `foliwake publish` says "Nothing to publish" and makes no release.
+
+## 12. Make it yours
+
+- **Other recipes.** Replace the files in `content/` and the lines in `references/kitchen.json`. `npm test` tells you when they disagree.
+- **Another look.** Colours and fonts are at the top of `templates/kitchen/kitchen.css`.
+- **Photographs.** Put them next to the pages as JPEG, PNG or WebP; the engine makes smaller sizes. With photographs the history of your repository soon passes 512 KiB, and then the server no longer takes the code from your folder. Put the repository on GitHub or GitLab and give its address to `foliwake connect` in place of `none`.
+- **This guide.** Edit `HOW-IT-IS-MADE.md` and run `npm run guide`, which copies it to the page you are reading.
+
+When you are done, remove the server and everything on it:
+
+```sh
+foliwake docker remove --delete-data
+```
+
+## 13. Limits
+
+| Limit | Number | What would remove it |
+| --- | --- | --- |
+| Code sent from a folder without a repository address | 512 KiB of Git history | a repository address |
+| Addresses of one link table | 5,000 | links that follow the place of a section by themselves |
+| Pages of one source | 5,000 | several sources |
+| Rollback | the whole site, not one page | planned for data sets, not for pages |
+| Pictures | no SVG | nothing planned that we know of |
+
+## 14. Costs
+
+Measured on 15 December 2026 in Chromium, 1440 pixels wide, on the local server of section 9, without a cache:
+
+| Visit | Requests | Transferred |
+| --- | --- | --- |
+| The list, first visit | 20 | 130 KiB |
+| Then a recipe | 8 | 38 KiB |
+| The list again | 1 | under 1 KiB |
+
+Operations on the store were not measured yet. With the data volume of section 9 they cost nothing.

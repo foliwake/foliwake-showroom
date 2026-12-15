@@ -1,0 +1,118 @@
+# Adding a demo
+
+How a demo that was built as a repository of its own becomes a folder of this one. `demos/kitchen-notes/` is the
+example to compare with.
+
+## 1. Names
+
+| Name | Rule | Kitchen Notes | Australia | Every Opening |
+| --- | --- | --- | --- | --- |
+| Folder, also the address | `demos/<demo>/` is served at `/<demo>` | `kitchen-notes` | `australia` | `chess` |
+| Code name | starts the name of every block; also the name of the template and of the link table | `kitchen` | `australia` | `chess` |
+| Page ids | `id: <code name>-…` in the front matter | `kitchen-index` | `australia-index` | `chess-index` |
+
+## 2. The folder
+
+```text
+demos/<demo>/
+├── content/                      index.md, nav.md, footer.md, how-this-is-made.md, the other pages, their files
+├── components/<code name>-*/     the blocks
+├── templates/<code name>/        one template: the look
+├── references/<code name>.json   the link table: every page, with its address as a site at "/"
+├── tests/                        *.test.mjs, run by `npm test`
+├── foliwake.config.json, site.yaml, package.json
+├── HOW-IT-IS-MADE.md             the same 14 sections, in the same order
+├── AGENTS.md, README.md, DATA-LICENSE
+└── pipeline/, drawings/ …        what only this demo needs
+```
+
+- **No `path:` in a page.** The address comes from `mappings`, because it differs between the two places.
+- **Links between pages** are written `[text](<code name>:page)`, never as an address. Pictures and data files are
+  linked with a path relative to the page.
+- **A block imports** only `@foliwake/block-kit` and files of blocks with the same code name.
+- **`package.json`** has the scripts `check` and `test`, and `"pages"`: the number of pages the link checker must find.
+- **`content/how-this-is-made.md`** is a copy of `HOW-IT-IS-MADE.md`; a test of the demo compares them.
+- **`DATA-LICENSE`** holds the full text of CC0 1.0 for our own texts and drawings, below one sentence that names what
+  it covers. Copy it from Kitchen Notes and change that sentence. Then list every third-party item that it does not
+  cover, with its source and licence: data (OpenStreetMap, Natural Earth, Lichess), pictures and fonts. They keep their
+  own licences, and where a licence asks for a credit, the page shows it. The code is Apache-2.0.
+- **No `.github/`** in the folder: this repository has one set of checks.
+- **No large data file in Git**, now or in its history: check with `git rev-list --objects --all`. A `.fwix` file is
+  named in a `.gitignore` of the demo, and its pointer, `<file>.fwix.ptr`, is committed. `foliwake asset add` writes it.
+  The link checker then says "Not checked" where the file is missing. Without a valid pointer it fails.
+- **The shared files** (`styles/styles.css`, `scripts/components.js`, `tools/crawl.mjs`, `access.yaml`, `jsconfig.json`,
+  `.gitignore`, `LICENSE`) are written into the folder by step 4. A different version in the demo is overwritten: put
+  what the demo needs into its template, and what it ignores into a second `.gitignore` in a folder below.
+
+## 3. Bring it in
+
+Work on a clean tree. This keeps the history of the demo:
+
+```sh
+git subtree add --prefix demos/<demo> ../demo-<name> main
+git rm -r demos/<demo>/.github
+```
+
+Every commit of that history comes along, large files too. If a large file was ever committed there, copy the files
+instead and name the source commit in the commit message.
+
+Then change, in the demo: the commands in section 4 of its guide and in its README (see Kitchen Notes: clone, copy,
+`git init`), and every mention of its old repository.
+
+## 4. Connect it
+
+1. **`foliwake.config.json`**: copy the source `kitchen-notes` and replace the name in every line. Then look at `files`,
+   beside `sources`. It is one setting for the whole site:
+   - `{}` lets pages link GeoJSON and MP3 files. Australia needs that.
+   - `"allow"` adds further kinds and keeps those. Every Opening needs `{ "allow": ["indexed"] }`; write that in place
+     of `{}`, and it serves Australia too. A test compares the setting with what each demo asks for.
+   - A demo with data files needs an engine that knows `files`, and `indexed` needs `cf965e75` or later: an older engine
+     refuses the whole configuration. A page must read a `.fwix` file in parts, at most 2 MiB at a time.
+   - The site on the server needs the same setting (PUBLISH.md, step 4).
+2. **`content/frame/<demo>.md`**: copy `content/frame/kitchen-notes.md`; a new `id`, `path`, title and three links.
+3. **`references/demo.json`**: two lines, `<demo>` and `<demo>-guide`.
+4. **`content/index.md`**: its entry (section 5), and a picture `content/images/<demo>.png`, 1440 × 1260 pixels, of the
+   demo's first page. The order is Every Opening, Australia, Kitchen Notes, with `---` between two entries. The first
+   entry gets the whole width, the next two share a row; the styles see to it.
+5. **`package.json`** at the top: raise `pages` by the number of pages of the demo.
+6. Run `npm run copies`.
+
+## 5. The entry for the home page
+
+The home page lists only what is here. An entry looks like this:
+
+```md
+:::showroom-demo
+
+![What the picture shows, for people who cannot see it.](./images/quakes.png)
+
+## Quakes
+
+[Open Quakes](demo:quakes)
+
+- **What you see** …
+- **What to try** …
+- **What it shows** …
+- **The guide** [How Quakes is made](demo:quakes-guide)
+- **Data and licence** …, from …, under …. Our own texts are CC0 1.0, the code is Apache-2.0.
+- **What it does not show** …
+
+:::
+```
+
+All six lines are required, in this order. The page folds the last two away until a reader opens them. Say nothing about
+speed, size or use that was not measured.
+
+## 6. Check
+
+```sh
+npm run check:all
+```
+
+It must end without an error. It checks the copies, the names, the sources and the home page entry. Then, for the
+showroom and for every demo as a site at "/", it runs the tests, starts the site and follows every link. `FOLIWAKE`
+names another command than `foliwake`, and `PORT` another port than 3000. Every Opening needs an engine from `cf965e75`
+on.
+
+Also look at it: the first page and the guide at 390 and 1440 pixels, light and dark, in both places. Then copy the
+folder out as its guide says, and follow the guide there.

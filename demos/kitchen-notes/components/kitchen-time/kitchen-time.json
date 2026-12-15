@@ -1,0 +1,17 @@
+{
+  "$schema": "../../.foliwake/schemas/block-1.schema.json",
+  "label": {
+    "en": "Time and servings"
+  },
+  "fields": [
+    {
+      "name": "facts",
+      "type": "list",
+      "minItems": 2,
+      "maxItems": 3,
+      "label": {
+        "en": "Hands-on minutes, waiting minutes, what it makes"
+      }
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+/* The look of the story: a surveyor's sheet. Sea over the whole page, land in washes of colour, ink for the text and
+   red ink for the ruled lines. One typeface, EB Garamond (SIL Open Font License 1.1, fonts/eb-garamond.LICENSE.txt). */
+
+@font-face {
+  font-family: "EB Garamond";
+  src: url("./fonts/eb-garamond-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+@layer template {
+  :root {
+    --color-page: #b7d3d9;
+    --color-surface: #c8dfe3;
+    --color-text: #16272d;
+    --color-muted: #34494f;
+    --color-border: #83a8b1;
+    --color-accent: #7d1a14;
+    --color-code: #c8dfe3;
+    --font-body: "EB Garamond", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --column: 27rem;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-page: #12303b;
+      --color-surface: #1b3e4a;
+      --color-text: #f0ebdd;
+      --color-muted: #b9c9cb;
+      --color-border: #3f6370;
+      --color-accent: #ffb59c;
+      --color-code: #1b3e4a;
+    }
+  }
+
+  body { font-size: 1.25rem; line-height: 1.5; }
+  h1, h2, h3 { font-weight: 600; letter-spacing: -0.01em; }
+  h1 { font-size: clamp(2.6rem, 1.8rem + 3vw, 4rem); line-height: 1; }
+  h2 { font-size: 2rem; line-height: 1.1; }
+  h3 { font-size: 1.375rem; }
+  main > section { max-width: var(--text-width); }
+  main > section + section { margin-top: 2.5rem; }
+  main > section > h2:not(:first-child) { margin-top: 2.5rem; }
+
+  /* A picture and the line about it. */
+  [data-section] p:has(> img:only-child) { margin: 1.75rem 0 0.5rem; }
+  [data-section] p:has(> img:only-child) + p { font-size: 1rem; line-height: 1.4; color: var(--color-muted); }
+
+  /* The table of the documents. */
+  table { font-size: 1.0625rem; }
+  th { font-weight: 600; }
+  td:first-child { font-variant-numeric: lining-nums; }
+
+  body > header { position: relative; z-index: 3; }
+
+  /* From here on: only while the map works. Without it the page is a plain column of text and pictures. */
+  main:has(.australia-drawing) {
+    --map: 42svh;
+    --place: calc(var(--map) + 1rem);
+    --space: calc(100svh - var(--place) - 0.5rem);
+    --step: 38svh;
+    display: flex;
+    flex-direction: column;
+    max-width: none;
+    padding: 0;
+    font-size: 1.125rem;
+
+    & > section { flex: none; margin: 0; padding-inline: var(--gutter); }
+
+    & > [data-section-style="map"] {
+      position: sticky;
+      z-index: 1;
+      top: 0;
+      order: -1;
+      width: 100%;
+      max-width: none;
+      height: var(--map);
+      padding: 0;
+      border-bottom: 1px solid var(--color-border);
+      background: var(--color-page);
+    }
+
+    /* The button of the map plays the recordings. Without scripts these links do. */
+    & p:has(> a[data-file="audio"]:only-child) { display: none; }
+
+    /* A chapter: its card (components/australia-map/cards.js) and the way to scroll until the next one. It begins
+       where the card before it stands, so that one takes the place of the other. */
+    & > [data-section-style="opening"],
+    & > [data-section-style="chapter"] {
+      --way: calc(var(--step) * var(--steps, 1));
+      height: calc(max(var(--card, 0px), var(--space)) + var(--way));
+      margin-bottom: calc(-1 * var(--space));
+      scroll-margin: var(--place) 0 var(--space);
+      pointer-events: none;
+    }
+
+    /* In a long one the line being read must not run ahead of the text in sight. */
+    & > [data-long] { --way: min(var(--space), var(--step) * var(--steps, 1)); }
+
+    & > [data-section-style="chapter"]:has(+ [data-section-style="sources"]) { margin-bottom: 0; }
+
+    & > [data-section-style="sources"] {
+      z-index: 2;
+      width: 100%;
+      max-width: none;
+      padding: 3rem max(var(--gutter), (100% - var(--page-width)) / 2) 4rem;
+      border-top: 1px solid var(--color-border);
+      background: var(--color-page);
+      font-size: 1.25rem;
+    }
+
+    & > [data-section-style="sources"] > p { max-width: var(--text-width); }
+  }
+
+  /* Wide screens: the map fills the window, and the story stands on the sea on its left. */
+  @media (min-width: 56rem) {
+    main:has(.australia-drawing) {
+      --map: 100vh;
+      --place: clamp(3.5rem, 9vh, 7rem);
+      --space: calc(100vh - var(--place) - 1.5rem);
+      --step: 42vh;
+      font-size: 1.25rem;
+
+      /* It begins behind the header, so that the first screen shows all of it. */
+      & > [data-section-style="map"] { margin-block: -2.8rem calc(2.8rem - 100vh); border: 0; }
+
+      & > [data-section-style="opening"],
+      & > [data-section-style="chapter"] {
+        z-index: 2;
+        width: calc(var(--column) + var(--gutter));
+        padding-inline: var(--gutter) 0;
+      }
+    }
+  }
+
+  /* A small laptop: smaller letters, so that most chapters stay whole. */
+  @media (min-width: 56rem) and (max-height: 50rem) {
+    main:has(.australia-drawing) { --place: 3.25rem; font-size: 1.125rem; }
+  }
+}

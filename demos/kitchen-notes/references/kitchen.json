@@ -1,0 +1,21 @@
+{
+  "schema": "foliwake-references/1",
+  "render": "term",
+  "pattern": "^[a-z][a-z0-9-]*$",
+  "sets": {
+    "*": {
+      "index": {"label": {"en": "Kitchen Notes"}, "href": "/"},
+      "flatbread": {"label": {"en": "Skillet flatbread"}, "href": "/flatbread"},
+      "tomato-eggs": {"label": {"en": "Tomato eggs"}, "href": "/tomato-eggs"},
+      "cucumber-salad": {"label": {"en": "Cucumber and dill salad"}, "href": "/cucumber-salad"},
+      "chickpea-pan": {"label": {"en": "Chickpea and spinach pan"}, "href": "/chickpea-pan"},
+      "lemon-rice": {"label": {"en": "Lemon rice"}, "href": "/lemon-rice"},
+      "lentil-soup": {"label": {"en": "Red lentil soup"}, "href": "/lentil-soup"},
+      "roast-carrots": {"label": {"en": "Roast carrots with cumin"}, "href": "/roast-carrots"},
+      "potato-omelette": {"label": {"en": "Potato and onion omelette"}, "href": "/potato-omelette"},
+      "baked-apples": {"label": {"en": "Baked apples with oats"}, "href": "/baked-apples"},
+      "yogurt-loaf": {"label": {"en": "Yogurt loaf"}, "href": "/yogurt-loaf"},
+      "how-this-is-made": {"label": {"en": "How this is made"}, "href": "/how-this-is-made"}
+    }
+  }
+}

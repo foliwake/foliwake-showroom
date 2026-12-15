@@ -1,0 +1,49 @@
+/* The look of Every Opening: a club's demonstration board. Teal squares, aubergine for the black pieces and for the
+   text, and marigold for the one thing to look at: where the games went. */
+
+@layer template {
+  :root {
+    --color-page: #eeecf5;
+    --color-surface: #fbfaff;
+    --color-text: #241a33;
+    --color-muted: #574b69;
+    --color-border: #cbc4db;
+    --color-accent: #6b2a86;
+    --color-code: #e1dcec;
+    --chess-light: #dce9e4;
+    --chess-dark: #73a19c;
+    --chess-arrow: #f2a516;
+    --chess-white: #fffdf7;
+    --chess-black: #2c1c3d;
+    --chess-draw: #a3bfba;
+    --font-body: "Avenir Next", Avenir, "Segoe UI", "Noto Sans", Cantarell, sans-serif;
+    --font-heading: Rockwell, "Rockwell Nova", "Roboto Slab", "Sitka Heading", "DejaVu Serif", serif;
+    --page-width: 74rem;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-page: #1d1428;
+      --color-surface: #2a1e39;
+      --color-text: #f1ecf8;
+      --color-muted: #bdb1ce;
+      --color-border: #4a3a5f;
+      --color-accent: #f5bd55;
+      --color-code: #2a1e39;
+      --chess-light: #bdd2cc;
+      --chess-dark: #578680;
+    }
+  }
+
+  main { padding-top: clamp(1.25rem, 3vw, 2.25rem); }
+  h1, h2, h3 { font-weight: 700; }
+  h1 { margin-bottom: 0.4rem; font-size: clamp(1.75rem, 1.3rem + 2vw, 2.75rem); line-height: 1.1; }
+  h1 + p { max-width: 40rem; margin-bottom: 1.5rem; font-size: 1.125rem; color: var(--color-muted); }
+  h2 { font-size: 1.5rem; }
+  h3 { font-size: 1.125rem; }
+
+  main > section { max-width: var(--text-width); }
+  main > section:has([data-component="chess-explorer"]) { max-width: none; }
+  main > section + section { margin-top: 3rem; }
+  main > section h2 { margin-top: 2.5rem; }
+}

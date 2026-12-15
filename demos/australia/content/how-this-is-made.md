@@ -1,0 +1,356 @@
+---
+id: australia-how-this-is-made
+title: How this is made
+description: From an empty folder to the story on a server of your own, then one border corrected, published and taken back.
+template: australia
+authoring: blocks-v3
+---
+
+# How Six colonies, one country is made
+
+Follow this guide from an empty folder, and you end with the same story on a server on your own computer. You correct a border and the sentence about it, publish both together, and take both back with one command.
+
+## 1. What you get
+
+- One story of ten chapters, and this guide: 2 pages.
+- A map beside the story. It always stands at the year that the text tells, and a slider shows any other year. You can look closer and move it.
+- One chapter at a time, whole, with its picture on the map. On a phone the picture stands at the end of the text.
+- A voice that tells the whole story like a film: the sentence being read is marked, and the page, the years and the borders follow. Nothing plays, and nothing of it is loaded, before you press "Play the story".
+- The borders as GeoJSON files, built from one table that names the document behind each border.
+
+What it does not do: it loads no map tiles and no map library. It shows no borders of Aboriginal and Torres Strait Islander nations, because that needs other sources and the consent of their communities.
+
+## 2. What is in this folder
+
+| Path | What it is |
+| --- | --- |
+| `content/` | The pages, their pictures, the recordings in `content/audio/`, and in `content/data/` the files that the map loads. Authors work here. |
+| `pipeline/borders.json` | The table of the borders: years, parts, documents. Authors work here too. |
+| `pipeline/*.mjs` | The scripts that build the files in `content/data/` from the table |
+| `voice/` | What the voice reads: the rules for years, dates and degrees, and a script that says what to record |
+| `pipeline/outlines/` | The outlines of today's states, from Natural Earth: the input of the scripts |
+| `components/australia-map/` | The block of the map: its fields, styles and scripts |
+| `templates/australia/` | The look of every page of this demo, and its typeface |
+| `references/australia.json` | The link table: pages with their addresses, and the names of the map |
+| `styles/styles.css` | The frame that all demos of the showroom share: header, footer, plain defaults |
+| `scripts/components.js` | The loader that starts the blocks, as `foliwake create` wrote it |
+| `tools/`, `tests/` | A link checker, and checks of the borders, the story, the voice and the folder |
+| `tests/browser/` | A walk through the story in a real browser, at six sizes of the window |
+| `foliwake.config.json` | Where the code and the pages are, for work on your own computer |
+| `site.yaml`, `access.yaml` | Settings that travel with the code |
+
+## 3. Versions
+
+This guide was followed on 15 December 2026 with Node.js 22.23, the `foliwake` command 0.15.0 and a server image built from engine commit `cf965e75`. The command must be 0.15.0 or newer: older ones do not send data files. If `foliwake dev` says `unknown key "files"`, your image of the server is too old: `docker pull ghcr.io/foliwake/foliwake:main`. You need Node.js 22.22 or newer, Git, and Docker 23 or newer with Compose 2.24 or newer. The project has no dependencies, so there is no lockfile and nothing to install for it.
+
+```sh
+npm install -g foliwake@0.15.0
+foliwake --version
+```
+
+Foliwake is an early beta: commands can change between versions.
+
+## 4. Build the sample
+
+It needs no account. The demo is one folder of the showroom's repository. Download the repository (about 6 MB), copy the folder out without the recordings of the voice, and make it a repository of its own, because a Foliwake server takes code from commits:
+
+```sh
+git clone --depth 1 https://github.com/foliwake/foliwake-showroom
+cp -R foliwake-showroom/demos/australia my-australia
+cd my-australia
+rm -r content/audio template.json && npm run voice -- --save
+git init -b main && git add . && git commit -m "Start from Six colonies, one country"
+```
+
+The recordings are not free to reuse (`DATA-LICENSE`). The line with `voice` takes the links to them out of the page. The story works without them, and no button for a voice is shown. Section 6 says how to add your own.
+
+With a `foliwake` command newer than 0.15.0, one line will do all this: `npx foliwake create my-australia --template australia`.
+
+Build the borders. The input is in the folder, so this needs no network:
+
+```sh
+npm run borders         # writes colonies.geojson (275 KB) and lines.geojson (1 KB)
+git status --short      # prints nothing: the same input gives the same files
+```
+
+Now check the folder and look at the pages:
+
+```sh
+npm test                # 28 tests pass
+npm run check           # 0 errors: the server runs the same checks on the code
+foliwake dev --watch    # leave it running; it starts the engine in Docker
+```
+
+In a second terminal, in the same folder:
+
+```sh
+node tools/crawl.mjs http://127.0.0.1:3000 2
+```
+
+It follows every link and must end with `2 pages, 16 addresses, 0 problems`.
+
+## 5. Run it locally
+
+Open `http://127.0.0.1:3000/`. The map shows the states of today. Scroll to "1859–1862: Queensland moves west" and go on slowly: "1861" turns red in the text, and South Australia grows to the west; then "1862", and Queensland does. The space bar goes from one year to the next. Press the underlined word "Tasmania" in the chapter before: the map goes to 1856, the first year of that name.
+
+Change a sentence in `content/index.md` and save: the page in the browser follows. A mistake in a page is shown in the browser with its file and line. Stop the command with Ctrl+C.
+
+With Chrome installed, you can let it walk through the whole story:
+
+```sh
+npm run walk -- http://127.0.0.1:3000/
+```
+
+At every position one chapter must be in sight, the map must stand at the year that is marked in it, and no picture may cover a border, a name or a button. It must end with `0 problems`.
+
+## 6. The data
+
+**The source.** The outlines come from [Natural Earth](https://www.naturalearthdata.com) 5.1.1, 1:10m states and provinces, which is in the public domain. `DATA-LICENSE` lists the licence of every picture and file.
+
+**Step 1, rarely needed: the outlines.** `sh pipeline/outlines.sh` downloads Natural Earth (14 MB), checks its SHA-256, and takes today's states and the countries around Australia out of it. It leaves out details smaller than about 2 km and islands smaller than about 12 km². A border that two states share is simplified once, so they still fit together. The results are `pipeline/outlines/states.json` (54 KB) and `content/data/neighbours.geojson` (33 KB), and both are in the repository.
+
+**Step 2: the borders.** `npm run borders` reads the table. One row of it:
+
+```json
+{
+  "id": "south-australia", "from": 1836, "to": 1861, "labels": [[136.5, -30.1]],
+  "land": ["SA east of 132"],
+  "source": "Letters patent, 19 February 1836, proclaimed on 28 December 1836"
+}
+```
+
+It says: from 1836 up to 1861, South Australia was the part of today's state that lies east of 132° E. `pipeline/regions.mjs` cuts the states along such lines and joins the parts. The result is `content/data/colonies.geojson`, one shape for each row.
+
+**What is approximate.** Where a border was a river or a range, today's border stands in for it. The map shows each year as it ended. `npm test` checks that from 1829 on the colonies of every year cover the whole continent, without gaps and overlaps. It cannot check that a date is right: for that, each row names its document, and the page links them.
+
+`content/data/places.geojson`, the towns, is written by hand.
+
+**The voice.** The text of the page is the transcript: what is spoken is what is written, and only the way of saying it is settled elsewhere. `voice/spoken.mjs` holds these rules: "141° E" is "one hundred and forty-one degrees east", "26 January 1788" is "the twenty-sixth of January seventeen eighty-eight". Pictures and the lines about them are not read.
+
+To add a voice of your own, read the text yourself or use a speech service:
+
+1. `npm run voice` prints the text for each chapter, its number of characters and the file to write, for example `content/audio/queensland.mp3`.
+2. Record the chapters. You need not do all of them: a chapter without a recording is passed over.
+3. Make the files small. Speech needs one channel and 48 kbit/s, about 350 KB for a minute:
+
+   ```sh
+   ffmpeg -i queensland-original.mp3 -map_metadata -1 -ac 1 -b:a 48k content/audio/queensland.mp3
+   ```
+
+4. `npm run voice -- --save` puts a link to each recording into its chapter and writes a small record beside it: a hash of the text that was read.
+5. Optional: `npm run voice -- --measure` finds out when each sentence begins and notes it in the record and in the chapter (`voice-starts`). It needs [whisper.cpp](https://github.com/ggml-org/whisper.cpp) with its model `large-v3-turbo`, and nothing leaves your computer. Without it the page estimates the times from the length of the sentences, so the mark in the text and the years can be some seconds early or late.
+
+   ```sh
+   WHISPER_MODEL=~/models/ggml-large-v3-turbo.bin npm run voice -- --measure
+   ```
+
+When the text of a chapter changes later, `npm test` fails and names the chapter, and `foliwake dev` shows a warning. Then record it again, and run `--save` and `--measure` again.
+
+Recordings are large for Git: ten of them are 3.4 MB, and a server takes at most 512 KiB of history from a folder without a repository address (section 13). On your own computer, keep them out of Git, with a file `content/audio/.gitignore` that says `*.mp3`. `foliwake preview` sends the files of the folder, committed or not. Keep the originals in a safe place.
+
+## 7. The Foliwake configuration
+
+`foliwake.config.json` names the folder of the pages and gives each file its address:
+
+```json
+"files": {},
+"mappings": [
+  { "match": "index.md", "path": "/" },
+  { "match": "{page}.md", "path": "/{page}" }
+]
+```
+
+`"files": {}` allows GeoJSON and MP3 files. Without it, a link to such a file is an error.
+
+The files themselves do not say where they are published. That is why the same files can be a site of their own and a section of the showroom.
+
+In `site.yaml`:
+
+- `delivery.csp: strict` makes live pages load scripts, styles, images and data from their own host only.
+- `chrome` names the two pages that every page shows as its header and footer.
+- `head` sets the icon, the colour of the browser's bar and the name in link previews.
+
+`access.yaml` opens every page to everyone, for delivery services that ask.
+
+**Links** go through the link table, because an address such as `/how-this-is-made` is wrong inside the showroom. An entry with an address is a link to a page. An entry without one is a name on the map, and the map's script makes it a button:
+
+```md
+[Queensland](australia:queensland) was proclaimed on 10 December 1859.
+```
+
+**In the showroom** the same pages live below `/australia`. The showroom reads this folder with rules of its own, in the `foliwake.config.json` at the top of its repository. Its copy of the link table has `/australia` in front of every address.
+
+## 8. The page
+
+What happens when a reader opens the story:
+
+1. The server answers with finished HTML made from `content/index.md`. The text, the pictures, the table of documents and links to the data files and the recordings are in it.
+2. The browser loads `styles/styles.css`, then `templates/australia/australia.css`, then the styles of the map.
+3. `scripts/components.js` finds the map's block and loads its script. If that fails, the page stays a column of text and pictures.
+4. `components/australia-map/australia-map.js` loads the four data files through the links in the block (`files.js`). It finds them by name, because a published file has another address.
+5. `drawing.js` draws everything once as one SVG, with the names and the ruled lines over it. `projection.js` turns degrees into pixels, and `zoom.js` lets the reader look closer.
+6. `story.js` reads the chapters: their sentences, years, places and pictures. `cards.js` shows one of them at a time, in one place. `reading.js` answers what is being read: the chapter, the sentence and so the year. Everything else follows this answer: the drawing switches areas on and off, `pictures.js` lays the picture on the map, `marks.js` marks the year in the text, and `paging.js` makes the space bar go to the next year.
+7. `strip.js` is the slider. It also tells a screen reader the year and the colonies of that year.
+
+8. `voice.js` plays the recordings one after another, and `follow.js` moves the page so that the sentence being read is in sight. When the reader moves the page, it is left alone until the voice arrives at the same place; in another chapter, the voice comes to the reader.
+
+An author sets a chapter in the lines at its beginning:
+
+```md
+:::section-metadata
+
+id: queensland
+style: chapter
+years: 1859, 1861, 1862
+show: queensland, brisbane
+picture: 149.6, -10.2, 162, -21.5
+
+:::
+```
+
+- `years` are the years that the text tells, in its order. You write only the numbers: the page finds each one in the text, and the map changes at the beginning of that sentence. `npm test` fails when a year is not in the text, and when a border changes in a year that no chapter tells.
+- `show` makes areas and towns stand out. With `extent` the map moves closer.
+- `picture` is the piece of sea in which the picture of the chapter lies on a wide screen: west, north, east, south. With `picture-place: sydney` a thin line leads from it to that town.
+
+## 9. Preview
+
+Start a server on your computer. It asks for an e-mail address, sends no mail, and prints a link that signs you in:
+
+```sh
+foliwake docker install
+foliwake login http://localhost:8080
+```
+
+Make a site for this folder, then give it the address rules and the permission for data files of section 7. These two commands are needed once, because a new site does not take them from the project file:
+
+```sh
+foliwake connect --create australia --repository none --server http://localhost:8080
+foliwake site set --site australia sources.0.mappings \
+  "$(node -p 'JSON.stringify(require("./foliwake.config.json").sites[0].sources[0].mappings)')"
+foliwake site set --site australia files '{}'
+```
+
+Now build the preview:
+
+```sh
+foliwake preview
+```
+
+It is at `http://australia.preview.localhost:8080/`. Only people with an account on your server can open it.
+
+## 10. Production
+
+**The first publication.** The command lists what will go live and asks. There are 4 pages, because the header and the footer are pages too:
+
+```sh
+foliwake publish
+node tools/crawl.mjs http://australia.live.localhost:8080 2
+```
+
+The site is at `http://australia.live.localhost:8080/`.
+
+**An update** is section 11: there a border and its sentence change together.
+
+**A rollback.** One command takes back the latest change to the live site, with its text, its data, its pictures and its voice:
+
+```sh
+foliwake release rollback
+```
+
+It shows what will change and asks. A rollback returns the whole site to an earlier release. On your own copy that is what you want. On a site with other sections, such as the showroom, it would take them back as well. There, the older text and data are published again instead.
+
+**New code.** Scripts, styles, templates and the link table are code. The server takes code from your last commit only, so commit it first. After a change of a colour, for example:
+
+```sh
+git commit -am "Another colour for Victoria"
+foliwake preview
+foliwake publish --with-code
+```
+
+This makes two releases, first the code and then the pages.
+
+**A deletion.** To take this guide off the live site, first remove its line from `content/nav.md` and publish that, so that no link leads nowhere. Then:
+
+```sh
+foliwake project unpublish content/how-this-is-made.md
+git rm content/how-this-is-made.md
+```
+
+Remove its line from `references/australia.json` too. That goes live with your next code release.
+
+**A cache that was not refreshed.** This setup has no cache, so there is nothing to refresh. With a cache, a publication can succeed while the refresh fails; `foliwake operation recover --wait` tries the refresh again.
+
+## 11. Update the data
+
+Queensland took in the islands of Torres Strait in two steps, in 1872 and in 1879. The story adds them in 1879. Suppose you decide for 1872. That is one decision in two places, the data and the text, and they belong into one commit.
+
+1. In `pipeline/borders.json`, find the two rows of `queensland` that meet in 1879. Change `"to": 1879` and `"from": 1879` to 1872, and the source of the second row to `Letters patent, 30 May 1872`.
+2. Build the data again:
+
+   ```sh
+   npm run borders
+   ```
+
+3. In `content/index.md`, write "The map adds them in 1872, the year of the first letters patent." in place of "The map adds them in 1879, when a law described them all." In the settings of that chapter, write `years: 1863, 1869, 1872` in place of `years: 1863, 1869, 1879`. The table at the end of the page has a row for 1879: change its year too.
+4. Check and commit. The difference shows the decision in the table, the two shapes that changed, and the sentence:
+
+   ```sh
+   npm test
+   git diff --stat
+   git commit -am "Torres Strait: drawn from 1872"
+   ```
+
+5. Preview, look at it, publish:
+
+   ```sh
+   foliwake preview
+   foliwake publish
+   ```
+
+The list names one page, `/`. A page and everything it links, its data, its pictures and its recordings, are one unit: they were previewed together and go live together. Move the slider to 1875, and the islands north of Cape York have the colour of Queensland.
+
+Now take it back. On your own copy, one command takes back the text and the data together:
+
+```sh
+foliwake release rollback
+git revert --no-edit HEAD
+```
+
+The first command returns the live page to the old text **and** the old borders. With a voice it is the same: the new recording and the new sentence go live in one step and back in one step. The second does the same in your folder; without it, the next publication would bring the change back.
+
+If nothing changed, `npm run borders` writes the same bytes, and `foliwake publish` says "Nothing to publish" and makes no release.
+
+## 12. Make it yours
+
+- **Another country.** Put your outlines into `pipeline/outlines/states.json`: a code and its rings for each part. Write your own table, and change the extent `CONTINENT` in `components/australia-map/drawing.js` and the years in `australia-map.js`. Countries that lie across 180° need more work.
+- **Another story.** Replace the chapters in `content/index.md`. `npm test` tells you when a chapter points to a name that does not exist in its years.
+- **Another look.** Colours of the page are at the top of `templates/australia/australia.css`, colours of the map at the top of `components/australia-map/australia-map.css`.
+- **More pictures and recordings.** With them the history of your repository soon passes 512 KiB, and then the server no longer takes the code from your folder. Put the repository on GitHub or GitLab and give its address to `foliwake connect` in place of `none`.
+- **This guide.** Edit `HOW-IT-IS-MADE.md` and run `npm run guide`, which copies it to the page you are reading.
+
+When you are done, remove the server and everything on it:
+
+```sh
+foliwake docker remove --delete-data
+```
+
+## 13. Limits
+
+| Limit | Number | What would remove it |
+| --- | --- | --- |
+| Code sent from a folder without a repository address | 512 KiB of Git history; this demo starts at about 400 | a repository address |
+| One GeoJSON file | 5 MB unless the site allows more | `files.limits` of the site |
+| All data files of one release | 50 MB unless the site allows more | `files.maxReleaseBytes` of the site |
+| Rollback | the whole site, not one page | planned for data sets, not for pages |
+| Detail of the borders | about 2 km | a smaller tolerance in `pipeline/outlines.mjs`, and larger files |
+
+## 14. Costs
+
+Measured on 15 December 2026 in Chromium, 1440 pixels wide, on the local server of section 9, without a cache:
+
+| Visit | Requests | Transferred |
+| --- | --- | --- |
+| The story, first visit, to its end | 32 | 736 KiB |
+| The story again | 1 to the server, the rest from the browser's cache | 1 KiB |
+
+The recordings were left out; all ten are 3.4 MB, and each is loaded when the voice comes to its chapter. The four data files are 313 KiB of the first visit. This server sends them uncompressed; compressed with gzip they would be about 46 KiB. Operations on the store were not measured yet. With the data volume of section 9 they cost nothing.

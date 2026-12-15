@@ -1,0 +1,63 @@
+# Instructions for an AI agent
+
+Read `HOW-IT-IS-MADE.md` first: it explains every file. This file lists the steps with the result to expect.
+Stop and report when a result is different.
+
+## Acceptance check (no account, needs Docker)
+
+| Command | Expected |
+| --- | --- |
+| `npm run borders && git status --short` | two files written, then nothing: the same input gives the same files |
+| `npm test` | `pass 28`, `fail 0` |
+| `npm run check` | `0 errors, 0 warnings` |
+| `foliwake dev --port 3000` (keep it running) | `content OK, no diagnostics` |
+| `node tools/crawl.mjs http://127.0.0.1:3000 2` | `2 pages, 25 addresses, 0 problems`; 15 in a copy without recordings |
+| `npm run walk -- http://127.0.0.1:3000/` (needs Chrome) | `0 problems` |
+
+## Correct a border
+
+1. Find a public source for the new date or limit: the document itself, or an archive or museum that describes it.
+2. Change the rows in `pipeline/borders.json`: the old shape ends (`to`) in the year in which the new one begins
+   (`from`). Put the document into `source`. Never edit `content/data/colonies.geojson` or `lines.geojson` by hand.
+3. Run `npm run borders`.
+4. Change every sentence that tells the same fact: in `content/index.md`, in the chapter and in the table at the end.
+   Change the `years` in the settings of that chapter too.
+5. Run `npm test`. It names the chapters that must be recorded again (next section). Commit everything together.
+
+## Change a sentence of a chapter
+
+The chapters are recorded. `npm test` names each chapter whose recording is older than its text.
+
+1. `npm run voice` prints what is to be read. Give the person the text of that chapter and its number of characters.
+2. A new recording costs money and needs an account: never call a speech service by yourself.
+3. When the new file is in `content/audio/`, run `npm run voice -- --save`, then `--measure` if whisper.cpp is there
+   (guide, section 6), and `npm test`. Commit the text, the recording and its record together. Never run `--save` to
+   silence the test while the old recording is still there.
+
+## Write about people
+
+- Aboriginal and Torres Strait Islander peoples are nations with their own Country. Keep the sentence that none of these
+  lines follows their borders, and say that the borders are approximate.
+- Do not draw their nations on this map, and do not add pictures of their art, ceremonies or people, without the
+  permission of their communities. A free licence of a photograph is not that permission.
+
+## Publish on a local server
+
+Follow sections 9 to 11 of `HOW-IT-IS-MADE.md`. Without a terminal, the commands that ask need `--yes`.
+`foliwake preview` sends the files of `content/` as they are, but the code of the last commit: commit code first.
+
+## Code rules
+
+- At most 120 columns, one statement per line, small named functions. Comments give a reason, not a description.
+- A block's name starts with `australia-`, and it imports only `@foliwake/block-kit` and files of `australia-*` blocks.
+- The story must be readable when its scripts do not run.
+- Scripts, styles, fonts, pictures and data come from this repository only.
+
+## Do not
+
+- In the showroom's repository, do not edit the shared files here (`styles/styles.css`, `scripts/components.js`,
+  `tools/crawl.mjs`, `access.yaml`, `jsconfig.json`, `.gitignore`, `LICENSE`). Edit the ones at the top and run
+  `npm run copies` there. The same command copies the block of this folder to the top.
+- Do not edit `content/how-this-is-made.md`: edit `HOW-IT-IS-MADE.md` and run `npm run guide`.
+- Do not publish, roll back or delete on a server unless the person who asked you said so.
+- Do not commit keys, tokens or the folder `.foliwake/`.

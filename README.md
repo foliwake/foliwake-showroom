@@ -1,0 +1,75 @@
+# Foliwake showroom
+
+Small sites made with [Foliwake](https://foliwake.org), to open, read and copy:
+**[showroom.foliwake.org](https://showroom.foliwake.org)**
+
+| Demo | What it is | How it is made |
+| --- | --- | --- |
+| [Every Opening](https://showroom.foliwake.org/chess) | A chess board that shows what people played in the same position, read in small pieces from one file of 31 MB | [Guide](demos/chess/HOW-IT-IS-MADE.md) |
+| [Australia](https://showroom.foliwake.org/australia) | A story with a map that follows the years, and a voice that reads it | [Guide](demos/australia/HOW-IT-IS-MADE.md) |
+| [Kitchen Notes](https://showroom.foliwake.org/kitchen-notes) | Ten recipes on one time scale | [Guide](demos/kitchen-notes/HOW-IT-IS-MADE.md) |
+
+No demo has a database or an API behind it: pages and data are prepared files in an S3-compatible bucket, published
+together. Foliwake is an early beta, and commands still change between versions.
+
+## Copy a demo
+
+Each demo is a complete site. You need Node.js 22.22 or newer, Git and Docker. For Kitchen Notes, the simplest one:
+
+```sh
+git clone --depth 1 https://github.com/foliwake/foliwake-showroom
+cp -R foliwake-showroom/demos/kitchen-notes my-kitchen
+cd my-kitchen
+git init -b main && git add . && git commit -m "Start from Kitchen Notes"
+
+npm install -g foliwake@0.15.0
+foliwake dev --watch        # http://127.0.0.1:3000/
+```
+
+Then its guide shows how to change it, publish it on a server of your own, and take one step back.
+
+Something does not work, or is hard to understand? Please
+[open an issue](https://github.com/foliwake/foliwake-showroom/issues).
+
+## What is in this repository
+
+The site is one Foliwake site, and each demo is a section of it.
+
+| Path | What it is |
+| --- | --- |
+| `demos/<demo>/` | One demo: pages, blocks, look, guide, tests |
+| `content/index.md` | The home page |
+| `content/frame/` | The header and the footer, and one header for each demo with the way back |
+| `components/showroom-demo/`, `templates/home/`, `references/demo.json` | The code of the home page |
+| The other files in `components/`, `templates/`, `references/` | Copies from the demos. Do not edit them |
+| `styles/`, `scripts/`, `access.yaml` | The frame that all demos share |
+| `foliwake.config.json` | The sources: which folder fills which section, and the addresses of its pages |
+| `tools/` | The copies, the checks, the link checker, publishing |
+| [ADDING-A-DEMO.md](ADDING-A-DEMO.md) | How a demo becomes a section |
+| [PUBLISH.md](PUBLISH.md) | How the site is published |
+
+Run the whole site, or every check, in this folder:
+
+```sh
+foliwake dev --port 3000    # restart it after a change of a page
+npm run check:all           # the showroom, and each demo as a site of its own
+```
+
+Without its data file, which is not in Git, the board of Every Opening has no numbers. Its guide says how to build it.
+
+### Why some files exist twice
+
+The engine takes the code of a site from `components/`, `templates/` and `references/` at the root of a repository. It
+skips symbolic links and cannot take blocks from several folders. So a demo's blocks are written in `demos/<demo>/` and
+copied to the root, and the shared frame is copied into each demo. Edit the source, run `npm run copies`, and commit the
+copies with the change. `npm run check:all` fails when a copy differs. One file changes on the way: in the link table,
+`/flatbread` becomes `/kitchen-notes/flatbread`.
+
+## Licences
+
+- **Code:** Apache-2.0 ([LICENSE](LICENSE)).
+- **Our own texts and drawings** (recipes, guides, drawings): CC0 1.0 ([DATA-LICENSE](DATA-LICENSE)).
+- **The recorded voice of Australia** was made with ElevenLabs and is not for reuse.
+- **Everything from third parties keeps its own licence:** data and pictures, such as OpenStreetMap, Natural Earth or
+  Lichess, and the fonts in `templates/home/fonts/` (SIL Open Font License 1.1, beside the files). CC0 does not cover
+  them. Each demo names its own in its `DATA-LICENSE`.

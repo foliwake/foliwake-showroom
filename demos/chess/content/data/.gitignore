@@ -1,0 +1,3 @@
+# The data file is built, not committed. Its pointer (.ptr) is: it names the file by its SHA-256.
+*.fwix
+*.summary.json

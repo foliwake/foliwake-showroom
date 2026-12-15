@@ -1,0 +1,15 @@
+{
+  "schema": "foliwake-references/1",
+  "render": "term",
+  "pattern": "^[a-z][a-z0-9-]*$",
+  "sets": {
+    "*": {
+      "chess": { "label": { "en": "Every Opening" }, "href": "/chess" },
+      "chess-guide": { "label": { "en": "Guide" }, "href": "/chess/how-this-is-made" },
+      "australia": { "label": { "en": "Australia" }, "href": "/australia" },
+      "australia-guide": { "label": { "en": "Guide" }, "href": "/australia/how-this-is-made" },
+      "kitchen-notes": { "label": { "en": "Kitchen Notes" }, "href": "/kitchen-notes" },
+      "kitchen-notes-guide": { "label": { "en": "Guide" }, "href": "/kitchen-notes/how-this-is-made" }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480">
+<title>Red lentil soup with a swirl of yogurt</title>
+<circle cx="240" cy="240" r="222" fill="#fcfdfe" stroke="#1d3f94" stroke-width="16"/>
+<circle cx="240" cy="240" r="170" fill="none" stroke="#dbe4f1" stroke-width="4"/>
+  <circle cx="240" cy="240" r="164" fill="#e08a2c"/>
+  <path d="M140 250Q150 150 240 150T330 235T250 315T185 250T240 210" fill="none" stroke="#f7dfb0" stroke-width="16" stroke-linecap="round"/>
+  <path d="M0 -12Q8 0 0 12Q-8 0 0 -12Z" fill="#3f7d3a" transform="translate(377 250) rotate(132)"/>
+  <path d="M0 -12Q8 0 0 12Q-8 0 0 -12Z" fill="#3f7d3a" transform="translate(295 235) rotate(3)"/>
+  <path d="M0 -12Q8 0 0 12Q-8 0 0 -12Z" fill="#3f7d3a" transform="translate(185 121) rotate(154)"/>
+  <path d="M0 -12Q8 0 0 12Q-8 0 0 -12Z" fill="#3f7d3a" transform="translate(249 380) rotate(61)"/>
+  <path d="M0 -12Q8 0 0 12Q-8 0 0 -12Z" fill="#3f7d3a" transform="translate(250 311) rotate(154)"/>
+  <path d="M0 -12Q8 0 0 12Q-8 0 0 -12Z" fill="#3f7d3a" transform="translate(279 115) rotate(40)"/>
+  <path d="M0 -12Q8 0 0 12Q-8 0 0 -12Z" fill="#3f7d3a" transform="translate(106 230) rotate(42)"/>
+  <path d="M0 -12Q8 0 0 12Q-8 0 0 -12Z" fill="#3f7d3a" transform="translate(157 286) rotate(14)"/>
+  <path d="M0 -12Q8 0 0 12Q-8 0 0 -12Z" fill="#3f7d3a" transform="translate(347 317) rotate(21)"/>
+  <circle cx="253" cy="251" r="5" fill="#a94f14"/>
+  <circle cx="320" cy="335" r="5" fill="#a94f14"/>
+  <circle cx="243" cy="168" r="5" fill="#a94f14"/>
+  <circle cx="172" cy="130" r="5" fill="#a94f14"/>
+  <circle cx="136" cy="275" r="5" fill="#a94f14"/>
+  <circle cx="365" cy="323" r="5" fill="#a94f14"/>
+  <circle cx="121" cy="323" r="5" fill="#a94f14"/>
+  <circle cx="183" cy="305" r="5" fill="#a94f14"/>
+  <circle cx="254" cy="307" r="5" fill="#a94f14"/>
+  <circle cx="346" cy="208" r="5" fill="#a94f14"/>
+  <circle cx="377" cy="231" r="5" fill="#a94f14"/>
+  <circle cx="327" cy="145" r="5" fill="#a94f14"/>
+  <circle cx="284" cy="360" r="5" fill="#a94f14"/>
+  <circle cx="308" cy="258" r="5" fill="#a94f14"/>
+  <circle cx="277" cy="95" r="5" fill="#a94f14"/>
+  <circle cx="195" cy="196" r="5" fill="#a94f14"/>
+  <circle cx="298" cy="209" r="5" fill="#a94f14"/>
+  <circle cx="176" cy="259" r="5" fill="#a94f14"/>
+  <circle cx="264" cy="143" r="5" fill="#a94f14"/>
+  <circle cx="137" cy="241" r="5" fill="#a94f14"/>
+</svg>

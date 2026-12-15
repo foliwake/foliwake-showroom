@@ -1,0 +1,44 @@
+{
+  "$schema": "../../.foliwake/schemas/block-1.schema.json",
+  "label": {
+    "en": "Map of the borders"
+  },
+  "description": {
+    "en": "The map that stays beside the story and shows the borders of the year the reader has reached."
+  },
+  "fields": [
+    {
+      "name": "title",
+      "type": "heading",
+      "level": 2,
+      "label": {
+        "en": "Title"
+      }
+    },
+    {
+      "name": "files",
+      "type": "list",
+      "label": {
+        "en": "Data files: links to colonies, lines, places and neighbours (.geojson)"
+      }
+    }
+  ],
+  "ui": {
+    "en": {
+      "year": "Year",
+      "nothing": "no colonial borders",
+      "listen": "Listen to the story",
+      "pause": "Pause the voice",
+      "before": "Before",
+      "today": "Today",
+      "close": "Close",
+      "play": "Play the story",
+      "again": "Play it again",
+      "minutes": "minutes",
+      "zoom": "Size of the map",
+      "closer": "Larger",
+      "farther": "Smaller",
+      "whole": "The whole map"
+    }
+  }
+}

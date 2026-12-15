@@ -1,0 +1,24 @@
+{
+  "$schema": "../../.foliwake/schemas/block-1.schema.json",
+  "label": {
+    "en": "Tip"
+  },
+  "fields": [
+    {
+      "name": "title",
+      "type": "heading",
+      "level": 3,
+      "label": {
+        "en": "Title"
+      }
+    },
+    {
+      "name": "text",
+      "type": "text",
+      "max": null,
+      "label": {
+        "en": "Text"
+      }
+    }
+  ]
+}

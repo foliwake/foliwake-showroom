@@ -1,0 +1,11 @@
+version: 1
+delivery:
+  # Live pages load scripts, styles, images and data from their own host only.
+  csp: strict
+head:
+  icon: styles/icons/favicon.svg
+  themeColor: { light: "#eeecf5", dark: "#1d1428" }
+  siteName: Every Opening
+chrome:
+  header: /nav
+  footer: /footer
