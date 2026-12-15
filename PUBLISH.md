@@ -108,11 +108,10 @@ git status                                                      # clean: the poi
 
 The command checks the file on your computer, sends it in parts, and waits while the server checks all of it. @ADD@ When
 it is stopped, run it again: it goes on where it was. Until the server has accepted the file, a sync of `chess` is
-refused with `FILE_NOT_VERIFIED` or `CONTENT_POINTER_BLOB_MISSING`. Before release 1 the command fails with
-`SITE_NOT_ADOPTED`.
+refused. Before release 1 the command fails with `SITE_NOT_ADOPTED`.
 
-Afterwards move the file out of the folder. `foliwake dev` does not serve a file of this size, and `npm run check:all`
-reports that as a problem as long as the file lies there.
+Afterwards move the file out of the folder. As long as it lies there, `foliwake dev` answers slowly and still does not
+serve it, and `npm run check:all` fails.
 
 ## 7. The sources and the first sync
 
@@ -246,7 +245,8 @@ Code belongs to the whole site: synced pages of any section that were not publis
 
 **From January 2013 to January 2017.** A showroom that was set up with the small month needs four things first, in this
 order: the engine (step 1), the setting `files` with its `limits` (step 4), the file (step 6), and, after the change is
-in `main`, the `sources` (step 7), because another page is now the first one of `/chess`.
+in `main`, the setting `sources` before the first sync (step 7). Another page is now the first one of `/chess`, and with
+the old setting a sync would put it at `/chess/showroom`.
 
 **A new demo.** See [ADDING-A-DEMO.md](ADDING-A-DEMO.md). Set `files` and `sources` of the site again (steps 4 and 7).
 

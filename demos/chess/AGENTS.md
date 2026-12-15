@@ -28,7 +28,7 @@ part of the file.
 3. Do not write a number of games into a text or a script of the page. The page takes it from the file.
 4. `content/showroom.md` is not a page of this site: it takes the place of `index.md` in the showroom, with a larger
    month. In the showroom's repository, change the other text of both together; `npm test` at the top compares them.
-   In a copy of this folder, leave it alone or delete it.
+   A copy of this folder does not need it: section 4 of the guide removes it and its pointer.
 
 ## Add an opening
 

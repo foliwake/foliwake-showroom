@@ -25,7 +25,7 @@ No demo has a database or an API behind it: pages and data are prepared files in
 
 - **What you see** A chess board, and how often each reply was played from the position on it.
 - **What to try** Play a few moves, then take one back and choose another reply.
-- **What it shows** A large file read in small pieces: ten million games in one file of 2 GB, and each move reads a few kilobytes of it.
+- **What it shows** A large file read in small pieces: ten million games in one file of 2 GB, and each move reads about 27 kB of it.
 - **The guide** [How Every Opening is made](demo:chess-guide)
 - **Data and licence** Games from the Lichess open database, CC0. Texts and chess pieces made for this demo, under CC0 1.0. The code is Apache-2.0.
 - **What it does not show** More than one month at a time, and advice on good moves.
