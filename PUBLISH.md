@@ -27,8 +27,9 @@ foliwake docker status <instance>        # running, healthy
 ## 2. The bucket
 
 The store must be S3-compatible: a server that keeps its files in a folder refuses a file of this size
-(`FILE_STORE_NO_MULTIPART`). Create a bucket without a public address, and a new key that may read and write objects in this bucket only. With
-Cloudflare R2 that is the permission **Object Read & Write**. The showroom's bucket is called `foliwake-showroom`.
+(`FILE_STORE_NO_MULTIPART`). Create a bucket without a public address, and a new key that may read and write objects in
+this bucket only. With Cloudflare R2 that is the permission **Object Read & Write**. The showroom's bucket is called
+`foliwake-showroom`.
 
 A large file arrives in parts. Parts of an upload that nobody finished stay in the bucket, so set a rule that removes
 incomplete multipart uploads after 8 days.
