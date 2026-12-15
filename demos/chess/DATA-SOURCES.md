@@ -7,6 +7,9 @@ Checked on 13 and 15 December 2026.
 - **Source**: the [Lichess open database](https://database.lichess.org/), the rated standard games of one month:
   `https://database.lichess.org/standard/lichess_db_standard_rated_2013-01.pgn.zst`, 17,761,302 bytes, 121,332 games,
   SHA-256 `aa40b3671fa3cf1072eb182892cd90b0e1e003a4a5943492f64b77e7f3fd1635`.
+- **The live page** of the showroom uses a later month of the same database:
+  `https://database.lichess.org/standard/lichess_db_standard_rated_2017-01.pgn.zst`, 1,902,198,021 bytes, 10,679,150
+  games, SHA-256 `d1236dcd954089aee162c7b0d82f51162f7c912882343d47b77ba5c0e05512f6`.
 - **Licence**: Lichess releases the database under
   [Creative Commons CC0](https://creativecommons.org/publicdomain/zero/1.0/). It asks for no attribution; the page
   names Lichess anyway. Lichess did not make this demo and is not responsible for it.

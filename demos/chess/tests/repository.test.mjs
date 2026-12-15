@@ -8,7 +8,7 @@ import { readOpening } from '../components/chess-explorer/opening-names.js';
 const MAX_COLUMNS = 120;
 const NOT_OURS = /^scripts\/components\.js$|\.venv\//; // the loader of `foliwake create`, and Python packages
 const CODE_FOLDERS = ['components', 'pipeline', 'scripts', 'styles', 'templates', 'tests', 'tools'];
-const NOT_LINKED = ['nav', 'footer'];
+const NOT_LINKED = ['nav', 'footer', 'showroom']; // showroom.md replaces index.md on showroom.foliwake.org
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const pageNames = readdirSync(new URL('../content/', import.meta.url))

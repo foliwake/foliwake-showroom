@@ -12,8 +12,11 @@ checkout of [foliwake/foliwake](https://github.com/foliwake/foliwake) at the ver
 
 ## 1. The engine
 
-The server needs the engine at commit `cf965e75` or later; an older one refuses the showroom's configuration. The public
-image `ghcr.io/foliwake/foliwake:main` is new enough since 15 December 2026. Make a backup before the update:
+Every Opening reads a file of 2 GB. The server needs an engine that accepts indexed files over 64 MiB: one with the pull
+requests [135](https://github.com/foliwake/foliwake/pull/135), [136](https://github.com/foliwake/foliwake/pull/136),
+[138](https://github.com/foliwake/foliwake/pull/138) and [143](https://github.com/foliwake/foliwake/pull/143). An older
+one refuses the page `/chess` with `CONTENT_DATA_TOO_LARGE`. The public image `ghcr.io/foliwake/foliwake:main` has them
+once they are merged. Make a backup before the update:
 
 ```sh
 foliwake docker backup <instance>
@@ -23,8 +26,13 @@ foliwake docker status <instance>        # running, healthy
 
 ## 2. The bucket
 
-Create a bucket without a public address, and a new key that may read and write objects in this bucket only. With
-Cloudflare R2 that is the permission **Object Read & Write**. The showroom's bucket is called `foliwake-showroom`.
+The store must be S3-compatible: a server that keeps its files in a folder refuses a file of this size
+(`FILE_STORE_NO_MULTIPART`). Create a bucket without a public address, and a new key that may read and write objects in
+this bucket only. With Cloudflare R2 that is the permission **Object Read & Write**. The showroom's bucket is called
+`foliwake-showroom`.
+
+A large file arrives in parts. Parts of an upload that nobody finished stay in the bucket, so set a rule that removes
+incomplete multipart uploads after 8 days.
 
 **Not tried**: R2 itself.
 
@@ -70,8 +78,11 @@ this repository for everything that follows.
 ```sh
 foliwake site show --site showroom --server $SERVER    # "bucket": "foliwake-showroom"
 foliwake site set --site showroom --server $SERVER codeRelease manual
-foliwake site set --site showroom --server $SERVER files '{"allow":["indexed"]}'
+foliwake site set --site showroom --server $SERVER files \
+  '{"allow":["indexed"],"limits":{"indexed":{"maxBytes":2147483648}}}'
 ```
+
+The last line is the setting `files` of `foliwake.config.json`. Without `limits`, the file of step 6 is refused.
 
 ## 5. The first code
 
@@ -86,17 +97,23 @@ this code; with the start project's code they would be refused.
 
 ## 6. The data file of Every Opening
 
-The file is not in Git; its pointer is. Build it as section 4 of
-[its guide](demos/chess/HOW-IT-IS-MADE.md) says, then:
+The file is not in Git; its pointer is. Build it as section 4 of [its guide](demos/chess/HOW-IT-IS-MADE.md) says, with
+`2017-01` in place of `2013-01`; section 13 there says what that takes. Then:
 
 ```sh
-shasum -a 256 demos/chess/content/data/openings-2013-01.fwix    # c369cd36db44…cc565a8
-foliwake asset add demos/chess/content/data/openings-2013-01.fwix --site showroom --server $SERVER
-foliwake asset status demos/chess/content --site showroom --server $SERVER    # present
+shasum -a 256 demos/chess/content/data/openings-2017-01.fwix    # 6ade9c548305…cd373b41b
+foliwake asset add demos/chess/content/data/openings-2017-01.fwix --site showroom --server $SERVER
+foliwake asset status demos/chess/content --site showroom --server $SERVER    # openings-2017-01: present
 git status                                                      # clean: the pointer did not change
 ```
 
-Without it the page `/chess` is left out of every preview. Before release 1 the command fails with `SITE_NOT_ADOPTED`.
+The command checks the file on your computer, sends it in parts, and waits while the server checks all of it. On one
+laptop, with the server and the store on it too, all of this took 3 minutes 20 seconds; over a network, the upload takes
+as long as your connection needs for 2.1 GB. When it is stopped, run it again: it goes on where it was. Until the server
+has accepted the file, a sync of `chess` is refused. Before release 1 the command fails with `SITE_NOT_ADOPTED`.
+
+Afterwards move the file out of the folder. As long as it lies there, `foliwake dev` answers slowly and still does not
+serve it, and `npm run check:all` fails.
 
 ## 7. The sources and the first sync
 
@@ -169,18 +186,28 @@ curl -sI https://showroom.foliwake.org/chess             # 200, and a Content-Se
 curl -s https://showroom.foliwake.org/chess | grep -o '/media/[^"]*fwix' | head -1
 ```
 
-A part of the data file, at the address from the last command, must be answered with `206`. If it is `200`, something
-between the server and the browser removes the `Range` header, and neither the board nor the voice works well:
+The data file is sent in parts only: one range with both ends, at most 2 MiB. Every other request for it is refused. Try
+both, at the address from the last command:
 
 ```sh
-curl -s -o /dev/null -w '%{http_code}\n' -r 0-99 <address>
+curl -s -o /dev/null -w '%{http_code}\n' -r 0-99 <address>    # 206
+curl -s -o /dev/null -w '%{http_code}\n' <address>            # 403
 ```
 
-Run it once after every publication of a new data file. With Varnish in front, the first request for a part loads the
-whole file into the cache, and the next reader does not have to wait for that.
+If the first answer is `403` too, something between the browser and the server removes the `Range` header, and the board
+has no numbers. Parts are sent with `Cache-Control: no-store`, and the Varnish of the Docker package passes them on
+without keeping them, so every lookup of a reader reaches the server, and the server reads that part from the bucket.
 
-In a browser: play `e4` and `c5` in Every Opening ("Sicilian Defence", 11,434 games). Press
-"Play the story" in Australia: the voice starts, and the text and the map move with it.
+The voice of Australia is an ordinary file. It must answer a range with `206` as well; `200` means that the header is
+lost on the way:
+
+```sh
+curl -s https://showroom.foliwake.org/australia | grep -o '/media/[^"]*mp3' | head -1
+curl -s -o /dev/null -w '%{http_code}\n' -r 0-99 <address>    # 206
+```
+
+In a browser: play `e4` and `c5` in Every Opening ("Sicilian Defence", 1,167,707 games). Press "Play the story" in
+Australia: the voice starts, and the text and the map move with it.
 
 ## Taking it back
 
@@ -215,7 +242,13 @@ foliwake migration commit --expect sr_…@cd_… --site showroom --server $SERVE
 
 Code belongs to the whole site: synced pages of any section that were not published yet go live with it.
 
-**A new month of Every Opening.** Send the file first (step 6), and then its pointer to `main`.
+**A new month of Every Opening.** Send the file first (step 6), and then its pointer and the new link in
+`demos/chess/content/showroom.md` to `main`. Then publish `chess` and `home` as above.
+
+**From January 2013 to January 2017.** A showroom that was set up with the small month needs four things first, in this
+order: the engine (step 1), the setting `files` with its `limits` (step 4), the file (step 6), and, after the change is
+in `main`, the setting `sources` before the first sync (step 7). Another page is now the first one of `/chess`, and with
+the old setting a sync would put it at `/chess/showroom`.
 
 **A new demo.** See [ADDING-A-DEMO.md](ADDING-A-DEMO.md). Set `files` and `sources` of the site again (steps 4 and 7).
 

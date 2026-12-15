@@ -4,7 +4,7 @@
     {
       "id": "showroom",
       "code": { "root": "." },
-      "files": { "allow": ["indexed"] },
+      "files": { "allow": ["indexed"], "limits": { "indexed": { "maxBytes": 2147483648 } } },
       "sources": [
         {
           "id": "home",
@@ -19,9 +19,10 @@
           "settings": { "root": "./demos/chess/content" },
           "mappings": [
             { "match": "nav.md", "ignore": true, "note": "the showroom has content/frame/chess.md" },
+            { "match": "index.md", "ignore": true, "note": "in the showroom, showroom.md is the first page" },
             { "match": "footer.md", "path": "/chess/footer" },
             {
-              "match": "index.md",
+              "match": "showroom.md",
               "path": "/chess",
               "metadata": { "header": "/frame/chess", "footer": "/chess/footer" }
             },
