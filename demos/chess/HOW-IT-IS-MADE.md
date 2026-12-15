@@ -328,15 +328,15 @@ foliwake docker remove --delete-data
 | Download | 17,761,302 bytes | 1,902,198,021 bytes |
 | Games with a result | 121,332 | 10,679,150 |
 | Of these, with at least one move | 121,332 | 10,644,186 |
-| Positions | 2,320,725 | @POSITIONS@ |
-| Data file | 31,468,838 bytes | @BYTES@ bytes |
-| Time to build | 35 s with 9 workers | @BUILD@ |
+| Positions | 2,320,725 | 159,494,129 |
+| Data file | 31,468,838 bytes | 2,097,318,347 bytes |
+| Time to build | 35 s with 9 workers | 38 minutes with 5 workers, on a laptop that was busy with other work |
 | Engine | commit `cf965e75` | a newer one, which accepts indexed files over 64 MiB |
 | Setting `files` | `{"allow":["indexed"]}` | `{"allow":["indexed"],"limits":{"indexed":{"maxBytes":2147483648}}}` |
 | Store | any | S3-compatible; a folder on the server's disk does not take a file of this size |
 | How the file gets there | `foliwake preview` sends it | `foliwake asset add` sends it in parts, and the server checks all of it |
 
-The board counts only games with a move. The builder is the same, with the other month in its command. Beside the download and the result, its work files take about @DISK@ GB. `foliwake dev` does not serve a file over 64 MiB: the page opens, and the board has no numbers. To see them, you need a server with such a store, as [PUBLISH.md](https://github.com/foliwake/foliwake-showroom/blob/main/PUBLISH.md) of the showroom describes.
+The board counts only games with a move. It begins with 10,644,189 games, three more than in the table: three times a game came back to the first position and went on with another move, and it counts for both. The builder needs only the other month in its command; `--workers 5` was the one other option, and it does not change the file. The live file was built with an earlier version of `pipeline/build_openings.py`, which counts in the same way: both versions give the same file for January 2013, byte for byte. Its work files, which are deleted at the end, took about 9.3 GB when the counting was done. `foliwake dev` does not serve a file over 64 MiB: the page opens, and the board has no numbers. To see them, you need a server with such a store, as [PUBLISH.md](https://github.com/foliwake/foliwake-showroom/blob/main/PUBLISH.md) of the showroom describes.
 
 **Parts only.** The newer engine sends an indexed file over 8 MiB, so also the one of January 2013, in parts only: one range with both ends, at most 2 MiB. Opening the link to the file is refused with `403`. The page never asks for more than one block or one page of the index at a time, and its largest request is the first one, 64 KiB. This prevents a download in one go by accident. It does not protect the data: everybody can still read all of it, part by part.
 
@@ -348,8 +348,8 @@ Measured on 15 December 2026 in Chrome, 1440 pixels wide, on a local server with
 | --- | --- | --- | --- |
 | January 2013: the board, first visit | 33 | 367 KiB | 2 requests, 77.6 kB |
 | Then ten moves | 10 | 121 KiB | 10 requests, about 12 kB each |
-| January 2017: the board, first visit | @FIRST_REQUESTS@ | @FIRST_KIB@ KiB | @FIRST_DATA@ |
-| Then ten moves | @TEN_REQUESTS@ | @TEN_KIB@ KiB | @TEN_DATA@ |
+| January 2017: the board, first visit | 34 | 383 KiB | 3 requests, 92 kB |
+| Then ten moves | 20 | 267 KiB | 20 requests, about 27 kB for each move |
 
 The file of January 2017 is 67 times as large, and a move costs about twice as much: its index has two levels, so the page reads one page of the index and then the block with the position. A window 390 pixels wide costs the same.
 

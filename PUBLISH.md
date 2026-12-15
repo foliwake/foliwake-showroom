@@ -101,15 +101,16 @@ The file is not in Git; its pointer is. Build it as section 4 of [its guide](dem
 `2017-01` in place of `2013-01`; section 13 there says what that takes. Then:
 
 ```sh
-shasum -a 256 demos/chess/content/data/openings-2017-01.fwix    # @SHA_SHORT@
+shasum -a 256 demos/chess/content/data/openings-2017-01.fwix    # 6ade9c548305…cd373b41b
 foliwake asset add demos/chess/content/data/openings-2017-01.fwix --site showroom --server $SERVER
 foliwake asset status demos/chess/content --site showroom --server $SERVER    # openings-2017-01: present
 git status                                                      # clean: the pointer did not change
 ```
 
-The command checks the file on your computer, sends it in parts, and waits while the server checks all of it. @ADD@ When
-it is stopped, run it again: it goes on where it was. Until the server has accepted the file, a sync of `chess` is
-refused. Before release 1 the command fails with `SITE_NOT_ADOPTED`.
+The command checks the file on your computer, sends it in parts, and waits while the server checks all of it. On one
+laptop, with the server and the store on it too, all of this took 3 minutes 20 seconds; over a network, the upload takes
+as long as your connection needs for 2.1 GB. When it is stopped, run it again: it goes on where it was. Until the server
+has accepted the file, a sync of `chess` is refused. Before release 1 the command fails with `SITE_NOT_ADOPTED`.
 
 Afterwards move the file out of the folder. As long as it lies there, `foliwake dev` answers slowly and still does not
 serve it, and `npm run check:all` fails.
@@ -205,7 +206,7 @@ curl -s https://showroom.foliwake.org/australia | grep -o '/media/[^"]*mp3' | he
 curl -s -o /dev/null -w '%{http_code}\n' -r 0-99 <address>    # 206
 ```
 
-In a browser: play `e4` and `c5` in Every Opening ("Sicilian Defence", @SICILIAN@ games). Press "Play the story" in
+In a browser: play `e4` and `c5` in Every Opening ("Sicilian Defence", 1,167,707 games). Press "Play the story" in
 Australia: the voice starts, and the text and the map move with it.
 
 ## Taking it back
