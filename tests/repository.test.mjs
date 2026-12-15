@@ -1,11 +1,12 @@
 // What the engine cannot know about the showroom: that the demos stay apart and the configuration agrees.
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 const MAX_COLUMNS = 120;
 const FROM_CREATE_FOLIWAKE = 'scripts/components.js'; // the block loader, kept as `foliwake create` wrote it
 const CODE_FOLDERS = ['components', 'scripts', 'styles', 'templates', 'tests', 'tools'];
+const DATA_LINK = /^\[.*\]\(\.\/data\/(.*\.fwix)\)$/m;
 const IMPORT = /(?:from|import)\s*\(?\s*['"]([^'"]+)['"]/g;
 
 const urlOf = (path) => new URL(`../${path}`, import.meta.url);
@@ -17,6 +18,8 @@ const demos = readdirSync(urlOf('demos/'), { withFileTypes: true })
 
 /** The word that starts the names of a demo's blocks: the name of its one template. */
 const codeName = (demo) => readdirSync(urlOf(`demos/${demo}/templates/`))[0];
+/** A demo that shows larger data here than in its own folder has a first page for this, `showroom.md`. */
+const firstPageOf = (demo) => (existsSync(urlOf(`demos/${demo}/content/showroom.md`)) ? 'showroom.md' : 'index.md');
 const frameOf = (demo) => ({ header: `/frame/${demo}`, footer: `/${demo}/footer` });
 
 function codeFiles() {
@@ -61,8 +64,8 @@ test('every demo has a source that gives its pages their place in the showroom',
     const source = sources.find(({ id }) => id === demo);
     assert.deepEqual(source.owns, [`/${demo}`]);
     assert.equal(source.settings.root, `./demos/${demo}/content`);
-    const rule = source.mappings.find(({ match }) => match === 'index.md');
-    assert.deepEqual(rule, { match: 'index.md', path: `/${demo}`, metadata: frameOf(demo) });
+    const rule = source.mappings.find(({ path }) => path === `/${demo}`);
+    assert.deepEqual(rule, { match: firstPageOf(demo), path: `/${demo}`, metadata: frameOf(demo) });
   }
 });
 
@@ -73,6 +76,24 @@ test('the showroom allows every kind of data file that a demo needs', () => {
     if (!needed) continue;
     assert.ok(files, `${demo} has data files: the showroom needs "files"`);
     for (const kind of needed.allow ?? []) assert.ok(files.allow?.includes(kind), `${demo} needs "${kind}"`);
+  }
+});
+
+test('a first page for the showroom differs from the one of the demo in its data file only', () => {
+  for (const demo of demos.filter((name) => firstPageOf(name) === 'showroom.md')) {
+    const withoutData = (page) => read(`demos/${demo}/content/${page}`).replace(DATA_LINK, '');
+    assert.equal(withoutData('showroom.md'), withoutData('index.md'), demo);
+  }
+});
+
+test('a data file of a first page has a pointer, and the showroom allows its size', () => {
+  const { limits } = readJson('foliwake.config.json').sites[0].files;
+  for (const demo of demos) {
+    const [, file] = DATA_LINK.exec(read(`demos/${demo}/content/${firstPageOf(demo)}`)) ?? [];
+    if (!file) continue;
+    const pointer = readJson(`demos/${demo}/content/data/${file}.ptr`);
+    assert.equal(pointer.schema, 'foliwake-pointer/1');
+    assert.ok(pointer.bytes <= limits.indexed.maxBytes, `${file} has ${pointer.bytes} bytes`);
   }
 });
 
