@@ -16,24 +16,38 @@
 }
 
 @layer template {
+  /* The ground and the width of foliwake.org. Its light ground is a little darker than the one of styles/styles.css,
+     so ink, lines and buttons are a little darker too and keep their contrast. */
   :root {
-    --page-width: 76rem;
+    --color-page: #f2f3ef;
+    --color-text: #161e1a;
+    --color-muted: #4b5450;
+    --color-border: #c3c8c2;
+    --color-accent: #0a5e3b;
+    --page-width: 72rem;
     --font-body: "Schibsted Grotesk", system-ui, sans-serif;
     --font-heading: "Newsreader", "Iowan Old Style", Georgia, serif;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-page: #101312;
+      --color-text: #eef0ea;
+      --color-muted: #b3bbb6;
+      --color-border: #3a4540;
+      --color-accent: #8fd6a9;
+    }
   }
 
   /* The header of foliwake.org, with its measures and colours, so that it stays the same from one site to the other.
      It is here and not in styles/styles.css, because every demo gets a copy of that file. */
   body > header {
-    --color-page: #f2f3ef;
     --color-text: #17201b;
     --color-border: #c5cac4;
     --color-accent: #0b603c;
-    --masthead-width: 72rem;
     border: 0;
     font-size: 1.0625rem;
     color: var(--color-text);
-    background: var(--color-page);
   }
 
   [data-section-style="masthead"] {
@@ -43,7 +57,7 @@
     justify-content: space-between;
     gap: 0.75rem 2rem;
     padding-block: 1.25rem;
-    padding-inline: max(var(--gutter), (100% - var(--masthead-width)) / 2);
+    padding-inline: max(var(--gutter), (100% - var(--page-width)) / 2);
     border-bottom: 1px solid var(--color-border);
 
     & > p { margin: 0; }
@@ -73,7 +87,6 @@
 
   @media (prefers-color-scheme: dark) {
     body > header {
-      --color-page: #101312;
       --color-text: #ebe8df;
       --color-border: #2f3632;
       --color-accent: #8fd6a9;
