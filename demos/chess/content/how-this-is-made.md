@@ -17,6 +17,8 @@ Follow this guide from an empty folder, and you end with the same board on a ser
 - The builder that counts the games and writes the file. The same games always give the same file, byte for byte.
 - Two pages: the board and this guide.
 
+**The live page uses a larger month.** [showroom.foliwake.org/chess](https://showroom.foliwake.org/chess) reads January 2017: 10,679,150 games in one file of 2.1 GB. This guide builds January 2013, 31 MB, because anybody can build and run that on their own computer with `foliwake` 0.15.0. A file over 64 MiB needs a newer engine and an S3-compatible store. The pages, the scripts and the builder are the same. Section 13 says what differs.
+
 What it does not do: it does not say which move is good, it does not look up a player or a game, and it covers one month at a time.
 
 ## 2. What is in this folder
@@ -24,6 +26,7 @@ What it does not do: it does not say which move is good, it does not look up a p
 | Path | What it is |
 | --- | --- |
 | `content/` | The pages. `index.md` links the data file and lists the openings to try |
+| `content/showroom.md`, `content/data/openings-2017-01.fwix.ptr` | The same first page with the link to January 2017, and the pointer of that file. Only the showroom uses them. Your copy ignores them, and you can delete both |
 | `content/data/` | The data file, once you have built it. Git keeps only its pointer, a small file with its SHA-256 |
 | `components/chess-explorer/` | The one block: its fields, styles and scripts |
 | `components/chess-explorer/vendor/` | Two packages that the block uses: the rules of chess, and the reader of the data file |
@@ -168,7 +171,7 @@ In `site.yaml`, `delivery.csp: strict` makes live pages load scripts, styles and
 
 Foliwake reads the whole file when it accepts it, stores it under the hash of its bytes, and puts that address into the page. So a page always reads the file it was published with. The script takes the month from the file's name, and every other number from the file.
 
-**In the showroom** the same pages live below `/chess`. The showroom has its own address rules for this folder, the same `files` setting, and a header with the way back. It puts `/chess` in front of every address in the link table.
+**In the showroom** the same pages live below `/chess`, and `content/showroom.md` takes the place of `index.md`. The two differ in the link to the data only. The showroom has its own address rules for this folder, the same `files` setting, and a header with the way back. It puts `/chess` in front of every address in the link table.
 
 ## 8. The page
 
@@ -310,14 +313,30 @@ foliwake docker remove --delete-data
 
 | Limit | Number | What would remove it |
 | --- | --- | --- |
-| Size of the data file | 64 MiB | uploads that are checked while they arrive; planned |
+| Size of the data file | 64 MiB with the engine of section 3 | a newer engine: up to 2 GiB, see below |
 | A lookup | by the whole position only | nothing: another question needs another file |
 | Openings | one month of games runs out after the common lines | a larger month |
 | The first 30 half-moves of a game | `--max-ply` of the builder | a larger file |
 | Code sent from a folder without a repository address | 512 KiB of Git history | a repository address |
 | Rollback | the whole site, not one page | planned for data sets, not for pages |
 
-The page is ready for a much larger file. We tried it with January 2017, 10,679,150 games in a file of 2.1 GB, on a small test server outside Foliwake.
+**What the live page needs.** The same page reads January 2017 in the showroom:
+
+| | January 2013, this guide | January 2017, the live page |
+| --- | --- | --- |
+| Download | 17,761,302 bytes | 1,902,198,021 bytes |
+| Games | 121,332 | 10,679,150 |
+| Positions | 2,320,725 | @POSITIONS@ |
+| Data file | 31,468,838 bytes | @BYTES@ bytes |
+| Time to build | 35 s with 9 workers | @BUILD@ |
+| Engine | commit `cf965e75` | a newer one, which accepts indexed files over 64 MiB |
+| Setting `files` | `{"allow":["indexed"]}` | `{"allow":["indexed"],"limits":{"indexed":{"maxBytes":2147483648}}}` |
+| Store | any | S3-compatible; a folder on the server's disk does not take a file of this size |
+| How the file gets there | `foliwake preview` sends it | `foliwake asset add` sends it in parts, and the server checks all of it |
+
+The builder is the same, with the other month in its command. Beside the download and the result, its work files take about @DISK@ GB. `foliwake dev` does not serve a file over 64 MiB: the page opens, and the board has no numbers. To see them, you need a server with such a store, as [PUBLISH.md](https://github.com/foliwake/foliwake-showroom/blob/main/PUBLISH.md) of the showroom describes.
+
+**Parts only.** The newer engine sends an indexed file over 8 MiB, so also the one of January 2013, in parts only: one range with both ends, at most 2 MiB. Opening the link to the file is refused with `403`. The page never asks for more than one block or one page of the index at a time, and its largest request is the first one, 64 KiB. This prevents a download in one go by accident. It does not protect the data: everybody can still read all of it, part by part.
 
 ## 14. Costs
 
@@ -328,9 +347,9 @@ Measured on 15 December 2026 in Chrome, 1440 pixels wide, on a local server with
 | The board, first visit | 32 | 366 KiB | 2 requests, 77.6 kB |
 | Then ten moves | 20 | 121 KiB | 10 requests, about 12 kB each |
 
-The same ten moves with the file of 2.1 GB took 2 requests and about 27 kB each, because its index has two levels.
+@COSTS@
 
-**What is stored.** One month is one file of 31.5 MB. It stays in the store as long as a release names it, so two months are about 63 MB.
+**What is stored.** One month is one file of 31.5 MB. It stays in the store as long as a release names it, so two months are about 63 MB. The file of the live page takes 2.1 GB.
 
 **Where it is stored.** The showroom keeps its files in an S3-compatible bucket, Cloudflare R2. Your own copy from section 9 keeps them in the data volume of your server, where no operations are billed.
 

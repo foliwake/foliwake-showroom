@@ -68,7 +68,12 @@ Then change, in the demo: the commands in section 4 of its guide and in its READ
      of `{}`, and it serves Australia too. A test compares the setting with what each demo asks for.
    - A demo with data files needs an engine that knows `files`, and `indexed` needs `cf965e75` or later: an older engine
      refuses the whole configuration. A page must read a `.fwix` file in parts, at most 2 MiB at a time.
+   - `"limits"` raises the size of a kind. The live page of Every Opening reads a file of 2 GB, and without it 100 MB
+     are allowed. A file over 64 MiB also needs the engine of PUBLISH.md, step 1.
    - The site on the server needs the same setting (PUBLISH.md, step 4).
+   - A demo can show larger data here than in its own folder. Then `content/showroom.md` is its first page here, and
+     `index.md` the one of the demo. Each place ignores the other's page in its `mappings`. Every Opening does this, and
+     a test checks that the two pages differ in the link to the data only.
 2. **`content/frame/<demo>.md`**: copy `content/frame/kitchen-notes.md`; a new `id`, `path`, title and three links.
 3. **`references/demo.json`**: two lines, `<demo>` and `<demo>-guide`.
 4. **`content/index.md`**: its entry (section 5), and a picture `content/images/<demo>.png`, 1440 × 1260 pixels, of the
@@ -111,8 +116,8 @@ npm run check:all
 
 It must end without an error. It checks the copies, the names, the sources and the home page entry. Then, for the
 showroom and for every demo as a site at "/", it runs the tests, starts the site and follows every link. `FOLIWAKE`
-names another command than `foliwake`, and `PORT` another port than 3000. Every Opening needs an engine from `cf965e75`
-on.
+names another command than `foliwake`, and `PORT` another port than 3000. The showroom needs the engine of PUBLISH.md,
+step 1: an older one shows an error in place of `/chess`, and the check fails. `LINKS=no` leaves the running sites out.
 
 Also look at it: the first page and the guide at 390 and 1440 pixels, light and dark, in both places. Then copy the
 folder out as its guide says, and follow the guide there.

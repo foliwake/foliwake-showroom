@@ -5,7 +5,7 @@ Small sites made with [Foliwake](https://foliwake.org), to open, read and copy:
 
 | Demo | What it is | How it is made |
 | --- | --- | --- |
-| [Every Opening](https://showroom.foliwake.org/chess) | A chess board that shows what people played in the same position, read in small pieces from one file of 31 MB | [Guide](demos/chess/HOW-IT-IS-MADE.md) |
+| [Every Opening](https://showroom.foliwake.org/chess) | A chess board that shows what people played in the same position, read in small pieces from one file of 2 GB | [Guide](demos/chess/HOW-IT-IS-MADE.md) |
 | [Australia](https://showroom.foliwake.org/australia) | A story with a map that follows the years, and a voice that reads it | [Guide](demos/australia/HOW-IT-IS-MADE.md) |
 | [Kitchen Notes](https://showroom.foliwake.org/kitchen-notes) | Ten recipes on one time scale | [Guide](demos/kitchen-notes/HOW-IT-IS-MADE.md) |
 
@@ -55,7 +55,10 @@ foliwake dev --port 3000    # restart it after a change of a page
 npm run check:all           # the showroom, and each demo as a site of its own
 ```
 
-Without its data file, which is not in Git, the board of Every Opening has no numbers. Its guide says how to build it.
+The page of Every Opening reads a file of 2 GB. It is not in Git, and `foliwake dev` does not serve a file over 64 MiB,
+so here its board has no numbers. With an engine that does not know files of this size, such as the one of `foliwake`
+0.15.0, an error stands in place of this page, and `check:all` fails there. The demo in its own folder uses a month of
+31 MB and runs with 0.15.0; its guide says how to build that month.
 
 ### Why some files exist twice
 

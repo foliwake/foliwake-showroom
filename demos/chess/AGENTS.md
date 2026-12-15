@@ -25,7 +25,10 @@ part of the file.
 
 1. Follow section 11 of the guide. The only line to change is the link in `content/index.md`.
 2. Keep the form of the file name, `openings-YYYY-MM.fwix`: the page reads the month from it.
-3. Do not write a number of games into a text or a script. The page takes it from the file.
+3. Do not write a number of games into a text or a script of the page. The page takes it from the file.
+4. `content/showroom.md` is not a page of this site: it takes the place of `index.md` in the showroom, with a larger
+   month. In the showroom's repository, change the other text of both together; `npm test` at the top compares them.
+   In a copy of this folder, leave it alone or delete it.
 
 ## Add an opening
 

@@ -1,8 +1,9 @@
 # Every Opening
 
 A chess board that shows what people played in the same position, published with [Foliwake](https://foliwake.org). All
-answers come from one prepared data file of 31 MB, and the page reads only the parts it needs. There is no database
-behind it.
+answers come from one prepared data file, and the page reads only the parts it needs. There is no database behind it.
+Here that file holds January 2013 and has 31 MB; on
+[showroom.foliwake.org/chess](https://showroom.foliwake.org/chess) it holds January 2017 and has 2 GB.
 
 This folder is a complete site. The guide below begins with your own copy of it. The data file is not in Git: build it
 once, then run the site.
