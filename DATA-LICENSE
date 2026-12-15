@@ -3,6 +3,10 @@ public domain under CC0 1.0 Universal, the full text of which follows.
 
 This does not cover:
 - the code, which is licensed under Apache-2.0 (see LICENSE);
+- the Foliwake wordmark, content/images/foliwake-logo.png. It is a trademark of the Foliwake project: do not use it for
+  a site or a product of your own. No folder in demos/ contains it;
+- the GitHub mark, templates/home/icons/github.svg, from Octicons under the MIT License (see the file beside it). It is
+  a trademark of GitHub;
 - the fonts in templates/home/fonts/, which keep the SIL Open Font License 1.1 (see the files beside them);
 - the recordings of the voice in demos/australia/content/audio/, which were made with ElevenLabs and are not offered for
   reuse;
