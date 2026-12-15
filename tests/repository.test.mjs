@@ -107,6 +107,12 @@ test('a data file of a first page has a pointer, and the showroom allows its siz
   }
 });
 
+test('no demo contains the Foliwake wordmark, which is a trademark and not free to copy', () => {
+  const wordmark = readFileSync(urlOf('content/images/foliwake-logo.png'));
+  const files = readdirSync(urlOf('demos/'), { recursive: true }).filter((file) => file.endsWith('.png'));
+  for (const file of files) assert.ok(!readFileSync(urlOf(`demos/${file}`)).equals(wordmark), file);
+});
+
 test('the home page lists every demo, with its guide', () => {
   const home = read('content/index.md');
   const listed = [...home.matchAll(/^\[Open [^\]]+\]\(demo:([a-z0-9-]+)\)$/gm)].map((match) => match[1]);

@@ -39,7 +39,7 @@ The site is one Foliwake site, and each demo is a section of it.
 | --- | --- |
 | `demos/<demo>/` | One demo: pages, blocks, look, guide, tests |
 | `content/index.md` | The home page |
-| `content/frame/` | The header and the footer, and one header for each demo with the way back |
+| `content/frame/` | The header of the home page, the same as on foliwake.org, the footer, and one header for each demo with the way back |
 | `components/showroom-demo/`, `templates/home/`, `references/demo.json` | The code of the home page |
 | The other files in `components/`, `templates/`, `references/` | Copies from the demos. Do not edit them |
 | `styles/`, `scripts/`, `access.yaml` | The frame that all demos share |
@@ -72,7 +72,10 @@ copies with the change. `npm run check:all` fails when a copy differs. One file 
 
 - **Code:** Apache-2.0 ([LICENSE](LICENSE)).
 - **Our own texts and drawings** (recipes, guides, drawings): CC0 1.0 ([DATA-LICENSE](DATA-LICENSE)).
+- **The Foliwake wordmark** in the header of the home page (`content/images/foliwake-logo.png`) is a trademark and not
+  under CC0: do not use it for a site of your own. The demos do not contain it, so a copy of a demo is free of it.
 - **The recorded voice of Australia** was made with ElevenLabs and is not for reuse.
 - **Everything from third parties keeps its own licence:** data and pictures, such as OpenStreetMap, Natural Earth or
-  Lichess, and the fonts in `templates/home/fonts/` (SIL Open Font License 1.1, beside the files). CC0 does not cover
-  them. Each demo names its own in its `DATA-LICENSE`.
+  Lichess, and the fonts in `templates/home/fonts/` (SIL Open Font License 1.1, beside the files), and the GitHub mark
+  in `templates/home/icons/` (MIT, beside the file). CC0 does not cover them. Each demo names its own in its
+  `DATA-LICENSE`.

@@ -3,7 +3,15 @@ id: frame-nav
 path: /frame/nav
 title: Navigation
 fragment: header
+authoring: blocks-v3
 ---
 
-- [Foliwake showroom](/)
-- [Documentation](https://docs.foliwake.org)
+:::section-metadata
+
+style: masthead
+
+:::
+
+[![Foliwake](../images/foliwake-logo.png)](https://foliwake.org/)
+
+[Showroom *(current section)*](/) [Docs](https://docs.foliwake.org/) [SDK](https://sdk.foliwake.org/) [GitHub](https://github.com/foliwake/foliwake)
