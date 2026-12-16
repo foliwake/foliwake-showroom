@@ -75,6 +75,18 @@
     & button:hover { border-color: currentColor; }
   }
 
+  /* On a phone the button has a line of its own: beside the code it would lie on it. */
+  @media (max-width: 40rem) {
+    .code-frame {
+      display: flex;
+      flex-direction: column-reverse;
+      background: var(--color-code);
+
+      & pre { padding-block-start: 0.4rem; padding-inline-end: 1rem; }
+      & button { position: static; align-self: flex-end; margin: 0.5rem 0.5rem 0; }
+    }
+  }
+
   [data-section-style="contents"] {
     margin-block: 0.5rem 0;
     font-size: 1rem;
