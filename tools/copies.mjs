@@ -15,6 +15,7 @@ const SHARED = [
   '.gitignore', 'LICENSE', 'access.yaml', 'jsconfig.json',
   'scripts/components.js', 'styles/styles.css', 'tools/crawl.mjs', 'tools/guide.mjs',
   ...['css', 'example.md', 'js', 'json'].map((ending) => `components/guide-contents/guide-contents.${ending}`),
+  'components/guide-contents/code-blocks.js', 'components/guide-contents/code-tokens.js',
 ];
 
 const inRoot = (file) => path.join(ROOT, file);

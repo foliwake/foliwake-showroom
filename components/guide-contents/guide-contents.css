@@ -17,15 +17,62 @@
     & > section { min-width: 0; max-width: none; margin: 0; }
 
     /* Only tables and code may be wider than the text, also inside a list. */
-    & > section > :not([data-table], pre, ul, ol, [data-component]) { max-width: var(--text-width); }
+    & > section > :not([data-table], pre, .code-frame, ul, ol, [data-component]) { max-width: var(--text-width); }
     & :is(ul, ol) { max-width: none; }
     & li { max-width: calc(var(--text-width) - 1.5rem); }
-    & li:has(> pre) { max-width: none; }
-    & li:has(> pre) > :not(pre) { max-width: calc(var(--text-width) - 1.5rem); }
+    & li:has(> pre, > .code-frame) { max-width: none; }
+    & li:has(> pre, > .code-frame) > :not(pre, .code-frame) { max-width: calc(var(--text-width) - 1.5rem); }
 
     & pre { font-size: min(1em, 1.0625rem); }
     & h2 { margin-top: 3rem; scroll-margin-top: 1rem; }
     & h3 { margin-top: 2rem; }
+  }
+
+  /* Code: the colours stand on --color-code of every demo. */
+  :root {
+    --code-comment: #4f5a5e;
+    --code-string: #7a3b00;
+    --code-command: #0b4f8a;
+    --code-variable: #7a1f5c;
+    --code-option: #1f5a2e;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --code-comment: #b3bcc2;
+      --code-string: #f2c08a;
+      --code-command: #9fd0ff;
+      --code-variable: #f3b0d8;
+      --code-option: #a9dfb4;
+    }
+  }
+
+  .code-comment { color: var(--code-comment); font-style: italic; }
+  .code-string { color: var(--code-string); }
+  .code-command { color: var(--code-command); font-weight: 600; }
+  .code-variable { color: var(--code-variable); }
+  .code-option { color: var(--code-option); }
+
+  .code-frame {
+    position: relative;
+    margin: 0 0 1.25rem;
+
+    & pre { margin: 0; padding-inline-end: 5.5rem; }
+
+    & button {
+      position: absolute;
+      inset-block-start: 0.5rem;
+      inset-inline-end: 0.5rem;
+      padding: 0.3rem 0.65rem;
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      background: var(--color-page);
+      color: var(--color-text);
+      font: 600 0.8125rem/1.2 var(--font-body);
+      cursor: pointer;
+    }
+
+    & button:hover { border-color: currentColor; }
   }
 
   [data-section-style="contents"] {

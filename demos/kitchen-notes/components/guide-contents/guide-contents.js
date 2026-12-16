@@ -1,6 +1,9 @@
 // guide-contents: takes the list of sections below it, folds it on a narrow window, and marks the section that is being
-// read. Without JavaScript the title and the list are there, open and without the mark.
+// read. It is on every guide, so it also gives the code of the guide its colours. Without JavaScript the title and the
+// list are there, open and without the mark.
 import { defineBlock } from '@foliwake/block-kit';
+
+import { enhanceCode } from './code-blocks.js';
 
 const WIDE = '(min-width: 75rem)'; // the same as in guide-contents.css
 const READING_LINE = 0.3; // a section is being read when its title is above this part of the window
@@ -36,6 +39,7 @@ function fold(title, list) {
 }
 
 export default defineBlock('guide-contents', (fields, ctx) => {
+  enhanceCode(ctx.root.closest('main'));
   const title = ctx.field('title');
   const list = ctx.root.nextElementSibling;
   if (!list?.matches('ul')) return;
