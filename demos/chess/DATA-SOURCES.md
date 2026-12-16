@@ -27,8 +27,8 @@ Checked on 13 and 15 December 2026.
 
 Each licence text is beside its file. The pieces were drawn for this demo: see `DATA-LICENSE`.
 
-The reader is newer than the `@foliwake/client` 0.15.0 on npm, which does not have it yet. Take the next release when it
-is there, and run `npm run vendor -- <its folder>`.
+The `@foliwake/client` on npm has the reader since 0.16.0; this copy was made before that release. To take a newer one,
+unpack the package and run `npm run vendor -- <its folder>`.
 
 ## Build tools
 

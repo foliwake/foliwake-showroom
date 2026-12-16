@@ -41,10 +41,10 @@ What it does not do: it loads no map tiles and no map library. It shows no borde
 
 ## 3. Versions
 
-This guide was followed on 15 December 2026 with Node.js 22.23, the `foliwake` command 0.15.0 and a server image built from engine commit `cf965e75`. The command must be 0.15.0 or newer: older ones do not send data files. If `foliwake dev` says `unknown key "files"`, your image of the server is too old: `docker pull ghcr.io/foliwake/foliwake:main`. You need Node.js 22.22 or newer, Git, and Docker 23 or newer with Compose 2.24 or newer. The project has no dependencies, so there is no lockfile and nothing to install for it.
+This guide was followed on 16 December 2026 with Node.js 22.23, a build of the `foliwake` command from shortly before its release 0.16.0, and the server image `ghcr.io/foliwake/foliwake:main` at commit `cf965e75`. If `foliwake dev` says `unknown key "files"`, your image of the server is too old: `docker pull ghcr.io/foliwake/foliwake:main`. You need Node.js 22.22 or newer, Git, and Docker 23 or newer with Compose 2.24 or newer. The project has no dependencies, so there is no lockfile and nothing to install for it.
 
 ```sh
-npm install -g foliwake@0.15.0
+npm install -g foliwake@0.16.0
 foliwake --version
 ```
 
@@ -52,19 +52,16 @@ Foliwake is an early beta: commands can change between versions.
 
 ## 4. Build the sample
 
-It needs no account. The demo is one folder of the showroom's repository. Download the repository (about 6 MB), copy the folder out without the recordings of the voice, and make it a repository of its own, because a Foliwake server takes code from commits:
+It needs no account. One command downloads this demo into a new folder, without the recordings of the voice, checks it, and makes the first commit of a repository of its own, because a Foliwake server takes code from commits:
 
 ```sh
-git clone --depth 1 https://github.com/foliwake/foliwake-showroom
-cp -R foliwake-showroom/demos/australia my-australia
+npx foliwake@0.16.0 create my-australia --template australia
 cd my-australia
-rm -r content/audio template.json && npm run voice -- --save
-git init -b main && git add . && git commit -m "Start from Six colonies, one country"
 ```
 
-The recordings are not free to reuse (`DATA-LICENSE`). The line with `voice` takes the links to them out of the page. The story works without them, and no button for a voice is shown. Section 6 says how to add your own.
+The name of the folder is also the name of your site in section 9: at most 12 lowercase letters, digits and hyphens. If you choose another one, use it wherever `my-australia` stands below.
 
-With a `foliwake` command newer than 0.15.0, one line will do all this: `npx foliwake create my-australia --template australia`.
+The recordings are not free to reuse (`DATA-LICENSE`), so the command leaves them out, and the links to them too. The story works without them, and no button for a voice is shown. Section 6 says how to add your own.
 
 Build the borders. The input is in the folder, so this needs no network:
 
@@ -221,14 +218,13 @@ foliwake docker install
 foliwake login http://localhost:8080
 ```
 
-Make a site for this folder, then give it the address rules and the permission for data files of section 7. These two commands are needed once, because a new site does not take them from the project file:
+Make a site for this folder. It takes the address rules and the permission for data files of section 7 from the project file:
 
 ```sh
-foliwake connect --create australia --repository none --server http://localhost:8080
-foliwake site set --site australia sources.0.mappings \
-  "$(node -p 'JSON.stringify(require("./foliwake.config.json").sites[0].sources[0].mappings)')"
-foliwake site set --site australia files '{}'
+foliwake connect --create my-australia --repository none --server http://localhost:8080
 ```
+
+The command also prints next steps for a repository on GitHub. You do not need them here.
 
 Now build the preview:
 
@@ -236,7 +232,7 @@ Now build the preview:
 foliwake preview
 ```
 
-It is at `http://australia.preview.localhost:8080/`. Only people with an account on your server can open it.
+It is at `http://my-australia.preview.localhost:8080/`. Only people with an account on your server can open it.
 
 ## 10. Production
 
@@ -244,10 +240,10 @@ It is at `http://australia.preview.localhost:8080/`. Only people with an account
 
 ```sh
 foliwake publish
-node tools/crawl.mjs http://australia.live.localhost:8080 2
+node tools/crawl.mjs http://my-australia.live.localhost:8080 2
 ```
 
-The site is at `http://australia.live.localhost:8080/`.
+The site is at `http://my-australia.live.localhost:8080/`.
 
 **An update** is section 11: there a border and its sentence change together.
 
@@ -264,10 +260,10 @@ It shows what will change and asks. A rollback returns the whole site to an earl
 ```sh
 git commit -am "Another colour for Victoria"
 foliwake preview
-foliwake publish --with-code
+foliwake publish        # asks before it releases the code too
 ```
 
-This makes two releases, first the code and then the pages.
+The code and the pages go live as one release, so one rollback takes back both.
 
 **A deletion.** To take this guide off the live site, first remove its line from `content/nav.md` and publish that, so that no link leads nowhere. Then:
 

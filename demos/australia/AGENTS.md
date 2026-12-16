@@ -43,7 +43,8 @@ The chapters are recorded. `npm test` names each chapter whose recording is olde
 
 ## Publish on a local server
 
-Follow sections 9 to 11 of `HOW-IT-IS-MADE.md`. Without a terminal, the commands that ask need `--yes`.
+Follow sections 9 to 11 of `HOW-IT-IS-MADE.md`. Without a terminal, the commands that ask need `--yes`,
+and `foliwake publish` needs `--yes --with-code` when the preview has new code.
 `foliwake preview` sends the files of `content/` as they are, but the code of the last commit: commit code first.
 
 ## Code rules

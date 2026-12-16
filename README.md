@@ -17,14 +17,15 @@ together. Foliwake is an early beta, and commands still change between versions.
 Each demo is a complete site. You need Node.js 22.22 or newer, Git and Docker. For Kitchen Notes, the simplest one:
 
 ```sh
-git clone --depth 1 https://github.com/foliwake/foliwake-showroom
-cp -R foliwake-showroom/demos/kitchen-notes my-kitchen
+npx foliwake@0.16.0 create my-kitchen --template kitchen-notes
 cd my-kitchen
-git init -b main && git add . && git commit -m "Start from Kitchen Notes"
 
-npm install -g foliwake@0.15.0
+npm install -g foliwake@0.16.0
 foliwake dev --watch        # http://127.0.0.1:3000/
 ```
+
+The first command downloads the demo into a new folder, checks it and makes the first commit. `--template` takes the
+name of a folder in `demos/`: `kitchen-notes`, `australia` or `chess`.
 
 Then its guide shows how to change it, publish it on a server of your own, and take one step back.
 
@@ -56,9 +57,9 @@ npm run check:all           # the showroom, and each demo as a site of its own
 ```
 
 The page of Every Opening reads a file of 2 GB. It is not in Git, and `foliwake dev` does not serve a file over 64 MiB,
-so here its board has no numbers. With an engine that does not know files of this size, such as the one of `foliwake`
-0.15.0, an error stands in place of this page, and `check:all` fails there. The demo in its own folder uses a month of
-31 MB and runs with 0.15.0; its guide says how to build that month.
+so here its board has no numbers. With an engine that does not know files of this size, such as commit `cf965e75`, an
+error stands in place of this page, and `check:all` fails there. The demo in its own folder uses a month of 31 MB; its
+guide says how to build that month.
 
 ### Why some files exist twice
 

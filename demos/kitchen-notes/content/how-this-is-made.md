@@ -35,10 +35,10 @@ What it does not do: there is no search, no form, no account for readers and no 
 
 ## 3. Versions
 
-This guide was followed on 15 December 2026 with Node.js 22.23, the `foliwake` command 0.15.0 and the server image `ghcr.io/foliwake/foliwake:main` at commit `cf965e75`. You need Node.js 22.22 or newer, Git, and Docker 23 or newer with Compose 2.24 or newer. The project has no dependencies, so there is no lockfile and nothing to install for it.
+This guide was followed on 16 December 2026 with Node.js 22.23, a build of the `foliwake` command from shortly before its release 0.16.0, and the server image `ghcr.io/foliwake/foliwake:main` at commit `cf965e75`. You need Node.js 22.22 or newer, Git, and Docker 23 or newer with Compose 2.24 or newer. The project has no dependencies, so there is no lockfile and nothing to install for it.
 
 ```sh
-npm install -g foliwake@0.15.0
+npm install -g foliwake@0.16.0
 foliwake --version
 ```
 
@@ -48,14 +48,14 @@ Foliwake is an early beta: commands can change between versions.
 
 This demo has no data and no pipeline, so the sample is the site itself. It needs no account.
 
-The demo is one folder of the showroom's repository. Download the repository (about 6 MB), copy the folder out, and make it a repository of its own, because a Foliwake server takes code from commits:
+One command downloads this demo into a new folder, checks it, and makes the first commit of a repository of its own, because a Foliwake server takes code from commits:
 
 ```sh
-git clone --depth 1 https://github.com/foliwake/foliwake-showroom
-cp -R foliwake-showroom/demos/kitchen-notes my-kitchen
+npx foliwake@0.16.0 create my-kitchen --template kitchen-notes
 cd my-kitchen
-git init -b main && git add . && git commit -m "Start from Kitchen Notes"
 ```
+
+The name of the folder is also the name of your site in section 9: at most 12 lowercase letters, digits and hyphens. If you choose another one, use it wherever `my-kitchen` stands below.
 
 Now check it and look at it:
 
@@ -147,13 +147,13 @@ foliwake docker install
 foliwake login http://localhost:8080
 ```
 
-Make a site for this folder and give it the address rules of section 7. The second command is needed once, because a new site does not take them from the project file:
+Make a site for this folder. It takes the address rules of section 7 from the project file:
 
 ```sh
-foliwake connect --create kitchen --repository none --server http://localhost:8080
-foliwake site set --site kitchen sources.0.mappings \
-  "$(node -p 'JSON.stringify(require("./foliwake.config.json").sites[0].sources[0].mappings)')"
+foliwake connect --create my-kitchen --repository none --server http://localhost:8080
 ```
+
+The command also prints next steps for a repository on GitHub. You do not need them here.
 
 Now build the preview:
 
@@ -161,7 +161,7 @@ Now build the preview:
 foliwake preview
 ```
 
-It is at `http://kitchen.preview.localhost:8080/`. Only people with an account on your server can open it.
+It is at `http://my-kitchen.preview.localhost:8080/`. Only people with an account on your server can open it.
 
 ## 10. Production
 
@@ -169,10 +169,10 @@ It is at `http://kitchen.preview.localhost:8080/`. Only people with an account o
 
 ```sh
 foliwake publish
-node tools/crawl.mjs http://kitchen.live.localhost:8080 12
+node tools/crawl.mjs http://my-kitchen.live.localhost:8080 12
 ```
 
-The site is at `http://kitchen.live.localhost:8080/`.
+The site is at `http://my-kitchen.live.localhost:8080/`.
 
 **An update.** Change the amount of salt in `content/yogurt-loaf.md`, then:
 
@@ -205,15 +205,14 @@ git commit -m "Add garlic toast"
 foliwake preview
 ```
 
-The answer names the new code, `cd_…`. Use it here, and the two names that this command prints in the next one:
+The answer says that the preview uses new site code. Publish the pages and the code together:
 
 ```sh
-foliwake migration prepare cd_… --add kitchen-garlic-toast
-foliwake migration commit --expect sr_…@cd_…
-node tools/crawl.mjs http://kitchen.live.localhost:8080 13
+foliwake publish        # asks before it releases the code too
+node tools/crawl.mjs http://my-kitchen.live.localhost:8080 13
 ```
 
-`foliwake release rollback` now takes back the page and the code together. The shorter `foliwake publish --with-code` also works, but it makes two releases, first the code and then the pages, so one rollback takes back only the pages.
+That is one release, so `foliwake release rollback` takes back the page and the code together.
 
 **A deletion.** First remove the line from the list and publish that, so that no link leads nowhere. Then take the page off the live site, and delete its file:
 
