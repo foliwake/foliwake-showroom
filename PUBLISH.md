@@ -6,9 +6,9 @@ the first time. Follow its steps in this order: several of them fail, or fail la
 The steps were tried on a local server with SeaweedFS as the S3-compatible store. Parts that this could not show are
 marked **not tried**.
 
-Names used below: `$SERVER` is the address of the server's dashboard. `foliwake` is the engine's own command, from a
-checkout of [foliwake/foliwake](https://github.com/foliwake/foliwake) at the version the server runs, because npm's
-`foliwake` 0.15.0 has no `asset` command. Sign in once with `foliwake login $SERVER`, as the owner of the installation.
+Names used below: `$SERVER` is the address of the server's dashboard. `foliwake` is the command from npm, 0.16.0 or
+newer (`npm install -g foliwake@0.16.0`): older ones have no `asset` command. Sign in once with `foliwake login
+$SERVER`, as the owner of the installation.
 
 ## 1. The engine
 
@@ -16,7 +16,7 @@ Every Opening reads a file of 2 GB. The server needs an engine that accepts inde
 requests [135](https://github.com/foliwake/foliwake/pull/135), [136](https://github.com/foliwake/foliwake/pull/136),
 [138](https://github.com/foliwake/foliwake/pull/138) and [143](https://github.com/foliwake/foliwake/pull/143). An older
 one refuses the page `/chess` with `CONTENT_DATA_TOO_LARGE`. The public image `ghcr.io/foliwake/foliwake:main` has them
-once they are merged. Make a backup before the update:
+since 16 December 2026. Make a backup before the update:
 
 ```sh
 foliwake docker backup <instance>
@@ -39,26 +39,35 @@ incomplete multipart uploads after 8 days.
 ## 3. Where new sites are stored
 
 A site gets its bucket when it is created, and it cannot be changed afterwards (`FIELD_BOUND`). So the server must know
-the bucket before step 4. Set these variables for the server. With the Docker package they are lines in the `.env` of
-the instance, above the block "managed by foliwake docker":
+the bucket before step 4.
+
+**A new installation** takes it from the command that installs it. The two values of the key come from the environment:
+
+```sh
+FOLIWAKE_STORAGE_ACCESS_KEY_ID=<the key> FOLIWAKE_STORAGE_SECRET_ACCESS_KEY=<the secret> \
+foliwake docker install <instance> --storage s3 --storage-endpoint <the S3 endpoint of the store> \
+  --storage-region auto --storage-bucket 'foliwake-{site}' --no-storage-create-buckets
+```
+
+**An existing installation**: `foliwake docker configure` has no options for the storage yet. Write these lines into the
+`.env` of the instance, **inside** the block "managed by foliwake docker", with the quotation marks as they are here.
+The same lines outside the block are refused:
 
 ```sh
 FOLIWAKE_STORAGE_ENDPOINT=<the S3 endpoint of the store>
 FOLIWAKE_STORAGE_REGION=auto
-FOLIWAKE_STORAGE_BUCKET=foliwake-{site}
+FOLIWAKE_STORAGE_BUCKET='foliwake-{site}'
 FOLIWAKE_STORAGE_CREATE_BUCKETS=0
 FOLIWAKE_STORAGE_ACCESS_KEY_ID=<the key>
 FOLIWAKE_STORAGE_SECRET_ACCESS_KEY=<the secret>
 ```
 
-Then recreate the container with `foliwake docker update <instance>`. The log must say: "Sites created from now on use
-it; existing sites keep their storage."
+Then recreate the container with `foliwake docker update <instance>`. `foliwake docker logs <instance>` must say: "Sites
+created from now on use it; existing sites keep their storage."
 
 - `{site}` becomes `showroom`, which gives the name of the bucket.
 - If the server already has such variables, stop: other sites may use that key, and its values must stay available.
 - The key must stay for as long as the site exists. The setting is for every new site, not only for this one.
-
-**Not tried**: the `.env` of the Docker package. The variables were given to the server directly.
 
 ## 4. The site
 
@@ -107,10 +116,10 @@ foliwake asset status demos/chess/content --site showroom --server $SERVER    # 
 git status                                                      # clean: the pointer did not change
 ```
 
-The command checks the file on your computer, sends it in parts, and waits while the server checks all of it. On one
-laptop, with the server and the store on it too, all of this took 3 minutes 20 seconds; over a network, the upload takes
-as long as your connection needs for 2.1 GB. When it is stopped, run it again: it goes on where it was. Until the server
-has accepted the file, a sync of `chess` is refused. Before release 1 the command fails with `SITE_NOT_ADOPTED`.
+The command reads the file, sends it in parts, and waits while the server checks all of it. On one laptop, with the
+server and the store on it too, all of this took 3 minutes 20 seconds; over a network, the upload takes as long as your
+connection needs for 2.1 GB. When it is stopped, run it again: it goes on where it was. Until the server has accepted
+the file, a sync of `chess` is refused. Before release 1 the command fails with `SITE_NOT_ADOPTED`.
 
 Afterwards move the file out of the folder. As long as it lies there, `foliwake dev` answers slowly and still does not
 serve it, and `npm run check:all` fails.
@@ -135,7 +144,8 @@ printf %s "$TOKEN" | foliwake credential set <NAME> --from-stdin --server $SERVE
 foliwake site set --site showroom --server $SERVER sources "$(node tools/server-sources.mjs <NAME>)"
 ```
 
-**Not tried**: the sync of this repository from GitHub; local folders stood in for it. The token.
+Without a token the four syncs worked once, and were refused when they were repeated within the hour. **Not tried**: the
+token.
 
 ## 8. Preview
 
@@ -241,6 +251,16 @@ foliwake migration commit --expect sr_…@cd_… --site showroom --server $SERVE
 ```
 
 Code belongs to the whole site: synced pages of any section that were not published yet go live with it.
+
+**Pages that need new code**, such as a page with a new block. A sync checks the pages with the live code and refuses
+them, so name the new code in it. `cd_…` is what the first command prints:
+
+```sh
+foliwake code prepare --site showroom --server $SERVER --rev $(git rev-parse origin/main)
+foliwake source sync --site showroom --source <section> --code cd_… --server $SERVER    # for each changed section
+foliwake migration prepare cd_… --site showroom --server $SERVER                        # prints sr_…
+foliwake migration commit --expect sr_…@cd_… --site showroom --server $SERVER
+```
 
 **A new month of Every Opening.** Send the file first (step 6), and then its pointer and the new link in
 `demos/chess/content/showroom.md` to `main`. Then publish `chess` and `home` as above.

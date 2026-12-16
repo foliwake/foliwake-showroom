@@ -48,7 +48,8 @@ test('a block imports nothing from another demo', () => {
 test("every file of a demo's code carries the demo's code name", () => {
   for (const demo of demos) {
     const name = codeName(demo);
-    const allowed = [`components/${name}-`, `templates/${name}/`, `references/${name}.json`];
+    const own = [`components/${name}-`, `templates/${name}/`, `references/${name}.json`];
+    const allowed = [...own, 'components/guide-contents/'];
     for (const folder of ['components', 'templates', 'references']) {
       for (const file of readdirSync(urlOf(`demos/${demo}/${folder}/`))) {
         const path = folder === 'references' ? `${folder}/${file}` : `${folder}/${file}/`;

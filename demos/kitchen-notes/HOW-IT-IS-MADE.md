@@ -26,6 +26,7 @@ What it does not do: there is no search, no form, no account for readers and no 
 | `components/kitchen-*/` | The four blocks: their fields, styles and scripts |
 | `templates/kitchen/` | The look of every page of this demo |
 | `references/kitchen.json` | The link table: the name of each page and its address |
+| `components/guide-contents/`, `tools/guide.mjs` | The contents beside this guide, and the script that writes this page from `HOW-IT-IS-MADE.md` |
 | `styles/styles.css` | The frame that all demos of the showroom share: header, footer, plain defaults |
 | `scripts/components.js` | The loader that starts the blocks, as `foliwake create` wrote it |
 | `drawings/` | The drawings as SVG. `npm run drawings` writes the pictures of `content/images/` |
@@ -35,10 +36,10 @@ What it does not do: there is no search, no form, no account for readers and no 
 
 ## 3. Versions
 
-This guide was followed on 15 December 2026 with Node.js 22.23, the `foliwake` command 0.15.0 and the server image `ghcr.io/foliwake/foliwake:main` at commit `cf965e75`. You need Node.js 22.22 or newer, Git, and Docker 23 or newer with Compose 2.24 or newer. The project has no dependencies, so there is no lockfile and nothing to install for it.
+This guide was followed on 16 December 2026 with Node.js 22.23, the `foliwake` command 0.16.0, and the server image `ghcr.io/foliwake/foliwake:main` at commit `03c04c0`. You need Node.js 22.22 or newer, Git, and Docker 23 or newer with Compose 2.24 or newer. The project has no dependencies, so there is no lockfile and nothing to install for it.
 
 ```sh
-npm install -g foliwake@0.15.0
+npm install -g foliwake@0.16.0
 foliwake --version
 ```
 
@@ -48,14 +49,14 @@ Foliwake is an early beta: commands can change between versions.
 
 This demo has no data and no pipeline, so the sample is the site itself. It needs no account.
 
-The demo is one folder of the showroom's repository. Download the repository (about 6 MB), copy the folder out, and make it a repository of its own, because a Foliwake server takes code from commits:
+One command downloads this demo into a new folder, checks it, and makes the first commit of a repository of its own, because a Foliwake server takes code from commits:
 
 ```sh
-git clone --depth 1 https://github.com/foliwake/foliwake-showroom
-cp -R foliwake-showroom/demos/kitchen-notes my-kitchen
+npx foliwake@0.16.0 create my-kitchen --template kitchen-notes
 cd my-kitchen
-git init -b main && git add . && git commit -m "Start from Kitchen Notes"
 ```
+
+The name of the folder is also the name of your site in section 9: at most 12 lowercase letters, digits and hyphens. If you choose another one, use it wherever `my-kitchen` stands below.
 
 Now check it and look at it:
 
@@ -65,13 +66,13 @@ npm run check           # 0 errors: the server runs the same checks on the code
 foliwake dev --watch    # leave it running; it starts the engine in Docker
 ```
 
-In a second terminal, in the same folder:
+The first time, `foliwake dev` downloads the engine: a Docker image of about 240 MB. In a second terminal, in the same folder:
 
 ```sh
 node tools/crawl.mjs http://127.0.0.1:3000 12
 ```
 
-It follows every link and must end with `12 pages, 41 addresses, 0 problems`.
+It follows every link and must end with `12 pages, 42 addresses, 0 problems`.
 
 ## 5. Run it locally
 
@@ -82,6 +83,8 @@ Change a sentence in `content/lentil-soup.md` and save: the page in the browser 
 ## 6. The data
 
 The recipes and the drawings were made for this demo; nothing comes from another source. They are dedicated to the public domain under CC0 1.0 (`DATA-LICENSE`), so you may copy and change them without asking. The code is under Apache-2.0 (`LICENSE`).
+
+**How the files get to the site.** There is no separate upload. In section 9, `foliwake connect` sends the code of your last commit, and `foliwake preview` sends the pages and the pictures of `content/`. They end in the storage of your server: in this guide its own disk, a Docker volume; an S3-compatible bucket, when a server is installed with one. The commands are the same.
 
 The pictures in the folder take about 300 KB. Each drawing is written out at 720 pixels for its recipe and at 216 pixels for the list.
 
@@ -147,21 +150,21 @@ foliwake docker install
 foliwake login http://localhost:8080
 ```
 
-Make a site for this folder and give it the address rules of section 7. The second command is needed once, because a new site does not take them from the project file:
+Make a site for this folder. The command sends the code of your last commit, and the site takes the address rules of section 7 from the project file:
 
 ```sh
-foliwake connect --create kitchen --repository none --server http://localhost:8080
-foliwake site set --site kitchen sources.0.mappings \
-  "$(node -p 'JSON.stringify(require("./foliwake.config.json").sites[0].sources[0].mappings)')"
+foliwake connect --create my-kitchen --repository none --server http://localhost:8080
 ```
 
-Now build the preview:
+The command also prints next steps for a repository on GitHub. You do not need them here.
+
+Now build the preview. The command first uploads the pages and the pictures of `content/`, then the server makes the preview from them:
 
 ```sh
 foliwake preview
 ```
 
-It is at `http://kitchen.preview.localhost:8080/`. Only people with an account on your server can open it.
+It is at `http://my-kitchen.preview.localhost:8080/`. Only people with an account on your server can open it.
 
 ## 10. Production
 
@@ -169,10 +172,10 @@ It is at `http://kitchen.preview.localhost:8080/`. Only people with an account o
 
 ```sh
 foliwake publish
-node tools/crawl.mjs http://kitchen.live.localhost:8080 12
+node tools/crawl.mjs http://my-kitchen.live.localhost:8080 12
 ```
 
-The site is at `http://kitchen.live.localhost:8080/`.
+The site is at `http://my-kitchen.live.localhost:8080/`.
 
 **An update.** Change the amount of salt in `content/yogurt-loaf.md`, then:
 
@@ -205,15 +208,14 @@ git commit -m "Add garlic toast"
 foliwake preview
 ```
 
-The answer names the new code, `cd_…`. Use it here, and the two names that this command prints in the next one:
+The answer says that the preview uses new site code. Publish the pages and the code together:
 
 ```sh
-foliwake migration prepare cd_… --add kitchen-garlic-toast
-foliwake migration commit --expect sr_…@cd_…
-node tools/crawl.mjs http://kitchen.live.localhost:8080 13
+foliwake publish        # asks before it releases the code too
+node tools/crawl.mjs http://my-kitchen.live.localhost:8080 13
 ```
 
-`foliwake release rollback` now takes back the page and the code together. The shorter `foliwake publish --with-code` also works, but it makes two releases, first the code and then the pages, so one rollback takes back only the pages.
+That is one release, so `foliwake release rollback` takes back the page and the code together.
 
 **A deletion.** First remove the line from the list and publish that, so that no link leads nowhere. Then take the page off the live site, and delete its file:
 
@@ -239,7 +241,7 @@ If nothing changed, `foliwake publish` says "Nothing to publish" and makes no re
 - **Other recipes.** Replace the files in `content/` and the lines in `references/kitchen.json`. `npm test` tells you when they disagree.
 - **Another look.** Colours and fonts are at the top of `templates/kitchen/kitchen.css`.
 - **Photographs.** Put them next to the pages as JPEG, PNG or WebP; the engine makes smaller sizes. With photographs the history of your repository soon passes 512 KiB, and then the server no longer takes the code from your folder. Put the repository on GitHub or GitLab and give its address to `foliwake connect` in place of `none`.
-- **This guide.** Edit `HOW-IT-IS-MADE.md` and run `npm run guide`, which copies it to the page you are reading.
+- **This guide.** Edit `HOW-IT-IS-MADE.md` and run `npm run guide`, which writes the page you are reading from it.
 
 When you are done, remove the server and everything on it:
 

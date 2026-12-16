@@ -32,14 +32,14 @@ demos/<demo>/
   linked with a path relative to the page.
 - **A block imports** only `@foliwake/block-kit` and files of blocks with the same code name.
 - **`package.json`** has the scripts `check` and `test`, and `"pages"`: the number of pages the link checker must find.
-- **`content/how-this-is-made.md`** is a copy of `HOW-IT-IS-MADE.md`; a test of the demo compares them.
+- **`content/how-this-is-made.md`** is written from `HOW-IT-IS-MADE.md` by `npm run guide`, which adds the list of the
+  sections and their anchors. A test of the demo compares them.
 - **`DATA-LICENSE`** holds the full text of CC0 1.0 for our own texts and drawings, below one sentence that names what
   it covers. Copy it from Kitchen Notes and change that sentence. Then list every third-party item that it does not
   cover, with its source and licence: data (OpenStreetMap, Natural Earth, Lichess), pictures and fonts. They keep their
   own licences, and where a licence asks for a credit, the page shows it. The code is Apache-2.0.
-- **`template.json`** is for `foliwake create <folder> --template <demo>`, a command that comes after `foliwake` 0.15.0.
-  It copies this folder for a reader. Without the file, the demo cannot be copied that way; `{}` is enough. The file
-  itself is not copied.
+- **`template.json`** is for `foliwake create <folder> --template <demo>`, which copies this folder for a reader.
+  Without the file, the demo cannot be copied that way; `{}` is enough. The file itself is not copied.
 
   ```json
   {
@@ -58,9 +58,10 @@ demos/<demo>/
 - **No large data file in Git**, now or in its history: check with `git rev-list --objects --all`. A `.fwix` file is
   named in a `.gitignore` of the demo, and its pointer, `<file>.fwix.ptr`, is committed. `foliwake asset add` writes it.
   The link checker then says "Not checked" where the file is missing. Without a valid pointer it fails.
-- **The shared files** (`styles/styles.css`, `scripts/components.js`, `tools/crawl.mjs`, `access.yaml`, `jsconfig.json`,
-  `.gitignore`, `LICENSE`) are written into the folder by step 4. A different version in the demo is overwritten: put
-  what the demo needs into its template, and what it ignores into a second `.gitignore` in a folder below.
+- **The shared files** (`styles/styles.css`, `scripts/components.js`, `components/guide-contents/`, `tools/crawl.mjs`,
+  `tools/guide.mjs`, `access.yaml`, `jsconfig.json`, `.gitignore`, `LICENSE`) are written into the folder by step 4. A
+  different version in the demo is overwritten: put what the demo needs into its template, and what it ignores into a
+  second `.gitignore` in a folder below.
 
 ## 3. Bring it in
 
@@ -74,8 +75,8 @@ git rm -r demos/<demo>/.github
 Every commit of that history comes along, large files too. If a large file was ever committed there, copy the files
 instead and name the source commit in the commit message.
 
-Then change, in the demo: the commands in section 4 of its guide and in its README (see Kitchen Notes: clone, copy,
-`git init`), and every mention of its old repository.
+Then change, in the demo: section 4 of its guide and its README, which begin with `npx foliwake@0.16.0 create my-<demo>
+--template <demo>` (see Kitchen Notes), and every mention of its old repository.
 
 ## 4. Connect it
 
@@ -138,5 +139,17 @@ showroom and for every demo as a site at "/", it runs the tests, starts the site
 names another command than `foliwake`, and `PORT` another port than 3000. The showroom needs the engine of PUBLISH.md,
 step 1: an older one shows an error in place of `/chess`, and the check fails. `LINKS=no` leaves the running sites out.
 
-Also look at it: the first page and the guide at 390 and 1440 pixels, light and dark, in both places. Then copy the
-folder out as its guide says, and follow the guide there.
+Also look at it: the first page and the guide at 390 and 1440 pixels, light and dark, in both places. Then make a
+copy with the command of its guide, and follow the guide there. Before the change is on GitHub, the command can read it
+from this computer:
+
+```sh
+mkdir /tmp/showroom
+git archive --format=tar.gz --prefix=showroom/ -o /tmp/showroom/showroom.tar.gz HEAD
+python3 -m http.server 8011 --bind 127.0.0.1 --directory /tmp/showroom    # leave it running
+```
+
+```sh
+FOLIWAKE_SHOWROOM_ARCHIVE=http://127.0.0.1:8011/showroom.tar.gz \
+  npx foliwake@0.16.0 create my-kitchen --template kitchen-notes
+```

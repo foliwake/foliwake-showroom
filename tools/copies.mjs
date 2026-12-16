@@ -10,10 +10,11 @@ import path from 'node:path';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const CODE_FOLDERS = ['components', 'templates', 'references'];
-const OWN_CODE = /^(components\/showroom-|templates\/home\/|references\/demo\.json$)/;
+const OWN_CODE = /^(components\/(showroom|guide)-|templates\/home\/|references\/demo\.json$)/;
 const SHARED = [
   '.gitignore', 'LICENSE', 'access.yaml', 'jsconfig.json',
-  'scripts/components.js', 'styles/styles.css', 'tools/crawl.mjs',
+  'scripts/components.js', 'styles/styles.css', 'tools/crawl.mjs', 'tools/guide.mjs',
+  ...['css', 'example.md', 'js', 'json'].map((ending) => `components/guide-contents/guide-contents.${ending}`),
 ];
 
 const inRoot = (file) => path.join(ROOT, file);
@@ -33,8 +34,11 @@ function mountLinks(table, demo) {
 }
 
 function codeCopies(demo) {
-  return CODE_FOLDERS.flatMap((folder) => filesIn(`demos/${demo}/${folder}`)).map((source) => {
-    const target = path.relative(`demos/${demo}`, source);
+  const toRoot = (source) => path.relative(`demos/${demo}`, source);
+  const own = CODE_FOLDERS.flatMap((folder) => filesIn(`demos/${demo}/${folder}`))
+    .filter((source) => !SHARED.includes(toRoot(source)));
+  return own.map((source) => {
+    const target = toRoot(source);
     const bytes = readFileSync(inRoot(source));
     return { source, target, bytes: target.startsWith('references/') ? Buffer.from(mountLinks(bytes, demo)) : bytes };
   });

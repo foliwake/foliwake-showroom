@@ -4,6 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 import { readOpening } from '../components/chess-explorer/opening-names.js';
+import { guidePage } from '../tools/guide.mjs';
 
 const MAX_COLUMNS = 120;
 const NOT_OURS = /^scripts\/components\.js$|\.venv\//; // the loader of `foliwake create`, and Python packages
@@ -34,7 +35,7 @@ test('every listed opening can be played', () => {
 });
 
 test('the guide on the site is HOW-IT-IS-MADE.md', () => {
-  assert.equal(read('content/how-this-is-made.md'), read('HOW-IT-IS-MADE.md'), 'run: npm run guide');
+  assert.equal(read('content/how-this-is-made.md'), guidePage(read('HOW-IT-IS-MADE.md')), 'run: npm run guide');
 });
 
 test(`code lines have at most ${MAX_COLUMNS} columns`, () => {

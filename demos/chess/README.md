@@ -5,14 +5,15 @@ answers come from one prepared data file, and the page reads only the parts it n
 Here that file holds January 2013 and has 31 MB; on
 [showroom.foliwake.org/chess](https://showroom.foliwake.org/chess) it holds January 2017 and has 2 GB.
 
-This folder is a complete site. The guide below begins with your own copy of it. The data file is not in Git: build it
-once, then run the site.
+Make your own copy of it (needs Node.js 22.22 or newer, Git and Docker):
 
 ```sh
-npm run build:data -- pipeline/download/lichess_db_standard_rated_2013-01.pgn.zst \
-  --work pipeline/work --out content/data        # prepare it first: HOW-IT-IS-MADE.md, section 4
-foliwake dev --watch                             # http://127.0.0.1:3000/
+npx foliwake@0.16.0 create my-chess --template chess
+cd my-chess
 ```
+
+The data file is not in Git, and without it the board has no numbers. Section 4 of the guide says how to build it. Then
+`npx foliwake@0.16.0 dev --watch` shows the board at `http://127.0.0.1:3000/`.
 
 - [HOW-IT-IS-MADE.md](HOW-IT-IS-MADE.md): from an empty folder to the published page, a second month, and one step back.
 - [AGENTS.md](AGENTS.md): the same steps as instructions an AI agent can check.

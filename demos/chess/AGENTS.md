@@ -14,7 +14,7 @@ Needs Docker, Python 3.12 or newer, `zstd`, and the downloads of section 4 of th
 | `npm run test:pipeline` | `Ran 17 tests`, `OK`; without `FOLIWAKE_ENGINE` 5 of them are skipped |
 | `npm run check` | `0 errors, 0 warnings` |
 | `foliwake dev --port 3000` (keep it running) | `content OK, no diagnostics` |
-| `node tools/crawl.mjs http://127.0.0.1:3000 2` | `2 pages, 8 addresses, 0 problems` |
+| `node tools/crawl.mjs http://127.0.0.1:3000 2` | `2 pages, 9 addresses, 0 problems` |
 | `/#moves=e4.c5` in a browser | "Sicilian Defence", "11,434 games of January 2013" |
 
 Without the data file, `foliwake dev` still says that the content is OK, because the pointer is there. The link checker
@@ -28,7 +28,7 @@ part of the file.
 3. Do not write a number of games into a text or a script of the page. The page takes it from the file.
 4. `content/showroom.md` is not part of this site, and nothing here links it: it takes the place of `index.md` in the showroom, with a larger
    month. In the showroom's repository, change the other text of both together; `npm test` at the top compares them.
-   A copy of this folder does not need it: section 4 of the guide removes it and its pointer.
+   A copy made with `foliwake create` does not have it.
 
 ## Add an opening
 
@@ -36,9 +36,8 @@ Add a line `- Name: 1. e4 e5 2. …` to the list in `content/index.md`. `npm tes
 
 ## Publish on a local server
 
-This needs a `foliwake` command newer than 0.15.0; with 0.15.0, `foliwake preview` stops with
-`CONTENT_POINTER_INVALID`. Follow sections 9 and 10 of the guide. Without a terminal, the commands that ask need
-`--yes`.
+Follow sections 9 and 10 of the guide, with the `foliwake` command 0.16.0 or newer. Without a terminal, the commands
+that ask need `--yes`, and `foliwake publish` needs `--yes --with-code` when the preview has new code.
 `foliwake preview` sends the files of `content/` as they are, but the code of the last commit: commit code first.
 
 ## Code rules
@@ -56,7 +55,8 @@ This needs a `foliwake` command newer than 0.15.0; with 0.15.0, `foliwake previe
 
 - Do not commit a `.fwix` file or a download. Git keeps them forever.
 - In the showroom's repository, do not edit the shared files here (`styles/styles.css`, `scripts/components.js`,
-  `tools/crawl.mjs`, `access.yaml`, `jsconfig.json`, `.gitignore`, `LICENSE`). Edit the ones at the top and run
+  `components/guide-contents/`, `tools/crawl.mjs`, `tools/guide.mjs`, `access.yaml`, `jsconfig.json`, `.gitignore`,
+  `LICENSE`). Edit the ones at the top and run
   `npm run copies` there. The same command copies the block of this folder to the top.
 - Do not edit `content/how-this-is-made.md`: edit `HOW-IT-IS-MADE.md` and run `npm run guide`.
 - Do not publish, roll back or delete on a server unless the person who asked you said so.

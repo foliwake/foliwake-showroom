@@ -10,7 +10,38 @@ authoring: blocks-v3
 
 Follow this guide from an empty folder, and you end with the same story on a server on your own computer. You correct a border and the sentence about it, publish both together, and take both back with one command.
 
-## 1. What you get
+---
+
+:::section-metadata
+
+style: contents
+
+:::
+
+:::guide-contents
+
+Contents
+
+:::
+
+- [1. What you get](#what-you-get)
+- [2. What is in this folder](#what-is-in-this-folder)
+- [3. Versions](#versions)
+- [4. Build the sample](#build-the-sample)
+- [5. Run it locally](#run-it-locally)
+- [6. The data](#the-data)
+- [7. The Foliwake configuration](#the-foliwake-configuration)
+- [8. The page](#the-page)
+- [9. Preview](#preview)
+- [10. Production](#production)
+- [11. Update the data](#update-the-data)
+- [12. Make it yours](#make-it-yours)
+- [13. Limits](#limits)
+- [14. Costs](#costs)
+
+---
+
+## 1. What you get {#what-you-get}
 
 - One story of ten chapters, and this guide: 2 pages.
 - A map beside the story. It always stands at the year that the text tells, and a slider shows any other year. You can look closer and move it.
@@ -20,7 +51,7 @@ Follow this guide from an empty folder, and you end with the same story on a ser
 
 What it does not do: it loads no map tiles and no map library. It shows no borders of Aboriginal and Torres Strait Islander nations, because that needs other sources and the consent of their communities.
 
-## 2. What is in this folder
+## 2. What is in this folder {#what-is-in-this-folder}
 
 | Path | What it is |
 | --- | --- |
@@ -32,6 +63,7 @@ What it does not do: it loads no map tiles and no map library. It shows no borde
 | `components/australia-map/` | The block of the map: its fields, styles and scripts |
 | `templates/australia/` | The look of every page of this demo, and its typeface |
 | `references/australia.json` | The link table: pages with their addresses, and the names of the map |
+| `components/guide-contents/`, `tools/guide.mjs` | The contents beside this guide, and the script that writes this page from `HOW-IT-IS-MADE.md` |
 | `styles/styles.css` | The frame that all demos of the showroom share: header, footer, plain defaults |
 | `scripts/components.js` | The loader that starts the blocks, as `foliwake create` wrote it |
 | `tools/`, `tests/` | A link checker, and checks of the borders, the story, the voice and the folder |
@@ -39,32 +71,29 @@ What it does not do: it loads no map tiles and no map library. It shows no borde
 | `foliwake.config.json` | Where the code and the pages are, for work on your own computer |
 | `site.yaml`, `access.yaml` | Settings that travel with the code |
 
-## 3. Versions
+## 3. Versions {#versions}
 
-This guide was followed on 15 December 2026 with Node.js 22.23, the `foliwake` command 0.15.0 and a server image built from engine commit `cf965e75`. The command must be 0.15.0 or newer: older ones do not send data files. If `foliwake dev` says `unknown key "files"`, your image of the server is too old: `docker pull ghcr.io/foliwake/foliwake:main`. You need Node.js 22.22 or newer, Git, and Docker 23 or newer with Compose 2.24 or newer. The project has no dependencies, so there is no lockfile and nothing to install for it.
+This guide was followed on 16 December 2026 with Node.js 22.23, the `foliwake` command 0.16.0, and the server image `ghcr.io/foliwake/foliwake:main` at commit `03c04c0`. If `foliwake dev` says `unknown key "files"`, your image of the server is too old: `docker pull ghcr.io/foliwake/foliwake:main`. You need Node.js 22.22 or newer, Git, and Docker 23 or newer with Compose 2.24 or newer. The project has no dependencies, so there is no lockfile and nothing to install for it.
 
 ```sh
-npm install -g foliwake@0.15.0
+npm install -g foliwake@0.16.0
 foliwake --version
 ```
 
 Foliwake is an early beta: commands can change between versions.
 
-## 4. Build the sample
+## 4. Build the sample {#build-the-sample}
 
-It needs no account. The demo is one folder of the showroom's repository. Download the repository (about 6 MB), copy the folder out without the recordings of the voice, and make it a repository of its own, because a Foliwake server takes code from commits:
+It needs no account. One command downloads this demo into a new folder, without the recordings of the voice, checks it, and makes the first commit of a repository of its own, because a Foliwake server takes code from commits:
 
 ```sh
-git clone --depth 1 https://github.com/foliwake/foliwake-showroom
-cp -R foliwake-showroom/demos/australia my-australia
+npx foliwake@0.16.0 create my-australia --template australia
 cd my-australia
-rm -r content/audio template.json && npm run voice -- --save
-git init -b main && git add . && git commit -m "Start from Six colonies, one country"
 ```
 
-The recordings are not free to reuse (`DATA-LICENSE`). The line with `voice` takes the links to them out of the page. The story works without them, and no button for a voice is shown. Section 6 says how to add your own.
+The name of the folder is also the name of your site in section 9: at most 12 lowercase letters, digits and hyphens. If you choose another one, use it wherever `my-australia` stands below.
 
-With a `foliwake` command newer than 0.15.0, one line will do all this: `npx foliwake create my-australia --template australia`.
+The recordings are not free to reuse (`DATA-LICENSE`), so the command leaves them out, and the links to them too. The story works without them, and no button for a voice is shown. Section 6 says how to add your own.
 
 Build the borders. The input is in the folder, so this needs no network:
 
@@ -81,15 +110,15 @@ npm run check           # 0 errors: the server runs the same checks on the code
 foliwake dev --watch    # leave it running; it starts the engine in Docker
 ```
 
-In a second terminal, in the same folder:
+The first time, `foliwake dev` downloads the engine: a Docker image of about 240 MB. In a second terminal, in the same folder:
 
 ```sh
 node tools/crawl.mjs http://127.0.0.1:3000 2
 ```
 
-It follows every link and must end with `2 pages, 16 addresses, 0 problems`.
+It follows every link and must end with `2 pages, 17 addresses, 0 problems`.
 
-## 5. Run it locally
+## 5. Run it locally {#run-it-locally}
 
 Open `http://127.0.0.1:3000/`. The map shows the states of today. Scroll to "1859–1862: Queensland moves west" and go on slowly: "1861" turns red in the text, and South Australia grows to the west; then "1862", and Queensland does. The space bar goes from one year to the next. Press the underlined word "Tasmania" in the chapter before: the map goes to 1856, the first year of that name.
 
@@ -103,7 +132,7 @@ npm run walk -- http://127.0.0.1:3000/
 
 At every position one chapter must be in sight, the map must stand at the year that is marked in it, and no picture may cover a border, a name or a button. It must end with `0 problems`.
 
-## 6. The data
+## 6. The data {#the-data}
 
 **The source.** The outlines come from [Natural Earth](https://www.naturalearthdata.com) 5.1.1, 1:10m states and provinces, which is in the public domain. `DATA-LICENSE` lists the licence of every picture and file.
 
@@ -124,6 +153,8 @@ It says: from 1836 up to 1861, South Australia was the part of today's state tha
 **What is approximate.** Where a border was a river or a range, today's border stands in for it. The map shows each year as it ended. `npm test` checks that from 1829 on the colonies of every year cover the whole continent, without gaps and overlaps. It cannot check that a date is right: for that, each row names its document, and the page links them.
 
 `content/data/places.geojson`, the towns, is written by hand.
+
+**How the files get to the site.** There is no separate upload. In section 9, `foliwake connect` sends the code of your last commit, and `foliwake preview` sends everything in `content/`: the pages, the pictures, the borders and, when you have recorded a voice, the recordings. They end in the storage of your server: in this guide its own disk, a Docker volume; an S3-compatible bucket, when a server is installed with one. The commands are the same.
 
 **The voice.** The text of the page is the transcript: what is spoken is what is written, and only the way of saying it is settled elsewhere. `voice/spoken.mjs` holds these rules: "141° E" is "one hundred and forty-one degrees east", "26 January 1788" is "the twenty-sixth of January seventeen eighty-eight". Pictures and the lines about them are not read.
 
@@ -148,7 +179,7 @@ When the text of a chapter changes later, `npm test` fails and names the chapter
 
 Recordings are large for Git: ten of them are 3.4 MB, and a server takes at most 512 KiB of history from a folder without a repository address (section 13). On your own computer, keep them out of Git, with a file `content/audio/.gitignore` that says `*.mp3`. `foliwake preview` sends the files of the folder, committed or not. Keep the originals in a safe place.
 
-## 7. The Foliwake configuration
+## 7. The Foliwake configuration {#the-foliwake-configuration}
 
 `foliwake.config.json` names the folder of the pages and gives each file its address:
 
@@ -180,7 +211,7 @@ In `site.yaml`:
 
 **In the showroom** the same pages live below `/australia`. The showroom reads this folder with rules of its own, in the `foliwake.config.json` at the top of its repository. Its copy of the link table has `/australia` in front of every address.
 
-## 8. The page
+## 8. The page {#the-page}
 
 What happens when a reader opens the story:
 
@@ -212,7 +243,7 @@ picture: 149.6, -10.2, 162, -21.5
 - `show` makes areas and towns stand out. With `extent` the map moves closer.
 - `picture` is the piece of sea in which the picture of the chapter lies on a wide screen: west, north, east, south. With `picture-place: sydney` a thin line leads from it to that town.
 
-## 9. Preview
+## 9. Preview {#preview}
 
 Start a server on your computer. It asks for an e-mail address, sends no mail, and prints a link that signs you in:
 
@@ -221,33 +252,32 @@ foliwake docker install
 foliwake login http://localhost:8080
 ```
 
-Make a site for this folder, then give it the address rules and the permission for data files of section 7. These two commands are needed once, because a new site does not take them from the project file:
+Make a site for this folder. The command sends the code of your last commit, and the site takes the address rules and the permission for data files of section 7 from the project file:
 
 ```sh
-foliwake connect --create australia --repository none --server http://localhost:8080
-foliwake site set --site australia sources.0.mappings \
-  "$(node -p 'JSON.stringify(require("./foliwake.config.json").sites[0].sources[0].mappings)')"
-foliwake site set --site australia files '{}'
+foliwake connect --create my-australia --repository none --server http://localhost:8080
 ```
 
-Now build the preview:
+The command also prints next steps for a repository on GitHub. You do not need them here.
+
+Now build the preview. The command first uploads the pages, the pictures and the data files of `content/`, then the server makes the preview from them:
 
 ```sh
 foliwake preview
 ```
 
-It is at `http://australia.preview.localhost:8080/`. Only people with an account on your server can open it.
+It is at `http://my-australia.preview.localhost:8080/`. Only people with an account on your server can open it.
 
-## 10. Production
+## 10. Production {#production}
 
 **The first publication.** The command lists what will go live and asks. There are 4 pages, because the header and the footer are pages too:
 
 ```sh
 foliwake publish
-node tools/crawl.mjs http://australia.live.localhost:8080 2
+node tools/crawl.mjs http://my-australia.live.localhost:8080 2
 ```
 
-The site is at `http://australia.live.localhost:8080/`.
+The site is at `http://my-australia.live.localhost:8080/`.
 
 **An update** is section 11: there a border and its sentence change together.
 
@@ -264,10 +294,10 @@ It shows what will change and asks. A rollback returns the whole site to an earl
 ```sh
 git commit -am "Another colour for Victoria"
 foliwake preview
-foliwake publish --with-code
+foliwake publish        # asks before it releases the code too
 ```
 
-This makes two releases, first the code and then the pages.
+The code and the pages go live as one release, so one rollback takes back both.
 
 **A deletion.** To take this guide off the live site, first remove its line from `content/nav.md` and publish that, so that no link leads nowhere. Then:
 
@@ -280,7 +310,7 @@ Remove its line from `references/australia.json` too. That goes live with your n
 
 **A cache that was not refreshed.** This setup has no cache, so there is nothing to refresh. With a cache, a publication can succeed while the refresh fails; `foliwake operation recover --wait` tries the refresh again.
 
-## 11. Update the data
+## 11. Update the data {#update-the-data}
 
 Queensland took in the islands of Torres Strait in two steps, in 1872 and in 1879. The story adds them in 1879. Suppose you decide for 1872. That is one decision in two places, the data and the text, and they belong into one commit.
 
@@ -320,13 +350,13 @@ The first command returns the live page to the old text **and** the old borders.
 
 If nothing changed, `npm run borders` writes the same bytes, and `foliwake publish` says "Nothing to publish" and makes no release.
 
-## 12. Make it yours
+## 12. Make it yours {#make-it-yours}
 
 - **Another country.** Put your outlines into `pipeline/outlines/states.json`: a code and its rings for each part. Write your own table, and change the extent `CONTINENT` in `components/australia-map/drawing.js` and the years in `australia-map.js`. Countries that lie across 180° need more work.
 - **Another story.** Replace the chapters in `content/index.md`. `npm test` tells you when a chapter points to a name that does not exist in its years.
 - **Another look.** Colours of the page are at the top of `templates/australia/australia.css`, colours of the map at the top of `components/australia-map/australia-map.css`.
 - **More pictures and recordings.** With them the history of your repository soon passes 512 KiB, and then the server no longer takes the code from your folder. Put the repository on GitHub or GitLab and give its address to `foliwake connect` in place of `none`.
-- **This guide.** Edit `HOW-IT-IS-MADE.md` and run `npm run guide`, which copies it to the page you are reading.
+- **This guide.** Edit `HOW-IT-IS-MADE.md` and run `npm run guide`, which writes the page you are reading from it.
 
 When you are done, remove the server and everything on it:
 
@@ -334,7 +364,7 @@ When you are done, remove the server and everything on it:
 foliwake docker remove --delete-data
 ```
 
-## 13. Limits
+## 13. Limits {#limits}
 
 | Limit | Number | What would remove it |
 | --- | --- | --- |
@@ -344,7 +374,7 @@ foliwake docker remove --delete-data
 | Rollback | the whole site, not one page | planned for data sets, not for pages |
 | Detail of the borders | about 2 km | a smaller tolerance in `pipeline/outlines.mjs`, and larger files |
 
-## 14. Costs
+## 14. Costs {#costs}
 
 Measured on 15 December 2026 in Chromium, 1440 pixels wide, on the local server of section 9, without a cache:
 
