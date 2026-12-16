@@ -14,7 +14,7 @@ Needs Docker, Python 3.12 or newer, `zstd`, and the downloads of section 4 of th
 | `npm run test:pipeline` | `Ran 17 tests`, `OK`; without `FOLIWAKE_ENGINE` 5 of them are skipped |
 | `npm run check` | `0 errors, 0 warnings` |
 | `foliwake dev --port 3000` (keep it running) | `content OK, no diagnostics` |
-| `node tools/crawl.mjs http://127.0.0.1:3000 2` | `2 pages, 8 addresses, 0 problems` |
+| `node tools/crawl.mjs http://127.0.0.1:3000 2` | `2 pages, 9 addresses, 0 problems` |
 | `/#moves=e4.c5` in a browser | "Sicilian Defence", "11,434 games of January 2013" |
 
 Without the data file, `foliwake dev` still says that the content is OK, because the pointer is there. The link checker
@@ -55,7 +55,8 @@ that ask need `--yes`, and `foliwake publish` needs `--yes --with-code` when the
 
 - Do not commit a `.fwix` file or a download. Git keeps them forever.
 - In the showroom's repository, do not edit the shared files here (`styles/styles.css`, `scripts/components.js`,
-  `tools/crawl.mjs`, `access.yaml`, `jsconfig.json`, `.gitignore`, `LICENSE`). Edit the ones at the top and run
+  `components/guide-contents/`, `tools/crawl.mjs`, `tools/guide.mjs`, `access.yaml`, `jsconfig.json`, `.gitignore`,
+  `LICENSE`). Edit the ones at the top and run
   `npm run copies` there. The same command copies the block of this folder to the top.
 - Do not edit `content/how-this-is-made.md`: edit `HOW-IT-IS-MADE.md` and run `npm run guide`.
 - Do not publish, roll back or delete on a server unless the person who asked you said so.

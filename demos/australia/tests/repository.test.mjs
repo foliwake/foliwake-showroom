@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
+import { guidePage } from '../tools/guide.mjs';
+
 const MAX_COLUMNS = 120;
 const FROM_CREATE_FOLIWAKE = 'scripts/components.js'; // the block loader, kept as `foliwake create` wrote it
 const CODE_FOLDERS = ['components', 'pipeline', 'scripts', 'styles', 'templates', 'tests', 'tools', 'voice'];
@@ -31,7 +33,7 @@ test('the link table has every page with its address, and every name of the map 
 });
 
 test('the guide on the site is HOW-IT-IS-MADE.md', () => {
-  assert.equal(read('content/how-this-is-made.md'), read('HOW-IT-IS-MADE.md'), 'run: npm run guide');
+  assert.equal(read('content/how-this-is-made.md'), guidePage(read('HOW-IT-IS-MADE.md')), 'run: npm run guide');
 });
 
 test(`code lines have at most ${MAX_COLUMNS} columns`, () => {

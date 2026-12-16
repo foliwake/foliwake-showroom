@@ -42,6 +42,7 @@ The site is one Foliwake site, and each demo is a section of it.
 | `content/index.md` | The home page |
 | `content/frame/` | The header of the home page, the same as on foliwake.org, the footer, and one header for each demo with the way back |
 | `components/showroom-demo/`, `templates/home/`, `references/demo.json` | The code of the home page |
+| `components/guide-contents/` | The contents beside each guide. Written here and copied into every demo |
 | The other files in `components/`, `templates/`, `references/` | Copies from the demos. Do not edit them |
 | `styles/`, `scripts/`, `access.yaml` | The frame that all demos share |
 | `foliwake.config.json` | The sources: which folder fills which section, and the addresses of its pages |

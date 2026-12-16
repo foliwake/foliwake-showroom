@@ -11,7 +11,7 @@ Stop and report when a result is different.
 | `npm test` | `pass 28`, `fail 0` |
 | `npm run check` | `0 errors, 0 warnings` |
 | `foliwake dev --port 3000` (keep it running) | `content OK, no diagnostics` |
-| `node tools/crawl.mjs http://127.0.0.1:3000 2` | `2 pages, 25 addresses, 0 problems`; 15 in a copy without recordings |
+| `node tools/crawl.mjs http://127.0.0.1:3000 2` | `2 pages, 26 addresses, 0 problems`; 16 in a copy without recordings |
 | `npm run walk -- http://127.0.0.1:3000/` (needs Chrome) | `0 problems` |
 
 ## Correct a border
@@ -57,7 +57,8 @@ and `foliwake publish` needs `--yes --with-code` when the preview has new code.
 ## Do not
 
 - In the showroom's repository, do not edit the shared files here (`styles/styles.css`, `scripts/components.js`,
-  `tools/crawl.mjs`, `access.yaml`, `jsconfig.json`, `.gitignore`, `LICENSE`). Edit the ones at the top and run
+  `components/guide-contents/`, `tools/crawl.mjs`, `tools/guide.mjs`, `access.yaml`, `jsconfig.json`, `.gitignore`,
+  `LICENSE`). Edit the ones at the top and run
   `npm run copies` there. The same command copies the block of this folder to the top.
 - Do not edit `content/how-this-is-made.md`: edit `HOW-IT-IS-MADE.md` and run `npm run guide`.
 - Do not publish, roll back or delete on a server unless the person who asked you said so.

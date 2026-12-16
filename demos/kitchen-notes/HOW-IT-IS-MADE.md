@@ -26,6 +26,7 @@ What it does not do: there is no search, no form, no account for readers and no 
 | `components/kitchen-*/` | The four blocks: their fields, styles and scripts |
 | `templates/kitchen/` | The look of every page of this demo |
 | `references/kitchen.json` | The link table: the name of each page and its address |
+| `components/guide-contents/`, `tools/guide.mjs` | The contents beside this guide, and the script that writes this page from `HOW-IT-IS-MADE.md` |
 | `styles/styles.css` | The frame that all demos of the showroom share: header, footer, plain defaults |
 | `scripts/components.js` | The loader that starts the blocks, as `foliwake create` wrote it |
 | `drawings/` | The drawings as SVG. `npm run drawings` writes the pictures of `content/images/` |
@@ -71,7 +72,7 @@ The first time, `foliwake dev` downloads the engine: a Docker image of about 240
 node tools/crawl.mjs http://127.0.0.1:3000 12
 ```
 
-It follows every link and must end with `12 pages, 41 addresses, 0 problems`.
+It follows every link and must end with `12 pages, 42 addresses, 0 problems`.
 
 ## 5. Run it locally
 
@@ -240,7 +241,7 @@ If nothing changed, `foliwake publish` says "Nothing to publish" and makes no re
 - **Other recipes.** Replace the files in `content/` and the lines in `references/kitchen.json`. `npm test` tells you when they disagree.
 - **Another look.** Colours and fonts are at the top of `templates/kitchen/kitchen.css`.
 - **Photographs.** Put them next to the pages as JPEG, PNG or WebP; the engine makes smaller sizes. With photographs the history of your repository soon passes 512 KiB, and then the server no longer takes the code from your folder. Put the repository on GitHub or GitLab and give its address to `foliwake connect` in place of `none`.
-- **This guide.** Edit `HOW-IT-IS-MADE.md` and run `npm run guide`, which copies it to the page you are reading.
+- **This guide.** Edit `HOW-IT-IS-MADE.md` and run `npm run guide`, which writes the page you are reading from it.
 
 When you are done, remove the server and everything on it:
 

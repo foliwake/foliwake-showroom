@@ -10,7 +10,38 @@ authoring: blocks-v3
 
 Follow this guide from an empty folder, and you end with the same board on a server on your own computer: built from a month of real games, published, moved on to the next month, and taken one step back.
 
-## 1. What you get
+---
+
+:::section-metadata
+
+style: contents
+
+:::
+
+:::guide-contents
+
+Contents
+
+:::
+
+- [1. What you get](#what-you-get)
+- [2. What is in this folder](#what-is-in-this-folder)
+- [3. Versions](#versions)
+- [4. Build the sample](#build-the-sample)
+- [5. Run it locally](#run-it-locally)
+- [6. The data](#the-data)
+- [7. The Foliwake configuration](#the-foliwake-configuration)
+- [8. The page](#the-page)
+- [9. Preview](#preview)
+- [10. Production](#production)
+- [11. Update the data](#update-the-data)
+- [12. Make it yours](#make-it-yours)
+- [13. Limits](#limits)
+- [14. Costs](#costs)
+
+---
+
+## 1. What you get {#what-you-get}
 
 - A chess board that shows how often each reply was played, how those games ended, and the mean rating of the players who chose it.
 - One data file with every position of one month's games, up to the 15th move of each side: 2,320,725 positions, 31 MB. The page reads a few small parts of it.
@@ -21,7 +52,7 @@ Follow this guide from an empty folder, and you end with the same board on a ser
 
 What it does not do: it does not say which move is good, it does not look up a player or a game, and it covers one month at a time.
 
-## 2. What is in this folder
+## 2. What is in this folder {#what-is-in-this-folder}
 
 | Path | What it is |
 | --- | --- |
@@ -35,10 +66,11 @@ What it does not do: it does not say which move is good, it does not look up a p
 | `pipeline/` | The builder of the data file, in Python, with its last step in JavaScript |
 | `tests/` | Tests of the scripts, of the builder, and that the parts of the folder agree |
 | `tools/` | A link checker, and the script that writes `vendor/` |
+| `components/guide-contents/`, `tools/guide.mjs` | The contents beside this guide, and the script that writes this page from `HOW-IT-IS-MADE.md` |
 | `styles/styles.css`, `scripts/components.js` | The frame that all demos share, and the loader that starts the blocks |
 | `foliwake.config.json`, `site.yaml`, `access.yaml` | Settings: section 7 |
 
-## 3. Versions
+## 3. Versions {#versions}
 
 This guide was followed on 15 and 16 December 2026 on macOS with:
 
@@ -54,7 +86,7 @@ foliwake --version
 
 The page itself needs no installation: `package.json` lists only the tools that write `vendor/`. Foliwake is an early beta, and commands can change between versions.
 
-## 4. Build the sample
+## 4. Build the sample {#build-the-sample}
 
 The sample is the real data, because a smaller file would not show the point. Nothing here needs an account.
 
@@ -112,7 +144,7 @@ npm run check              # 0 errors: the server runs the same checks on the co
 
 Nothing has been uploaded yet. Section 5 shows the board on your computer. Section 6 says how the file gets to a site, and section 9 does it.
 
-## 5. Run it locally
+## 5. Run it locally {#run-it-locally}
 
 ```sh
 foliwake dev --watch
@@ -126,9 +158,9 @@ In a second terminal, in the same folder:
 node tools/crawl.mjs http://127.0.0.1:3000 2
 ```
 
-It follows every link and must end with `2 pages, 9 addresses, 0 problems`. One of the addresses is the script that reloads the page after a change; without `--watch` there are 8. Stop `foliwake dev` with Ctrl+C.
+It follows every link and must end with `2 pages, 10 addresses, 0 problems`. One of the addresses is the script that reloads the page after a change; without `--watch` there are 9. Stop `foliwake dev` with Ctrl+C.
 
-## 6. The data
+## 6. The data {#the-data}
 
 The games are the rated standard games that Lichess published for January 2013, under CC0. `DATA-SOURCES.md` has the details and all licences.
 
@@ -166,7 +198,7 @@ This uploads the file and writes a small text file beside it, the pointer `openi
 
 **Where it ends.** The file is kept in the storage of your server. In this guide that is the server's own disk, a Docker volume. When a server is installed with an S3-compatible bucket, it is that bucket. The commands are the same, but a file over 64 MiB needs the bucket, and one over 100 MB also a higher limit in the setting `files` (section 13).
 
-## 7. The Foliwake configuration
+## 7. The Foliwake configuration {#the-foliwake-configuration}
 
 In `foliwake.config.json`:
 
@@ -187,7 +219,7 @@ Foliwake reads the whole file when it accepts it, stores it under the hash of it
 
 **In the showroom** the same pages live below `/chess`, and `content/showroom.md` takes the place of `index.md`. The two differ in their ids and in the link to the data. The showroom has its own address rules for this folder, the same `files` setting, and a header with the way back. It puts `/chess` in front of every address in the link table.
 
-## 8. The page
+## 8. The page {#the-page}
 
 What happens when a reader opens the board and plays a move:
 
@@ -204,7 +236,7 @@ The line below the board, "Read so far", is written from the reader's own count 
 
 When something goes wrong, the page says what: no connection, a server that does not send parts of the file, a damaged file, or a file that was replaced while you were reading. The board works in all of these cases.
 
-## 9. Preview
+## 9. Preview {#preview}
 
 Start a server on your computer. It asks for an e-mail address, sends no mail, and prints a link that signs you in:
 
@@ -229,7 +261,7 @@ foliwake preview
 
 It says `1 uploaded, 31468838 bytes sent`. Later previews do not send the file again. The preview is at `http://my-chess.preview.localhost:8080/`. Only people with an account on your server can open it.
 
-## 10. Production
+## 10. Production {#production}
 
 **The first publication.** The command lists four pages, because the header and the footer are pages too, and asks:
 
@@ -274,7 +306,7 @@ A rollback returns the whole site to an earlier release. On your own copy that i
 
 **A cache that was not refreshed.** This setup has no cache, so there is nothing to refresh. With a cache, a publication can succeed while the refresh fails; `foliwake operation recover --wait` tries the refresh again.
 
-## 11. Update the data
+## 11. Update the data {#update-the-data}
 
 Build the next month beside the first one:
 
@@ -304,14 +336,14 @@ The page now begins with 123,961 games of February 2013. No code was changed.
 
 Give a new month a new file name, always. If the same games are built again, the file has the same bytes: nothing is sent, and "Nothing to publish" is the answer. Do not publish a file when its download does not match the checksum, or when the builder reports `games_with_unreadable_moves` above 0.
 
-## 12. Make it yours
+## 12. Make it yours {#make-it-yours}
 
 - **Another month.** Section 11, with another date. The months grew quickly; section 13 says how large a file may be. `--min-games 2` leaves out the positions that only one game reached, and makes the file much smaller: 2.6 MB instead of 31 MB for January 2013.
 - **Other openings.** Edit the list in `content/index.md`: a name, a colon and the moves. `npm test` plays every line. The name is also shown above the list of replies when a game begins with these moves.
 - **Another look.** Colours and fonts are at the top of `templates/chess/chess.css`, and the pieces are in `components/chess-explorer/pieces.js`.
 - **Other words.** All words of the board are in `components/chess-explorer/chess-explorer.json`.
 - **Other data.** The file format and its reader know nothing about chess. Whatever has a key and is looked up by it fits: stops and departures, products, words of a dictionary. Start from `pipeline/write_indexed_file.mjs` and `components/chess-explorer/openings-file.js`.
-- **This guide.** Edit `HOW-IT-IS-MADE.md` and run `npm run guide`, which copies it to the page you are reading.
+- **This guide.** Edit `HOW-IT-IS-MADE.md` and run `npm run guide`, which writes the page you are reading from it.
 
 When you are done, remove the server and everything on it:
 
@@ -319,7 +351,7 @@ When you are done, remove the server and everything on it:
 foliwake docker remove --delete-data
 ```
 
-## 13. Limits
+## 13. Limits {#limits}
 
 | Limit | Number | What would remove it |
 | --- | --- | --- |
@@ -349,7 +381,7 @@ The board counts only games with a move. It begins with 10,644,189 games, three 
 
 **Parts only.** The engine sends an indexed file over 8 MiB, so also the one of January 2013, in parts only: one range with both ends, at most 2 MiB. Opening the link to the file is refused with `403`. The page never asks for more than one block or one page of the index at a time, and its largest request is the first one, 64 KiB. This prevents a download in one go by accident. It does not protect the data: everybody can still read all of it, part by part.
 
-## 14. Costs
+## 14. Costs {#costs}
 
 Measured on 15 December 2026 in Chrome, 1440 pixels wide, on a local server without a cache:
 

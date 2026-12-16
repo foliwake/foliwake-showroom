@@ -1,0 +1,18 @@
+{
+  "$schema": "../../.foliwake/schemas/block-1.schema.json",
+  "label": {
+    "en": "Contents of a guide"
+  },
+  "description": {
+    "en": "The title over the list of a guide's sections. The list is ordinary Markdown below the block, because a field cannot hold a link to a place in the page. tools/guide.mjs writes both."
+  },
+  "fields": [
+    {
+      "name": "title",
+      "type": "text",
+      "label": {
+        "en": "Title"
+      }
+    }
+  ]
+}

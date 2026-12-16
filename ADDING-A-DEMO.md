@@ -32,7 +32,8 @@ demos/<demo>/
   linked with a path relative to the page.
 - **A block imports** only `@foliwake/block-kit` and files of blocks with the same code name.
 - **`package.json`** has the scripts `check` and `test`, and `"pages"`: the number of pages the link checker must find.
-- **`content/how-this-is-made.md`** is a copy of `HOW-IT-IS-MADE.md`; a test of the demo compares them.
+- **`content/how-this-is-made.md`** is written from `HOW-IT-IS-MADE.md` by `npm run guide`, which adds the list of the
+  sections and their anchors. A test of the demo compares them.
 - **`DATA-LICENSE`** holds the full text of CC0 1.0 for our own texts and drawings, below one sentence that names what
   it covers. Copy it from Kitchen Notes and change that sentence. Then list every third-party item that it does not
   cover, with its source and licence: data (OpenStreetMap, Natural Earth, Lichess), pictures and fonts. They keep their
@@ -57,8 +58,8 @@ demos/<demo>/
 - **No large data file in Git**, now or in its history: check with `git rev-list --objects --all`. A `.fwix` file is
   named in a `.gitignore` of the demo, and its pointer, `<file>.fwix.ptr`, is committed. `foliwake asset add` writes it.
   The link checker then says "Not checked" where the file is missing. Without a valid pointer it fails.
-- **The shared files** (`styles/styles.css`, `scripts/components.js`, `tools/crawl.mjs`, `access.yaml`, `jsconfig.json`,
-  `.gitignore`, `LICENSE`) are written into the folder by step 4. A different version in the demo is overwritten: put
+- **The shared files** (`styles/styles.css`, `scripts/components.js`, `components/guide-contents/`, `tools/crawl.mjs`,
+  `tools/guide.mjs`, `access.yaml`, `jsconfig.json`, `.gitignore`, `LICENSE`) are written into the folder by step 4. A different version in the demo is overwritten: put
   what the demo needs into its template, and what it ignores into a second `.gitignore` in a folder below.
 
 ## 3. Bring it in

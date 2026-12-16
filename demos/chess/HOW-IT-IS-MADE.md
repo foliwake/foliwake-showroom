@@ -35,6 +35,7 @@ What it does not do: it does not say which move is good, it does not look up a p
 | `pipeline/` | The builder of the data file, in Python, with its last step in JavaScript |
 | `tests/` | Tests of the scripts, of the builder, and that the parts of the folder agree |
 | `tools/` | A link checker, and the script that writes `vendor/` |
+| `components/guide-contents/`, `tools/guide.mjs` | The contents beside this guide, and the script that writes this page from `HOW-IT-IS-MADE.md` |
 | `styles/styles.css`, `scripts/components.js` | The frame that all demos share, and the loader that starts the blocks |
 | `foliwake.config.json`, `site.yaml`, `access.yaml` | Settings: section 7 |
 
@@ -126,7 +127,7 @@ In a second terminal, in the same folder:
 node tools/crawl.mjs http://127.0.0.1:3000 2
 ```
 
-It follows every link and must end with `2 pages, 9 addresses, 0 problems`. One of the addresses is the script that reloads the page after a change; without `--watch` there are 8. Stop `foliwake dev` with Ctrl+C.
+It follows every link and must end with `2 pages, 10 addresses, 0 problems`. One of the addresses is the script that reloads the page after a change; without `--watch` there are 9. Stop `foliwake dev` with Ctrl+C.
 
 ## 6. The data
 
@@ -311,7 +312,7 @@ Give a new month a new file name, always. If the same games are built again, the
 - **Another look.** Colours and fonts are at the top of `templates/chess/chess.css`, and the pieces are in `components/chess-explorer/pieces.js`.
 - **Other words.** All words of the board are in `components/chess-explorer/chess-explorer.json`.
 - **Other data.** The file format and its reader know nothing about chess. Whatever has a key and is looked up by it fits: stops and departures, products, words of a dictionary. Start from `pipeline/write_indexed_file.mjs` and `components/chess-explorer/openings-file.js`.
-- **This guide.** Edit `HOW-IT-IS-MADE.md` and run `npm run guide`, which copies it to the page you are reading.
+- **This guide.** Edit `HOW-IT-IS-MADE.md` and run `npm run guide`, which writes the page you are reading from it.
 
 When you are done, remove the server and everything on it:
 

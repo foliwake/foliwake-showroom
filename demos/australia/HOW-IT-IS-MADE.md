@@ -32,6 +32,7 @@ What it does not do: it loads no map tiles and no map library. It shows no borde
 | `components/australia-map/` | The block of the map: its fields, styles and scripts |
 | `templates/australia/` | The look of every page of this demo, and its typeface |
 | `references/australia.json` | The link table: pages with their addresses, and the names of the map |
+| `components/guide-contents/`, `tools/guide.mjs` | The contents beside this guide, and the script that writes this page from `HOW-IT-IS-MADE.md` |
 | `styles/styles.css` | The frame that all demos of the showroom share: header, footer, plain defaults |
 | `scripts/components.js` | The loader that starts the blocks, as `foliwake create` wrote it |
 | `tools/`, `tests/` | A link checker, and checks of the borders, the story, the voice and the folder |
@@ -84,7 +85,7 @@ The first time, `foliwake dev` downloads the engine: a Docker image of about 240
 node tools/crawl.mjs http://127.0.0.1:3000 2
 ```
 
-It follows every link and must end with `2 pages, 16 addresses, 0 problems`.
+It follows every link and must end with `2 pages, 17 addresses, 0 problems`.
 
 ## 5. Run it locally
 
@@ -324,7 +325,7 @@ If nothing changed, `npm run borders` writes the same bytes, and `foliwake publi
 - **Another story.** Replace the chapters in `content/index.md`. `npm test` tells you when a chapter points to a name that does not exist in its years.
 - **Another look.** Colours of the page are at the top of `templates/australia/australia.css`, colours of the map at the top of `components/australia-map/australia-map.css`.
 - **More pictures and recordings.** With them the history of your repository soon passes 512 KiB, and then the server no longer takes the code from your folder. Put the repository on GitHub or GitLab and give its address to `foliwake connect` in place of `none`.
-- **This guide.** Edit `HOW-IT-IS-MADE.md` and run `npm run guide`, which copies it to the page you are reading.
+- **This guide.** Edit `HOW-IT-IS-MADE.md` and run `npm run guide`, which writes the page you are reading from it.
 
 When you are done, remove the server and everything on it:
 

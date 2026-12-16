@@ -1,4 +1,4 @@
 {
   "label": "Kitchen Notes",
-  "blocks": ["kitchen-shelf", "kitchen-time", "kitchen-ingredients", "kitchen-tip"]
+  "blocks": ["kitchen-shelf", "kitchen-time", "kitchen-ingredients", "kitchen-tip", "guide-contents"]
 }
