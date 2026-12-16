@@ -1,4 +1,4 @@
-"""The payload of one position, format tag `chess-openings/2` (HOW-IT-IS-MADE.md, section 6).
+"""The payload of one position, format tag `chess-openings/2` (HOW-IT-IS-MADE.md, section 13).
 
     move count (varint, at least 1), then per move, most played first:
       move          u16 little-endian: from | to << 6 | promotion << 12 (squares a1 = 0 to h8 = 63;

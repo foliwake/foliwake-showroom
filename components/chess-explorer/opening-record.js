@@ -1,4 +1,4 @@
-// The payload of one position, format tag `chess-openings/2` (HOW-IT-IS-MADE.md, section 6).
+// The payload of one position, format tag `chess-openings/2` (HOW-IT-IS-MADE.md, section 13).
 // The writer is pipeline/opening_record.py; both are tested against tests/fixtures/record-v2.json.
 //
 // The record is exact: it holds the number of rated games and the sum of their ratings, not a mean.

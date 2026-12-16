@@ -22,7 +22,7 @@ demos/<demo>/
 ├── tests/                        *.test.mjs, run by `npm test`
 ├── foliwake.config.json, site.yaml, package.json
 ├── template.json                 what a reader's copy leaves out, and a note for the reader
-├── HOW-IT-IS-MADE.md             the same 14 sections, in the same order
+├── HOW-IT-IS-MADE.md             14 sections as in Kitchen Notes, unless the demo teaches something else
 ├── AGENTS.md, README.md, DATA-LICENSE
 └── pipeline/, drawings/ …        what only this demo needs
 ```
