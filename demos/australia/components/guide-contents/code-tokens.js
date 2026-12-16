@@ -1,12 +1,9 @@
-// Cuts the code of a guide into pieces that the style sheet can colour. A small set of rules for each language the guides
-// use, not a parser: what no rule names stays plain text, and the pieces together are always the text as it was.
+// Cuts the code of a guide into pieces that the style sheet can colour. A small set of rules for each language of the
+// guides, not a parser: what no rule names stays plain text, and the pieces together are always the text as it was.
 
-// A command: the first word of a line, or after one of && || | ( and a pipe. Not on a line that goes on from "\".
+// A command: the first word of a line, or after one of && || | (. A line continued with a backslash is one line.
 const COMMAND = /(?<=(?<!\\\n[ \t]*)^[ \t]*|(?:&&|\|\|?|\()[ \t]*)[\w.~$][\w./~-]*(?=\s|$)/;
-const JS_WORDS = [
-  'async', 'await', 'const', 'else', 'export', 'for', 'from', 'function', 'if', 'import', 'let', 'new', 'null', 'of',
-  'return', 'true', 'false',
-];
+const JS_WORD = /\b(?:async|await|const|else|export|false|for|from|function|if|import|let|new|null|of|return|true)\b/;
 const QUOTED = /"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'/;
 const NUMBER = /(?<![\w.#-])-?\d+(?:\.\d+)?(?![\w.])/;
 
@@ -22,7 +19,7 @@ const RULES = {
   js: {
     comment: /\/\/.*|\/\*[^]*?\*\//,
     string: new RegExp(`${QUOTED.source}|\`[^\`]*\``),
-    command: new RegExp(`\\b(?:${JS_WORDS.join('|')})\\b`),
+    command: JS_WORD,
     variable: /[A-Za-z_$][\w$]*(?=\()/,
     option: NUMBER,
   },

@@ -1,4 +1,4 @@
-// The colours of the code in the guides: nothing of the text is lost, and the pieces are what a reader would say they are.
+// The colours of the code in the guides: nothing of the text is lost, and the pieces are what a reader would call them.
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
