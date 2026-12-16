@@ -17,7 +17,7 @@ Follow this guide from an empty folder, and you end with the same board on a ser
 - The builder that counts the games and writes the file. The same games always give the same file, byte for byte.
 - Two pages: the board and this guide.
 
-**The live page uses a larger month.** [showroom.foliwake.org/chess](https://showroom.foliwake.org/chess) reads January 2017: more than 10 million games in one file of 2.1 GB. This guide builds January 2013, 31 MB, because anybody can build and run that on their own computer. A file over 64 MiB needs a newer engine than this guide, and an S3-compatible store. The pages, the scripts and the builder are the same. Section 13 says what differs.
+**The live page uses a larger month.** [showroom.foliwake.org/chess](https://showroom.foliwake.org/chess) reads January 2017: more than 10 million games in one file of 2.1 GB. This guide builds January 2013, 31 MB, because anybody can build and run that on their own computer. A file over 64 MiB needs an S3-compatible store and one more command, `foliwake asset add`. The pages, the scripts and the builder are the same. Section 13 says what differs.
 
 What it does not do: it does not say which move is good, it does not look up a player or a game, and it covers one month at a time.
 
@@ -43,8 +43,8 @@ What it does not do: it does not say which move is good, it does not look up a p
 This guide was followed on 15 and 16 December 2026 on macOS with:
 
 - Node.js 22.23 and Git. You need Node.js 22.22 or newer.
-- The Foliwake engine at commit `cf965e75`, the first one that accepts this kind of data file. The public image `ghcr.io/foliwake/foliwake:main` is at this commit or later.
-- A build of the `foliwake` command from shortly before its release 0.16.0. Version 0.15.0 and older cannot send this kind of data file to a server.
+- The `foliwake` command 0.16.0. Older versions cannot send this kind of data file to a server.
+- The Foliwake engine: the public image `ghcr.io/foliwake/foliwake:main` at commit `03c04c0`.
 - Python 3.14, python-chess 1.11.2, NumPy 2.5.5 and zstd, for the builder. You need Python 3.12 or newer.
 
 ```sh
@@ -67,7 +67,7 @@ cd my-chess
 
 The name of the folder is also the name of your site in section 9: at most 12 lowercase letters, digits and hyphens. If you choose another one, use it wherever `my-chess` stands below. The data file is not part of the download: the next steps build it, and until then the board has no numbers.
 
-**Prepare the builder.** Its last step uses the engine's own writer for the file format. That package is not on npm yet, so it is built from the engine's source. The checkout takes about 700 MB; you can delete it afterwards:
+**Prepare the builder.** It needs one part of Foliwake that is not on npm yet: the library that writes this kind of data file, `.fwix`. So the first commands below get the source code of the whole engine and build that library from it. Only a small part of it is used, but the repository comes with its history and the tools for the build, about 700 MB. You can delete the folder `foliwake-engine` when the data file is built:
 
 ```sh
 git clone https://github.com/foliwake/foliwake ../foliwake-engine
@@ -110,13 +110,15 @@ npm run test:pipeline      # 17 tests pass
 npm run check              # 0 errors: the server runs the same checks on the code
 ```
 
+Nothing has been uploaded yet. Section 5 shows the board on your computer. Section 6 says how the file gets to a site, and section 9 does it.
+
 ## 5. Run it locally
 
 ```sh
 foliwake dev --watch
 ```
 
-Open `http://127.0.0.1:3000/`. The list must begin with `e4`, played in 72,488 of 121,332 games. Play it, then `c5`: the title is now "Sicilian Defence", and 11,434 games went on from there.
+The first time, `foliwake dev` downloads the engine: a Docker image of about 240 MB. Open `http://127.0.0.1:3000/`. The list must begin with `e4`, played in 72,488 of 121,332 games. Play it, then `c5`: the title is now "Sicilian Defence", and 11,434 games went on from there.
 
 In a second terminal, in the same folder:
 
@@ -149,6 +151,20 @@ The builder works in three steps:
 | Positions | 2,320,725 | 2,363,010 |
 | Data file | 31,468,838 bytes | 32,038,769 bytes |
 | Time to build, 9 workers | 35 s | 33 s |
+
+### How the file gets to the site
+
+**Up to 64 MiB**, as in this guide, there is no step of its own: `foliwake preview` in section 9 sends the data file together with the pages.
+
+**A larger file goes first**, with a command of its own. The live page does it so:
+
+```sh
+foliwake asset add content/data/openings-2017-01.fwix
+```
+
+This uploads the file and writes a small text file beside it, the pointer `openings-2017-01.fwix.ptr`. The pointer holds the size and the SHA-256 of the data file, and Git keeps it in place of the file. Then `foliwake preview` sends the pages and the pointer.
+
+**Where it ends.** The file is kept in the storage of your server. In this guide that is the server's own disk, a Docker volume. When a server is installed with an S3-compatible bucket, it is that bucket. The commands are the same, but a file over 64 MiB needs the bucket, and one over 100 MB also a higher limit in the setting `files` (section 13).
 
 ## 7. The Foliwake configuration
 
@@ -197,7 +213,7 @@ foliwake docker install
 foliwake login http://localhost:8080
 ```
 
-Make a site for this folder. It takes the two settings of section 7 from the project file:
+Make a site for this folder. The command sends the code of your last commit, and the site takes the two settings of section 7 from the project file:
 
 ```sh
 foliwake connect --create my-chess --repository none --server http://localhost:8080
@@ -205,13 +221,13 @@ foliwake connect --create my-chess --repository none --server http://localhost:8
 
 The command also prints next steps for a repository on GitHub. You do not need them here.
 
-Now build the preview:
+Now build the preview. **This command also uploads the data file**: first the file, then the pages, and then the server makes the preview from them:
 
 ```sh
 foliwake preview
 ```
 
-It sends the data file first (`1 uploaded, 31468838 bytes sent`) and the pages after it. The preview is at `http://my-chess.preview.localhost:8080/`. Only people with an account on your server can open it.
+It says `1 uploaded, 31468838 bytes sent`. Later previews do not send the file again. The preview is at `http://my-chess.preview.localhost:8080/`. Only people with an account on your server can open it.
 
 ## 10. Production
 
@@ -307,7 +323,7 @@ foliwake docker remove --delete-data
 
 | Limit | Number | What would remove it |
 | --- | --- | --- |
-| Size of the data file | 64 MiB with the engine of section 3 | a newer engine: up to 2 GiB, see below |
+| Size of the data file | 64 MiB with the server of this guide | a server with an S3-compatible store, and `foliwake asset add`: up to 2 GiB |
 | A lookup | by the whole position only | nothing: another question needs another file |
 | Openings | one month of games runs out after the common lines | a larger month |
 | The first 30 half-moves of a game | `--max-ply` of the builder | a larger file |
@@ -324,14 +340,14 @@ foliwake docker remove --delete-data
 | Positions | 2,320,725 | 159,494,129 |
 | Data file | 31,468,838 bytes | 2,097,318,347 bytes |
 | Time to build | 35 s with 9 workers | 38 minutes with 5 workers, on a laptop that was busy with other work |
-| Engine | commit `cf965e75` | a newer one, which accepts indexed files over 64 MiB |
+| Engine | commit `cf965e75` or later | commit `f368a1d7` or later |
 | Setting `files` | `{"allow":["indexed"]}` | `{"allow":["indexed"],"limits":{"indexed":{"maxBytes":2147483648}}}` |
 | Store | any | S3-compatible; a folder on the server's disk does not take a file of this size |
-| How the file gets there | `foliwake preview` sends it | `foliwake asset add` sends it in parts, and the server checks all of it |
+| How the file gets there (section 6) | `foliwake preview` sends it | `foliwake asset add` sends it in parts, and the server checks all of it; then `foliwake preview` |
 
 The board counts only games with a move. It begins with 10,644,189 games, three more than in the table: three times a game came back to the first position and went on with another move, and it counts for both. The builder needs only the other month in its command; `--workers 5` was the one other option, and it does not change the file. The live file was built with an earlier version of `pipeline/build_openings.py`, which counts in the same way: both versions give the same file for January 2013, byte for byte. Its work files, which are deleted at the end, took about 9.3 GB when the counting was done. `foliwake dev` does not serve a file over 64 MiB: the page opens, and the board has no numbers. To see them, you need a server with such a store, as [PUBLISH.md](https://github.com/foliwake/foliwake-showroom/blob/main/PUBLISH.md) of the showroom describes.
 
-**Parts only.** The newer engine sends an indexed file over 8 MiB, so also the one of January 2013, in parts only: one range with both ends, at most 2 MiB. Opening the link to the file is refused with `403`. The page never asks for more than one block or one page of the index at a time, and its largest request is the first one, 64 KiB. This prevents a download in one go by accident. It does not protect the data: everybody can still read all of it, part by part.
+**Parts only.** The engine sends an indexed file over 8 MiB, so also the one of January 2013, in parts only: one range with both ends, at most 2 MiB. Opening the link to the file is refused with `403`. The page never asks for more than one block or one page of the index at a time, and its largest request is the first one, 64 KiB. This prevents a download in one go by accident. It does not protect the data: everybody can still read all of it, part by part.
 
 ## 14. Costs
 

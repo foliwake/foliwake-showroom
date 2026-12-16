@@ -41,7 +41,7 @@ What it does not do: it loads no map tiles and no map library. It shows no borde
 
 ## 3. Versions
 
-This guide was followed on 16 December 2026 with Node.js 22.23, a build of the `foliwake` command from shortly before its release 0.16.0, and the server image `ghcr.io/foliwake/foliwake:main` at commit `cf965e75`. If `foliwake dev` says `unknown key "files"`, your image of the server is too old: `docker pull ghcr.io/foliwake/foliwake:main`. You need Node.js 22.22 or newer, Git, and Docker 23 or newer with Compose 2.24 or newer. The project has no dependencies, so there is no lockfile and nothing to install for it.
+This guide was followed on 16 December 2026 with Node.js 22.23, the `foliwake` command 0.16.0, and the server image `ghcr.io/foliwake/foliwake:main` at commit `03c04c0`. If `foliwake dev` says `unknown key "files"`, your image of the server is too old: `docker pull ghcr.io/foliwake/foliwake:main`. You need Node.js 22.22 or newer, Git, and Docker 23 or newer with Compose 2.24 or newer. The project has no dependencies, so there is no lockfile and nothing to install for it.
 
 ```sh
 npm install -g foliwake@0.16.0
@@ -78,7 +78,7 @@ npm run check           # 0 errors: the server runs the same checks on the code
 foliwake dev --watch    # leave it running; it starts the engine in Docker
 ```
 
-In a second terminal, in the same folder:
+The first time, `foliwake dev` downloads the engine: a Docker image of about 240 MB. In a second terminal, in the same folder:
 
 ```sh
 node tools/crawl.mjs http://127.0.0.1:3000 2
@@ -121,6 +121,8 @@ It says: from 1836 up to 1861, South Australia was the part of today's state tha
 **What is approximate.** Where a border was a river or a range, today's border stands in for it. The map shows each year as it ended. `npm test` checks that from 1829 on the colonies of every year cover the whole continent, without gaps and overlaps. It cannot check that a date is right: for that, each row names its document, and the page links them.
 
 `content/data/places.geojson`, the towns, is written by hand.
+
+**How the files get to the site.** There is no separate upload. In section 9, `foliwake connect` sends the code of your last commit, and `foliwake preview` sends everything in `content/`: the pages, the pictures, the borders and, when you have recorded a voice, the recordings. They end in the storage of your server: in this guide its own disk, a Docker volume; an S3-compatible bucket, when a server is installed with one. The commands are the same.
 
 **The voice.** The text of the page is the transcript: what is spoken is what is written, and only the way of saying it is settled elsewhere. `voice/spoken.mjs` holds these rules: "141° E" is "one hundred and forty-one degrees east", "26 January 1788" is "the twenty-sixth of January seventeen eighty-eight". Pictures and the lines about them are not read.
 
@@ -218,7 +220,7 @@ foliwake docker install
 foliwake login http://localhost:8080
 ```
 
-Make a site for this folder. It takes the address rules and the permission for data files of section 7 from the project file:
+Make a site for this folder. The command sends the code of your last commit, and the site takes the address rules and the permission for data files of section 7 from the project file:
 
 ```sh
 foliwake connect --create my-australia --repository none --server http://localhost:8080
@@ -226,7 +228,7 @@ foliwake connect --create my-australia --repository none --server http://localho
 
 The command also prints next steps for a repository on GitHub. You do not need them here.
 
-Now build the preview:
+Now build the preview. The command first uploads the pages, the pictures and the data files of `content/`, then the server makes the preview from them:
 
 ```sh
 foliwake preview

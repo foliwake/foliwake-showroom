@@ -35,7 +35,7 @@ What it does not do: there is no search, no form, no account for readers and no 
 
 ## 3. Versions
 
-This guide was followed on 16 December 2026 with Node.js 22.23, a build of the `foliwake` command from shortly before its release 0.16.0, and the server image `ghcr.io/foliwake/foliwake:main` at commit `cf965e75`. You need Node.js 22.22 or newer, Git, and Docker 23 or newer with Compose 2.24 or newer. The project has no dependencies, so there is no lockfile and nothing to install for it.
+This guide was followed on 16 December 2026 with Node.js 22.23, the `foliwake` command 0.16.0, and the server image `ghcr.io/foliwake/foliwake:main` at commit `03c04c0`. You need Node.js 22.22 or newer, Git, and Docker 23 or newer with Compose 2.24 or newer. The project has no dependencies, so there is no lockfile and nothing to install for it.
 
 ```sh
 npm install -g foliwake@0.16.0
@@ -65,7 +65,7 @@ npm run check           # 0 errors: the server runs the same checks on the code
 foliwake dev --watch    # leave it running; it starts the engine in Docker
 ```
 
-In a second terminal, in the same folder:
+The first time, `foliwake dev` downloads the engine: a Docker image of about 240 MB. In a second terminal, in the same folder:
 
 ```sh
 node tools/crawl.mjs http://127.0.0.1:3000 12
@@ -82,6 +82,8 @@ Change a sentence in `content/lentil-soup.md` and save: the page in the browser 
 ## 6. The data
 
 The recipes and the drawings were made for this demo; nothing comes from another source. They are dedicated to the public domain under CC0 1.0 (`DATA-LICENSE`), so you may copy and change them without asking. The code is under Apache-2.0 (`LICENSE`).
+
+**How the files get to the site.** There is no separate upload. In section 9, `foliwake connect` sends the code of your last commit, and `foliwake preview` sends the pages and the pictures of `content/`. They end in the storage of your server: in this guide its own disk, a Docker volume; an S3-compatible bucket, when a server is installed with one. The commands are the same.
 
 The pictures in the folder take about 300 KB. Each drawing is written out at 720 pixels for its recipe and at 216 pixels for the list.
 
@@ -147,7 +149,7 @@ foliwake docker install
 foliwake login http://localhost:8080
 ```
 
-Make a site for this folder. It takes the address rules of section 7 from the project file:
+Make a site for this folder. The command sends the code of your last commit, and the site takes the address rules of section 7 from the project file:
 
 ```sh
 foliwake connect --create my-kitchen --repository none --server http://localhost:8080
@@ -155,7 +157,7 @@ foliwake connect --create my-kitchen --repository none --server http://localhost
 
 The command also prints next steps for a repository on GitHub. You do not need them here.
 
-Now build the preview:
+Now build the preview. The command first uploads the pages and the pictures of `content/`, then the server makes the preview from them:
 
 ```sh
 foliwake preview
