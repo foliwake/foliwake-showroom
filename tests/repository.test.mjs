@@ -113,6 +113,26 @@ test('no demo contains the Foliwake wordmark, which is a trademark and not free 
   for (const file of files) assert.ok(!readFileSync(urlOf(`demos/${file}`)).equals(wordmark), file);
 });
 
+test('`foliwake create --template` can take every demo', () => {
+  for (const demo of demos) {
+    const { leaveOut = [], note = '', ...unknown } = readJson(`demos/${demo}/template.json`);
+    assert.deepEqual(unknown, {}, `${demo}: unknown keys in template.json`);
+    for (const path of leaveOut) assert.ok(existsSync(urlOf(`demos/${demo}/${path}`)), `${demo} has no ${path}`);
+    assert.ok(note.length <= 300 && !/\p{Cc}/u.test(note), `${demo}: the note is one line of at most 300 characters`);
+    for (const rule of readJson(`demos/${demo}/foliwake.config.json`).sites[0].sources[0].mappings) {
+      assert.deepEqual(Object.keys(rule), ['match', 'path'], `${demo}: the command takes no other key in a rule`);
+    }
+  }
+});
+
+test('a copy of a demo does not get the first page of the showroom, nor its data', () => {
+  for (const demo of demos.filter((name) => firstPageOf(name) === 'showroom.md')) {
+    const [, file] = DATA_LINK.exec(read(`demos/${demo}/content/showroom.md`));
+    const { leaveOut } = readJson(`demos/${demo}/template.json`);
+    assert.deepEqual(leaveOut, ['content/showroom.md', `content/data/${file}.ptr`]);
+  }
+});
+
 test('the home page lists every demo, with its guide', () => {
   const home = read('content/index.md');
   const listed = [...home.matchAll(/^\[Open [^\]]+\]\(demo:([a-z0-9-]+)\)$/gm)].map((match) => match[1]);
