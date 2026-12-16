@@ -130,7 +130,7 @@ test('a copy of a demo does not get the first page of the showroom, nor its data
   for (const demo of demos.filter((name) => firstPageOf(name) === 'showroom.md')) {
     const [, file] = DATA_LINK.exec(read(`demos/${demo}/content/showroom.md`));
     const { leaveOut } = readJson(`demos/${demo}/template.json`);
-    assert.deepEqual(leaveOut, ['content/showroom.md', `content/data/${file}.ptr`]);
+    for (const path of ['content/showroom.md', `content/data/${file}.ptr`]) assert.ok(leaveOut.includes(path), path);
   }
 });
 

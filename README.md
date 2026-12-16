@@ -5,7 +5,7 @@ Small sites made with [Foliwake](https://foliwake.org), to open, read and copy:
 
 | Demo | What it is | How it is made |
 | --- | --- | --- |
-| [Every Opening](https://showroom.foliwake.org/chess) | A chess board that shows what people played in the same position, read in small pieces from one file of 2 GB | [Guide](demos/chess/HOW-IT-IS-MADE.md) |
+| [Every Opening](https://showroom.foliwake.org/chess) | How to publish a file that is too big for Git: a chess board that reads small pieces of one file of 2 GB | [Guide](demos/chess/HOW-IT-IS-MADE.md) |
 | [Australia](https://showroom.foliwake.org/australia) | A story with a map that follows the years, and a voice that reads it | [Guide](demos/australia/HOW-IT-IS-MADE.md) |
 | [Kitchen Notes](https://showroom.foliwake.org/kitchen-notes) | Ten recipes on one time scale | [Guide](demos/kitchen-notes/HOW-IT-IS-MADE.md) |
 

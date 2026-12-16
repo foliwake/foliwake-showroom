@@ -9,7 +9,7 @@ Needs Docker, Python 3.12 or newer, `zstd`, and the downloads of section 4 of th
 
 | Command | Expected |
 | --- | --- |
-| `shasum -a 256 content/data/openings-2013-01.fwix` after section 4 | `c369cd36db44…cc565a8`, the hash in the `.ptr` file beside it |
+| `shasum -a 256 content/data/openings-2013-01.fwix` after section 4 | `c369cd36db4494d5d22b4dd0632b9d28a556f057544f7f4b61d3f23e4cc565a8` |
 | `npm test` | `pass 70`, `fail 0`; without `FOLIWAKE_ENGINE` 8 of them are skipped |
 | `npm run test:pipeline` | `Ran 17 tests`, `OK`; without `FOLIWAKE_ENGINE` 5 of them are skipped |
 | `npm run check` | `0 errors, 0 warnings` |
@@ -17,13 +17,14 @@ Needs Docker, Python 3.12 or newer, `zstd`, and the downloads of section 4 of th
 | `node tools/crawl.mjs http://127.0.0.1:3000 2` | `2 pages, 9 addresses, 0 problems` |
 | `/#moves=e4.c5` in a browser | "Sicilian Defence", "11,434 games of January 2013" |
 
-Without the data file, `foliwake dev` still says that the content is OK, because the pointer is there. The link checker
-then says `Not checked: the data file is not here, only its pointer`, and the page says that the server did not send the
-part of the file.
+Without the data file, `foliwake dev` shows an error in place of the board's page, because a copy has no pointer until
+`foliwake asset add` has written it. With the pointer and without the file, the content is OK, the link checker says
+`Not checked: the data file is not here, only its pointer`, and the board says that it got no part of the file.
 
 ## Change the month
 
-1. Follow section 11 of the guide. The only line to change is the link in `content/index.md`.
+1. Follow section 10 of the guide: build, `foliwake asset add`, commit the pointer, preview, publish. The only line to
+   change is the link in `content/index.md`.
 2. Keep the form of the file name, `openings-YYYY-MM.fwix`: the page reads the month from it.
 3. Do not write a number of games into a text or a script of the page. The page takes it from the file.
 4. `content/showroom.md` is not part of this site, and nothing here links it: it takes the place of `index.md` in the showroom, with a larger
@@ -36,7 +37,7 @@ Add a line `- Name: 1. e4 e5 2. …` to the list in `content/index.md`. `npm tes
 
 ## Publish on a local server
 
-Follow sections 9 and 10 of the guide, with the `foliwake` command 0.16.0 or newer. Without a terminal, the commands
+Follow sections 6, 7 and 9 of the guide, with the `foliwake` command 0.16.0 or newer. Without a terminal, the commands
 that ask need `--yes`, and `foliwake publish` needs `--yes --with-code` when the preview has new code.
 `foliwake preview` sends the files of `content/` as they are, but the code of the last commit: commit code first.
 

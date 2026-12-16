@@ -1,7 +1,8 @@
 # Every Opening
 
-A chess board that shows what people played in the same position, published with [Foliwake](https://foliwake.org). All
-answers come from one prepared data file, and the page reads only the parts it needs. There is no database behind it.
+How to publish a data file that is too big for Git, and read single records of it in the browser. The example is a chess
+board that shows what people played in the same position, published with [Foliwake](https://foliwake.org). All answers
+come from one prepared data file, and the page reads only the parts it needs. There is no database behind it.
 Here that file holds January 2013 and has 31 MB; on
 [showroom.foliwake.org/chess](https://showroom.foliwake.org/chess) it holds January 2017 and has 2 GB.
 
