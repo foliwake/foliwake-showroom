@@ -21,6 +21,7 @@ demos/<demo>/
 ├── references/<code name>.json   the link table: every page, with its address as a site at "/"
 ├── tests/                        *.test.mjs, run by `npm test`
 ├── foliwake.config.json, site.yaml, package.json
+├── template.json                 what a reader's copy leaves out, and a note for the reader
 ├── HOW-IT-IS-MADE.md             the same 14 sections, in the same order
 ├── AGENTS.md, README.md, DATA-LICENSE
 └── pipeline/, drawings/ …        what only this demo needs
@@ -36,6 +37,23 @@ demos/<demo>/
   it covers. Copy it from Kitchen Notes and change that sentence. Then list every third-party item that it does not
   cover, with its source and licence: data (OpenStreetMap, Natural Earth, Lichess), pictures and fonts. They keep their
   own licences, and where a licence asks for a credit, the page shows it. The code is Apache-2.0.
+- **`template.json`** is for `foliwake create <folder> --template <demo>`, a command that comes after `foliwake` 0.15.0.
+  It copies this folder for a reader. Without the file, the demo cannot be copied that way; `{}` is enough. The file
+  itself is not copied.
+
+  ```json
+  {
+    "leaveOut": ["content/audio"],
+    "note": "The recorded voice is not free to reuse. HOW-IT-IS-MADE.md, section 6, says how to record your own."
+  }
+  ```
+
+  - `leaveOut` lists files and folders that a copy does not get: what its licence does not allow, or what only the
+    showroom needs. Each of them must exist.
+  - A link to such a file must be a paragraph of its own; it is left out too. A link inside a sentence makes the command
+    refuse the demo.
+  - `note` is one line of at most 300 characters. The command prints it.
+  - In the `foliwake.config.json` of the demo, a rule of `mappings` may have only `match` and `path`.
 - **No `.github/`** in the folder: this repository has one set of checks.
 - **No large data file in Git**, now or in its history: check with `git rev-list --objects --all`. A `.fwix` file is
   named in a `.gitignore` of the demo, and its pointer, `<file>.fwix.ptr`, is committed. `foliwake asset add` writes it.
@@ -72,9 +90,9 @@ Then change, in the demo: the commands in section 4 of its guide and in its READ
      are allowed. A file over 64 MiB also needs the engine of PUBLISH.md, step 1.
    - The site on the server needs the same setting (PUBLISH.md, step 4).
    - A demo can show larger data here than in its own folder. Then `content/showroom.md` is its first page here, and
-     `index.md` the one of the demo. Each place ignores the other's page in its `mappings`. The two need different ids,
-     because a sync compares ignored pages too. Every Opening does this, and a test checks that its two pages differ in
-     the id and the link to the data only.
+     `index.md` the one of the demo. The showroom ignores `index.md` in its `mappings`, and a copy of the demo leaves
+     `showroom.md` out (`template.json`). The two need different ids, because a sync compares ignored pages too. Every
+     Opening does this, and a test checks that its two pages differ in the id and the link to the data only.
 2. **`content/frame/<demo>.md`**: copy `content/frame/kitchen-notes.md`; a new `id`, `path`, title and three links.
 3. **`references/demo.json`**: two lines, `<demo>` and `<demo>-guide`.
 4. **`content/index.md`**: its entry (section 5), and a picture `content/images/<demo>.png`, 1440 × 1260 pixels, of the

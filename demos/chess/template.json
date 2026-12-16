@@ -1,0 +1,4 @@
+{
+  "leaveOut": ["content/showroom.md", "content/data/openings-2017-01.fwix.ptr"],
+  "note": "The board needs the games of January 2013, a file of 31 MB that is not in Git. HOW-IT-IS-MADE.md, section 4, says how to build it."
+}

@@ -12,7 +12,6 @@
           "owns": ["/"],
           "settings": { "root": "./content" },
           "mappings": [
-            { "match": "showroom.md", "ignore": true, "note": "the first page in the showroom, with a larger month" },
             { "match": "index.md", "path": "/" },
             { "match": "{page}.md", "path": "/{page}" }
           ]
