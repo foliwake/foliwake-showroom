@@ -59,8 +59,9 @@ demos/<demo>/
   named in a `.gitignore` of the demo, and its pointer, `<file>.fwix.ptr`, is committed. `foliwake asset add` writes it.
   The link checker then says "Not checked" where the file is missing. Without a valid pointer it fails.
 - **The shared files** (`styles/styles.css`, `scripts/components.js`, `components/guide-contents/`, `tools/crawl.mjs`,
-  `tools/guide.mjs`, `access.yaml`, `jsconfig.json`, `.gitignore`, `LICENSE`) are written into the folder by step 4. A different version in the demo is overwritten: put
-  what the demo needs into its template, and what it ignores into a second `.gitignore` in a folder below.
+  `tools/guide.mjs`, `access.yaml`, `jsconfig.json`, `.gitignore`, `LICENSE`) are written into the folder by step 4. A
+  different version in the demo is overwritten: put what the demo needs into its template, and what it ignores into a
+  second `.gitignore` in a folder below.
 
 ## 3. Bring it in
 
