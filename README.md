@@ -8,7 +8,7 @@ Small sites made with [Foliwake](https://foliwake.org), to open, read and copy:
 | [Every Opening](https://showroom.foliwake.org/chess) | How to publish a file that is too big for Git: a chess board that reads small pieces of one file of 2 GB | [Guide](demos/chess/HOW-IT-IS-MADE.md) |
 | [Australia](https://showroom.foliwake.org/australia) | A story with a map that follows the years, and a voice that reads it | [Guide](demos/australia/HOW-IT-IS-MADE.md) |
 | [Kitchen Notes](https://showroom.foliwake.org/kitchen-notes) | Ten recipes on one time scale | [Guide](demos/kitchen-notes/HOW-IT-IS-MADE.md) |
-| [Halfpenny Coffee](https://cafe.showroom.foliwake.org/) | The site of a café that does not exist, made of eight plain blocks | [Guide](demos/cafe/HOW-IT-IS-MADE.md) |
+| [Halfpenny Coffee](https://cafe.showroom.foliwake.org/) | The site of a café that does not exist, made of eight plain blocks. A repository of its own, [foliwake/foliwake-cafe](https://github.com/foliwake/foliwake-cafe): copy it with `git clone` or `npx degit foliwake/foliwake-cafe my-cafe`, not with `--template` | [Guide](https://github.com/foliwake/foliwake-cafe/blob/main/HOW-IT-IS-MADE.md) |
 
 No demo has a database or an API behind it: pages and data are prepared files in an S3-compatible bucket, published
 together. Foliwake is an early beta, and commands still change between versions.
@@ -26,7 +26,7 @@ foliwake dev --watch        # http://127.0.0.1:3000/
 ```
 
 The first command downloads the demo into a new folder, checks it and makes the first commit. `--template` takes the
-name of a folder in `demos/`: `kitchen-notes`, `cafe`, `australia` or `chess`.
+name of a folder in `demos/`: `kitchen-notes`, `australia` or `chess`.
 
 Then its guide shows how to change it, publish it on a server of your own, and take one step back.
 
@@ -35,9 +35,8 @@ Something does not work, or is hard to understand? Please
 
 ## What is in this repository
 
-The site is one Foliwake site, and each demo is a section of it. Halfpenny Coffee (`demos/cafe/`) is the exception:
-it is a site of its own at `cafe.showroom.foliwake.org`, with the same addresses as a copy made by `foliwake create`,
-and the showroom's `foliwake.config.json` has no source for it.
+The site is one Foliwake site, and each demo is a section of it. Halfpenny Coffee is not here: it is a repository and
+a site of its own, and the home page only links to it.
 
 | Path | What it is |
 | --- | --- |
@@ -71,8 +70,7 @@ The engine takes the code of a site from `components/`, `templates/` and `refere
 skips symbolic links and cannot take blocks from several folders. So a demo's blocks are written in `demos/<demo>/` and
 copied to the root, and the shared frame is copied into each demo. Edit the source, run `npm run copies`, and commit the
 copies with the change. `npm run check:all` fails when a copy differs. One file changes on the way: in the link table,
-`/flatbread` becomes `/kitchen-notes/flatbread`. The link table of a demo that is a site of its own, one that the home
-page links at an `https:` address in `references/demo.json`, is copied as it is.
+`/flatbread` becomes `/kitchen-notes/flatbread`.
 
 ## Licences
 

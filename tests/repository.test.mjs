@@ -22,11 +22,6 @@ const codeName = (demo) => readdirSync(urlOf(`demos/${demo}/templates/`))[0];
 /** A demo that shows larger data here than in its own folder has a first page for this, `showroom.md`. */
 const firstPageOf = (demo) => (existsSync(urlOf(`demos/${demo}/content/showroom.md`)) ? 'showroom.md' : 'index.md');
 const frameOf = (demo) => ({ header: `/frame/${demo}`, footer: `/${demo}/footer` });
-/** A demo that the home page links at an address of its own is a site of its own there, not a section of this one. */
-const homeLinks = readJson('references/demo.json').sets['*'];
-const isOwnSite = (demo) => homeLinks[demo]?.href.startsWith('https://') ?? false;
-const sections = demos.filter((demo) => !isOwnSite(demo));
-const ownSiteOf = (demo) => `https://${demo}.showroom.foliwake.org/`;
 
 function codeFiles() {
   return CODE_FOLDERS.flatMap((folder) => readdirSync(urlOf(`${folder}/`), { recursive: true })
@@ -64,10 +59,10 @@ test("every file of a demo's code carries the demo's code name", () => {
   }
 });
 
-test('every demo but a site of its own has a source that gives its pages their place in the showroom', () => {
+test('every demo has a source that gives its pages their place in the showroom', () => {
   const { sources } = readJson('foliwake.config.json').sites[0];
-  assert.deepEqual(sources.map(({ id }) => id).sort(), ['home', ...sections].sort());
-  for (const demo of sections) {
+  assert.deepEqual(sources.map(({ id }) => id).sort(), ['home', ...demos].sort());
+  for (const demo of demos) {
     const source = sources.find(({ id }) => id === demo);
     assert.deepEqual(source.owns, [`/${demo}`]);
     assert.equal(source.settings.root, `./demos/${demo}/content`);
@@ -142,14 +137,18 @@ test('a copy of a demo does not get the first page of the showroom, nor its data
 test('the home page lists every demo, with its guide', () => {
   const home = read('content/index.md');
   const listed = [...home.matchAll(/^\[Open [^\]]+\]\(demo:([a-z0-9-]+)\)$/gm)].map((match) => match[1]);
-  assert.deepEqual(listed.sort(), [...demos].sort());
   const links = readJson('references/demo.json').sets['*'];
+  /** A demo in a repository of its own, such as the café, is only linked, at an address of its own. */
+  const elsewhere = Object.keys(links).filter((name) => !name.endsWith('-guide') && /^https:/.test(links[name].href));
+  assert.deepEqual(listed.sort(), [...demos, ...elsewhere].sort());
   for (const demo of demos) {
-    const address = isOwnSite(demo) ? ownSiteOf(demo) : `/${demo}`;
-    assert.equal(links[demo]?.href, address);
-    assert.equal(links[`${demo}-guide`]?.href, `${address.replace(/\/$/, '')}/how-this-is-made`);
-    assert.ok(home.includes(`(demo:${demo}-guide)`), `${demo}: no link to its guide`);
+    assert.equal(links[demo]?.href, `/${demo}`);
+    assert.equal(links[`${demo}-guide`]?.href, `/${demo}/how-this-is-made`);
   }
+  for (const demo of elsewhere) {
+    assert.equal(links[`${demo}-guide`]?.href, new URL('how-this-is-made', links[demo].href).href);
+  }
+  for (const demo of listed) assert.ok(home.includes(`(demo:${demo}-guide)`), `${demo}: no link to its guide`);
 });
 
 test(`code lines have at most ${MAX_COLUMNS} columns`, () => {
