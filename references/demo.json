@@ -9,7 +9,9 @@
       "australia": { "label": { "en": "Australia" }, "href": "/australia" },
       "australia-guide": { "label": { "en": "Guide" }, "href": "/australia/how-this-is-made" },
       "kitchen-notes": { "label": { "en": "Kitchen Notes" }, "href": "/kitchen-notes" },
-      "kitchen-notes-guide": { "label": { "en": "Guide" }, "href": "/kitchen-notes/how-this-is-made" }
+      "kitchen-notes-guide": { "label": { "en": "Guide" }, "href": "/kitchen-notes/how-this-is-made" },
+      "cafe": { "label": { "en": "Halfpenny Coffee" }, "href": "https://cafe.showroom.foliwake.org/" },
+      "cafe-guide": { "label": { "en": "Guide" }, "href": "https://cafe.showroom.foliwake.org/how-this-is-made" }
     }
   }
 }

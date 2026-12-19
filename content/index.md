@@ -9,7 +9,7 @@ authoring: blocks-v3
 
 # Sites you can open, read and copy
 
-Every demo here is a working section of this site, with a guide that takes you from an empty folder to the same pages on a server of your own.
+Every demo here is a working site, with a guide that takes you from an empty folder to the same pages on a server of your own.
 
 No demo has a database or an API behind it: pages and data are prepared files in an S3-compatible bucket, published together.
 
@@ -67,6 +67,23 @@ No demo has a database or an API behind it: pages and data are prepared files in
 - **The guide** [How Kitchen Notes is made](demo:kitchen-notes-guide)
 - **Data and licence** Recipes, texts and drawings made for this demo, free to copy under CC0 1.0. The code is Apache-2.0.
 - **What it does not show** Photographs, data files, and publishing on a schedule.
+
+:::
+
+---
+
+:::showroom-demo
+
+## Halfpenny Coffee
+
+[Open Halfpenny Coffee](demo:cafe)
+
+- **What you see** The site of a small café that does not exist: home, menu, about, visit and a journal post.
+- **What to try** Switch on "Show blocks" at the bottom of a page: every part is one plain block, with its name. Then move through the menu with the arrow keys.
+- **What it shows** A site that looks like a small business, made of Markdown and eight blocks you can copy. Whether the café is open is worked out in your browser from the hours on the page.
+- **The guide** [How Halfpenny Coffee is made](demo:cafe-guide)
+- **Data and licence** Texts and the drawn map made for this demo, under CC0 1.0. The font Figtree is under the SIL Open Font License. The code is Apache-2.0.
+- **What it does not show** Photos yet: grey placeholders stand in for them. No booking, no ordering, no form.
 
 :::
 

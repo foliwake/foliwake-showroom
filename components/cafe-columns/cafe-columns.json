@@ -1,0 +1,43 @@
+{
+  "$schema": "../../.foliwake/schemas/block-1.schema.json",
+  "label": {
+    "en": "Columns"
+  },
+  "description": {
+    "en": "A photo beside a title and a few paragraphs. A paragraph that is only a link becomes a button."
+  },
+  "variants": {
+    "": {
+      "en": "Photo on the left"
+    },
+    "photo-right": {
+      "en": "Photo on the right"
+    }
+  },
+  "fields": [
+    {
+      "name": "photo",
+      "type": "image",
+      "min": 0,
+      "label": {
+        "en": "Photo"
+      }
+    },
+    {
+      "name": "title",
+      "type": "heading",
+      "level": 2,
+      "label": {
+        "en": "Title"
+      }
+    },
+    {
+      "name": "text",
+      "type": "text",
+      "max": null,
+      "label": {
+        "en": "Paragraphs"
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "../../.foliwake/schemas/block-1.schema.json",
+  "label": {
+    "en": "Embed"
+  },
+  "description": {
+    "en": "Something to look at the width of the page, in a frame, with its caption: here a drawn map."
+  },
+  "fields": [
+    {
+      "name": "picture",
+      "type": "image",
+      "label": {
+        "en": "The picture, with its caption as the title: ![what it shows](./images/map.png \"Caption\")"
+      }
+    }
+  ]
+}

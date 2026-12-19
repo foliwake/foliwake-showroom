@@ -1,0 +1,62 @@
+/* Two columns: the photo in one, the title and the text in the other, centred beside it. Without a photo the text
+   takes the whole width and starts at the top. */
+@layer blocks {
+  [data-component="cafe-columns"] {
+    display: grid;
+    /* The empty rows above and below centre the text beside a photo; without one they have no height. */
+    grid-template: 1fr auto auto 1fr / repeat(2, minmax(0, 1fr));
+    column-gap: var(--columns-gap);
+
+    & [data-field="photo"] {
+      grid-area: 1 / 1 / -1 / 2;
+      aspect-ratio: 5 / 4;
+      margin: 0;
+      overflow: hidden;
+      border-radius: var(--radius-large);
+      background: var(--surface);
+    }
+
+    & [data-field="photo"] img { width: 100%; height: 100%; object-fit: cover; }
+    & [data-field="title"] { grid-area: 2 / 2; margin: 0; }
+    & [data-field="text"] { grid-area: 3 / 2; }
+    & [data-field="text"] > p { max-width: 58ch; margin: 14px 0 0; }
+
+    /* A paragraph that is only a link: the call to action. */
+    & [data-field="text"] > p:last-child:has(> a:only-child) { margin-top: 24px; }
+
+    & [data-field="text"] > p:last-child > a:only-child {
+      display: inline-flex;
+      padding: 13px 20px;
+      border: 1px solid var(--ink);
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--ink);
+      text-decoration: none;
+      transition: background 160ms var(--ease);
+    }
+
+    & [data-field="text"] > p:last-child > a:only-child:hover { color: var(--white); background: var(--ink); }
+  }
+
+  [data-component="cafe-columns"][data-variant="photo-right"] {
+    & [data-field="photo"] { grid-column: 2; }
+    & [data-field="title"],
+    & [data-field="text"] { grid-column: 1; }
+  }
+
+  [data-component="cafe-columns"]:not(:has(> [data-field="photo"])) {
+    & [data-field="title"],
+    & [data-field="text"] { grid-column: 1 / -1; }
+  }
+
+  @media (max-width: 860px) {
+    [data-component="cafe-columns"],
+    [data-component="cafe-columns"][data-variant="photo-right"] {
+      grid-template: none / minmax(0, 1fr);
+
+      & > * { grid-area: auto; }
+      & [data-field="photo"] { margin-bottom: 28px; }
+    }
+  }
+}

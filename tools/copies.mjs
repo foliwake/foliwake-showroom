@@ -19,6 +19,9 @@ const SHARED = [
 ];
 
 const inRoot = (file) => path.join(ROOT, file);
+/** A demo that the home page links at an address of its own is a site at "/" there too: its links stay as they are. */
+const homeLinks = JSON.parse(readFileSync(inRoot('references/demo.json'), 'utf8')).sets['*'];
+const isOwnSite = (demo) => homeLinks[demo]?.href.startsWith('https://') ?? false;
 const demos = readdirSync(inRoot('demos'), { withFileTypes: true })
   .filter((entry) => entry.isDirectory())
   .map((entry) => entry.name);
@@ -41,7 +44,8 @@ function codeCopies(demo) {
   return own.map((source) => {
     const target = toRoot(source);
     const bytes = readFileSync(inRoot(source));
-    return { source, target, bytes: target.startsWith('references/') ? Buffer.from(mountLinks(bytes, demo)) : bytes };
+    const mounted = target.startsWith('references/') && !isOwnSite(demo);
+    return { source, target, bytes: mounted ? Buffer.from(mountLinks(bytes, demo)) : bytes };
   });
 }
 

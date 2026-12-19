@@ -1,0 +1,22 @@
+{
+  "note": "Placeholders for photos from Unsplash. Each id is the one in the photo's address on images.unsplash.com.",
+  "photos": [
+    { "file": "hero-counter.png", "unsplash": "photo-1453614512568-c4024d13c247", "width": 1800, "height": 1000 },
+    { "file": "flat-white.png", "unsplash": "photo-1509042239860-f550ce710b93", "width": 800, "height": 600 },
+    { "file": "pour-over.png", "unsplash": "photo-1442512595331-e89e73853f31", "width": 1400, "height": 1050 },
+    { "file": "iced-latte.png", "unsplash": "photo-1461023058943-07fcbe16d735", "width": 800, "height": 600 },
+    { "file": "croissants.png", "unsplash": "photo-1555507036-ab1f4038808a", "width": 800, "height": 600 },
+    { "file": "long-room.png", "unsplash": "photo-1521017432531-fbd92d768814", "width": 1200, "height": 960 },
+    { "file": "full-morning.png", "unsplash": "photo-1554118811-1e0d58224f24", "width": 1200, "height": 900 },
+    { "file": "french-press.png", "unsplash": "photo-1445116572660-236099ec97a0", "width": 600, "height": 450 },
+    { "file": "three-cups.png", "unsplash": "photo-1495474472287-4d71bcdd2085", "width": 600, "height": 450 },
+    { "file": "notebook.png", "unsplash": "photo-1534040385115-33dcb3acba5b", "width": 600, "height": 450 },
+    { "file": "bread.png", "unsplash": "photo-1509440159596-0249088772ff", "width": 800, "height": 600 },
+    { "file": "hero-menu.png", "unsplash": "photo-1497935586351-b67a49e012bf", "width": 1800, "height": 1000 },
+    { "file": "hero-about.png", "unsplash": "photo-1600093463592-8e36ae95ef56", "width": 1800, "height": 1000 },
+    { "file": "people-at-tables.png", "unsplash": "photo-1525610553991-2bede1a236e2", "width": 1200, "height": 960 },
+    { "file": "portafilter.png", "unsplash": "photo-1511920170033-f8396924c348", "width": 800, "height": 600 },
+    { "file": "black-coffee.png", "unsplash": "photo-1514432324607-a09d9b4aefdd", "width": 800, "height": 600 },
+    { "file": "hero-street.png", "unsplash": "photo-1559925393-8be0ec4767c8", "width": 1800, "height": 1000 }
+  ]
+}

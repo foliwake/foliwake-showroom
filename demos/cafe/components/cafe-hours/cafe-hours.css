@@ -1,0 +1,21 @@
+/* The hours: day names and times in two columns, under a live status line (its dot is in the template). */
+@layer blocks {
+  [data-component="cafe-hours"] {
+    & .cafe-status { margin-top: 12px; }
+
+    & [data-field="hours"] {
+      display: grid;
+      grid-template-columns: auto auto;
+      justify-content: start;
+      gap: 8px 28px;
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+      font-variant-numeric: tabular-nums;
+    }
+
+    & [data-item]:has(> span) { display: contents; }
+    & [data-item]:not(:has(> span)) { grid-column: 1 / -1; }
+    & [data-item] > span:first-child { font-weight: 600; }
+  }
+}

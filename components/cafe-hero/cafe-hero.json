@@ -1,0 +1,43 @@
+{
+  "$schema": "../../.foliwake/schemas/block-1.schema.json",
+  "label": {
+    "en": "Hero"
+  },
+  "description": {
+    "en": "A photo the width of the page, with the page's title, one sentence and up to two links over it."
+  },
+  "variants": {
+    "": {
+      "en": "Tall, for the home page"
+    },
+    "small": {
+      "en": "Low, for the other pages"
+    }
+  },
+  "fields": [
+    {
+      "name": "photo",
+      "type": "image",
+      "label": {
+        "en": "Photo"
+      }
+    },
+    {
+      "name": "text",
+      "type": "text",
+      "min": 0,
+      "label": {
+        "en": "One sentence"
+      }
+    },
+    {
+      "name": "actions",
+      "type": "list",
+      "min": 0,
+      "maxItems": 2,
+      "label": {
+        "en": "Up to two links: the first is the main action"
+      }
+    }
+  ]
+}

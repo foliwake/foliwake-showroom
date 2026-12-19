@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "sites": [
+    {
+      "id": "cafe",
+      "code": { "root": "." },
+      "sources": [
+        {
+          "id": "content",
+          "plugin": "local-markdown",
+          "owns": ["/"],
+          "settings": { "root": "./content" },
+          "mappings": [
+            { "match": "index.md", "path": "/" },
+            { "match": "journal/{post}.md", "path": "/journal/{post}" },
+            { "match": "{page}.md", "path": "/{page}" }
+          ]
+        }
+      ]
+    }
+  ]
+}

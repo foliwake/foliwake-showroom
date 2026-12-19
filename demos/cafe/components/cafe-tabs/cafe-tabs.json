@@ -1,0 +1,31 @@
+{
+  "$schema": "../../.foliwake/schemas/block-1.schema.json",
+  "label": {
+    "en": "Tab"
+  },
+  "description": {
+    "en": "One tab of a menu. Blocks next to each other become one set of tabs; the title of each is its tab."
+  },
+  "fields": [
+    {
+      "name": "title",
+      "type": "heading",
+      "level": 2,
+      "label": {
+        "en": "Name of the tab"
+      }
+    },
+    {
+      "name": "items",
+      "type": "list",
+      "label": {
+        "en": "One line per item: **name**, *price*, then a line about it"
+      }
+    }
+  ],
+  "ui": {
+    "en": {
+      "tabs": "Menu sections"
+    }
+  }
+}

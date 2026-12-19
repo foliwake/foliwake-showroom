@@ -1,0 +1,3 @@
+# Who may read the site where the delivery service enforces it (a Cloudflare Worker): everyone.
+version: 1
+allow: ["/**"]

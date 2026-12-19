@@ -1,0 +1,11 @@
+version: 1
+delivery:
+  # Live pages load scripts, styles, fonts and images from their own host only.
+  csp: strict
+head:
+  icon: styles/icons/favicon.svg
+  themeColor: { light: "#fbfaf7", dark: "#fbfaf7" }
+  siteName: Halfpenny Coffee
+chrome:
+  header: /nav
+  footer: /footer

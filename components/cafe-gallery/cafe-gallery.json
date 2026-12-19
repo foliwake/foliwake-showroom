@@ -1,0 +1,20 @@
+{
+  "$schema": "../../.foliwake/schemas/block-1.schema.json",
+  "label": {
+    "en": "Gallery"
+  },
+  "description": {
+    "en": "Five photos in a mosaic: the first one large, the other four beside it."
+  },
+  "fields": [
+    {
+      "name": "photos",
+      "type": "image",
+      "min": 1,
+      "max": null,
+      "label": {
+        "en": "Photos, one per paragraph"
+      }
+    }
+  ]
+}

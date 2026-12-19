@@ -1,0 +1,20 @@
+/* A frame the width of the page, the caption on a white band below. */
+@layer blocks {
+  [data-component="cafe-embed"] [data-field="picture"] {
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-large);
+    background: var(--map-paper);
+
+    & img { width: 100%; height: auto; }
+
+    & figcaption {
+      padding: 12px 16px;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+      color: var(--muted);
+      background: var(--white);
+    }
+  }
+}

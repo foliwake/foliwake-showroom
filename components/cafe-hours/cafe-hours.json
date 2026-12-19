@@ -1,0 +1,37 @@
+{
+  "$schema": "../../.foliwake/schemas/block-1.schema.json",
+  "label": {
+    "en": "Opening hours"
+  },
+  "description": {
+    "en": "The week's opening hours, and a line that says whether the café is open now, in the reader's time."
+  },
+  "fields": [
+    {
+      "name": "title",
+      "type": "heading",
+      "level": 2,
+      "label": {
+        "en": "Title"
+      }
+    },
+    {
+      "name": "hours",
+      "type": "list",
+      "label": {
+        "en": "One line per day or days: \"Monday – Friday: 7:00 – 18:00\", or \"Sunday: closed\""
+      }
+    }
+  ],
+  "ui": {
+    "en": {
+      "open": "Open now",
+      "until": "until",
+      "closed": "Closed",
+      "opens": "opens",
+      "tomorrow": "tomorrow",
+      "on": "on",
+      "at": "at"
+    }
+  }
+}

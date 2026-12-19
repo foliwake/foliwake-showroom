@@ -1,0 +1,17 @@
+/* A mosaic without captions: the first photo takes two rows of the wide column. */
+@layer blocks {
+  [data-component="cafe-gallery"] [data-field="photos"] {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-auto-rows: 210px;
+    gap: 12px;
+
+    & figure { margin: 0; overflow: hidden; border-radius: var(--radius); background: var(--surface); }
+    & figure:first-child { grid-row: span 2; }
+    & img { width: 100%; height: 100%; object-fit: cover; }
+  }
+
+  @media (max-width: 860px) {
+    [data-component="cafe-gallery"] [data-field="photos"] { grid-template-columns: 1fr 1fr; grid-auto-rows: 150px; }
+  }
+}

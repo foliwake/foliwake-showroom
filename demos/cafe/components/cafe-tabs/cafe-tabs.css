@@ -1,0 +1,66 @@
+/* Tabs: a row of pills above the panels. Each panel is a list of items in two columns. When the tabs are there,
+   the title of a panel is its tab, so it is hidden from sight (screen readers still read the tab). */
+@layer blocks {
+  .cafe-tablist { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+
+  .cafe-tablist [role="tab"] {
+    padding: 10px 18px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    font: inherit;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--ink-soft);
+    background: var(--white);
+    cursor: pointer;
+  }
+
+  .cafe-tablist [role="tab"]:hover { border-color: var(--muted); }
+
+  .cafe-tablist [role="tab"][aria-selected="true"] {
+    border-color: var(--ink);
+    color: var(--white);
+    background: var(--ink);
+  }
+
+  [data-component="cafe-tabs"] {
+    & + [data-component="cafe-tabs"] { margin-top: 40px; }
+    &[role="tabpanel"] + [data-component="cafe-tabs"] { margin-top: 0; }
+    &[hidden] { display: none; }
+
+    &[role="tabpanel"] [data-field="title"] {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    & [data-field="items"] {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 48px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    & [data-item] {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2px 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    & [data-item] em { font-style: normal; font-weight: 600; font-variant-numeric: tabular-nums; }
+    & .cafe-about { grid-column: 1 / -1; font-size: 15px; color: var(--muted); }
+  }
+
+  /* The paragraph after the last tab belongs to all of them: a note that stays in sight. */
+  [data-component="cafe-tabs"] + p { margin: 22px 0 0; font-size: 15px; color: var(--muted); }
+
+  @media (max-width: 860px) {
+    [data-component="cafe-tabs"] [data-field="items"] { grid-template-columns: minmax(0, 1fr); }
+  }
+}

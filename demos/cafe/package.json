@@ -1,0 +1,21 @@
+{
+  "name": "cafe",
+  "private": true,
+  "type": "module",
+  "description": "Halfpenny Coffee: a small café site made of plain blocks, published with Foliwake.",
+  "license": "Apache-2.0",
+  "scripts": {
+    "check": "npx @foliwake/site-check@0.14.1",
+    "check:pages": "foliwake page check",
+    "dev": "foliwake dev --watch",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "crawl": "node tools/crawl.mjs",
+    "guide": "node tools/guide.mjs",
+    "drawings": "sh tools/drawings.sh",
+    "placeholders": "sh tools/placeholders.sh"
+  },
+  "engines": {
+    "node": ">=22.22"
+  },
+  "pages": 6
+}

@@ -1,0 +1,132 @@
+/* A guide: the text in a column that is easy to read, tables and code wider than it, and the contents beside them.
+   This file is loaded by the guides only, so it also holds their layout. Colours and type come from the template.
+
+   Widths, from the left edge of the header: up to 60rem for tables and code, 2.5rem of space, 14rem for the contents.
+   The contents have a column of their own, so nothing can lie under them. They may stand to the right of the header's
+   width, where a wide window is empty. Below 75rem there is no second column. */
+
+@layer blocks {
+  main:has(> [data-section-style="contents"]) {
+    --wide: 60rem;
+    display: grid;
+    grid-template-columns: minmax(0, var(--wide));
+    align-content: start;
+    max-width: none;
+    padding-inline: max(var(--gutter), (100% - var(--page-width)) / 2) var(--gutter);
+
+    & > section { min-width: 0; max-width: none; margin: 0; }
+
+    /* Only tables and code may be wider than the text, also inside a list. */
+    & > section > :not([data-table], pre, .code-frame, ul, ol, [data-component]) { max-width: var(--text-width); }
+    & :is(ul, ol) { max-width: none; }
+    & li { max-width: calc(var(--text-width) - 1.5rem); }
+    & li:has(> pre, > .code-frame) { max-width: none; }
+    & li:has(> pre, > .code-frame) > :not(pre, .code-frame) { max-width: calc(var(--text-width) - 1.5rem); }
+
+    & pre { font-size: min(1em, 1.0625rem); }
+    & h2 { margin-top: 3rem; scroll-margin-top: 1rem; }
+    & h3 { margin-top: 2rem; }
+  }
+
+  /* Code: the colours stand on --color-code of every demo. */
+  :root {
+    --code-comment: #4f5a5e;
+    --code-string: #7a3b00;
+    --code-command: #0b4f8a;
+    --code-variable: #7a1f5c;
+    --code-option: #1f5a2e;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --code-comment: #b3bcc2;
+      --code-string: #f2c08a;
+      --code-command: #9fd0ff;
+      --code-variable: #f3b0d8;
+      --code-option: #a9dfb4;
+    }
+  }
+
+  .code-comment { color: var(--code-comment); font-style: italic; }
+  .code-string { color: var(--code-string); }
+  .code-command { color: var(--code-command); font-weight: 600; }
+  .code-variable { color: var(--code-variable); }
+  .code-option { color: var(--code-option); }
+
+  .code-frame {
+    position: relative;
+    margin: 0 0 1.25rem;
+
+    & pre { margin: 0; padding-inline-end: 5.5rem; }
+
+    & button {
+      position: absolute;
+      inset-block-start: 0.5rem;
+      inset-inline-end: 0.5rem;
+      padding: 0.3rem 0.65rem;
+      border: 1px solid var(--color-border);
+      border-radius: 4px;
+      background: var(--color-page);
+      color: var(--color-text);
+      font: 600 0.8125rem/1.2 var(--font-body);
+      cursor: pointer;
+    }
+
+    & button:hover { border-color: currentColor; }
+  }
+
+  /* On a phone the button has a line of its own: beside the code it would lie on it. */
+  @media (max-width: 40rem) {
+    .code-frame {
+      display: flex;
+      flex-direction: column-reverse;
+      background: var(--color-code);
+
+      & pre { padding-block-start: 0.4rem; padding-inline-end: 1rem; }
+      & button { position: static; align-self: flex-end; margin: 0.5rem 0.5rem 0; }
+    }
+  }
+
+  [data-section-style="contents"] {
+    margin-block: 0.5rem 0;
+    font-size: 1rem;
+    line-height: 1.35;
+
+    & :is(summary, [data-field="title"]) { margin: 0; padding-block: 0.6rem; font-weight: 700; }
+    & summary { cursor: pointer; }
+    & ul { margin: 0; padding: 0; list-style: none; }
+
+    & a {
+      display: block;
+      padding: 0.35rem 0.75rem;
+      border-inline-start: 3px solid transparent;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    & a:hover { text-decoration: underline; }
+    & a[aria-current] { border-color: var(--color-accent); font-weight: 700; color: var(--color-accent); }
+  }
+
+  @media (min-width: 75rem) {
+    main:has(> [data-section-style="contents"]) {
+      grid-template-columns: minmax(0, var(--wide)) 14rem;
+      column-gap: 2.5rem;
+
+      & > section { grid-column: 1; }
+      & > [data-section-style="contents"] { grid-area: 1 / 2 / span 2 / 3; }
+
+      /* A name of a file or a folder is not broken. The table scrolls if it must. */
+      & td:first-child code { white-space: nowrap; }
+    }
+
+    [data-section-style="contents"] {
+      position: sticky;
+      top: 1rem;
+      max-height: calc(100vh - 2rem);
+      margin: 0;
+      overflow-y: auto;
+      font-size: 0.9375rem;
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "../../.foliwake/schemas/block-1.schema.json",
+  "label": {
+    "en": "Cards"
+  },
+  "description": {
+    "en": "A grid of cards, each a photo, a name with an optional price, and a line about it."
+  },
+  "fields": [
+    {
+      "name": "title",
+      "type": "heading",
+      "level": 2,
+      "min": 0,
+      "label": {
+        "en": "Title"
+      }
+    },
+    {
+      "name": "note",
+      "type": "text",
+      "min": 0,
+      "label": {
+        "en": "A note or a link beside the title"
+      }
+    },
+    {
+      "name": "cards",
+      "type": "list",
+      "label": {
+        "en": "One card per line: photo, **name**, *price* (optional), then the text"
+      }
+    }
+  ]
+}
