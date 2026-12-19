@@ -12,6 +12,7 @@
           "owns": ["/"],
           "settings": { "root": "./content" },
           "mappings": [
+            { "match": "showroom.md", "ignore": true },
             { "match": "index.md", "path": "/" },
             { "match": "{page}.md", "path": "/{page}" }
           ]

@@ -58,7 +58,7 @@ This guide was followed on 15 and 16 December 2026 on macOS with:
 - Python 3.14, python-chess 1.11.2, NumPy 2.5.5 and zstd, for the builder. You need Python 3.12 or newer.
 
 ```sh
-npm install -g foliwake@0.16.0
+npm install -g foliwake@0.17.0
 foliwake --version
 ```
 
@@ -69,7 +69,7 @@ The page itself needs no installation: `package.json` lists only the tools that 
 **Get the demo.** One command downloads it into a new folder, checks it, and makes the first commit of a repository of its own, because a Foliwake server takes code from commits:
 
 ```sh
-npx foliwake@0.16.0 create my-chess --template chess
+npx foliwake@0.17.0 create my-chess --template chess
 cd my-chess
 ```
 

@@ -7,7 +7,7 @@ The steps were tried on a local server with SeaweedFS as the S3-compatible store
 marked **not tried**.
 
 Names used below: `$SERVER` is the address of the server's dashboard. `foliwake` is the command from npm, 0.16.0 or
-newer (`npm install -g foliwake@0.16.0`): older ones have no `asset` command. Sign in once with `foliwake login
+newer (`npm install -g foliwake@0.17.0`): older ones have no `asset` command. Sign in once with `foliwake login
 $SERVER`, as the owner of the installation.
 
 ## 1. The engine

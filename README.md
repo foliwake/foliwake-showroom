@@ -18,10 +18,10 @@ together. Foliwake is an early beta, and commands still change between versions.
 Each demo is a complete site. You need Node.js 22.22 or newer, Git and Docker. For Kitchen Notes, the simplest one:
 
 ```sh
-npx foliwake@0.16.0 create my-kitchen --template kitchen-notes
+npx foliwake@0.17.0 create my-kitchen --template kitchen-notes
 cd my-kitchen
 
-npm install -g foliwake@0.16.0
+npm install -g foliwake@0.17.0
 foliwake dev --watch        # http://127.0.0.1:3000/
 ```
 
