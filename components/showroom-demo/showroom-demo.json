@@ -10,6 +10,7 @@
     {
       "name": "picture",
       "type": "image",
+      "min": 0,
       "label": {
         "en": "The demo's first page"
       }

@@ -8,6 +8,7 @@ Small sites made with [Foliwake](https://foliwake.org), to open, read and copy:
 | [Every Opening](https://showroom.foliwake.org/chess) | How to publish a file that is too big for Git: a chess board that reads small pieces of one file of 2 GB | [Guide](demos/chess/HOW-IT-IS-MADE.md) |
 | [Australia](https://showroom.foliwake.org/australia) | A story with a map that follows the years, and a voice that reads it | [Guide](demos/australia/HOW-IT-IS-MADE.md) |
 | [Kitchen Notes](https://showroom.foliwake.org/kitchen-notes) | Ten recipes on one time scale | [Guide](demos/kitchen-notes/HOW-IT-IS-MADE.md) |
+| [Halfpenny Coffee](https://cafe.showroom.foliwake.org/) | The site of a café that does not exist, made of eight plain blocks. A repository of its own, [foliwake/foliwake-cafe](https://github.com/foliwake/foliwake-cafe): copy it with `git clone` or `npx degit foliwake/foliwake-cafe my-cafe`, not with `--template` | [Guide](https://github.com/foliwake/foliwake-cafe/blob/main/HOW-IT-IS-MADE.md) |
 
 No demo has a database or an API behind it: pages and data are prepared files in an S3-compatible bucket, published
 together. Foliwake is an early beta, and commands still change between versions.
@@ -34,7 +35,8 @@ Something does not work, or is hard to understand? Please
 
 ## What is in this repository
 
-The site is one Foliwake site, and each demo is a section of it.
+The site is one Foliwake site, and each demo is a section of it. Halfpenny Coffee is not here: it is a repository and
+a site of its own, and the home page only links to it.
 
 | Path | What it is |
 | --- | --- |

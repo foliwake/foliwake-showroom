@@ -137,13 +137,18 @@ test('a copy of a demo does not get the first page of the showroom, nor its data
 test('the home page lists every demo, with its guide', () => {
   const home = read('content/index.md');
   const listed = [...home.matchAll(/^\[Open [^\]]+\]\(demo:([a-z0-9-]+)\)$/gm)].map((match) => match[1]);
-  assert.deepEqual(listed.sort(), [...demos].sort());
   const links = readJson('references/demo.json').sets['*'];
+  /** A demo in a repository of its own, such as the café, is only linked, at an address of its own. */
+  const elsewhere = Object.keys(links).filter((name) => !name.endsWith('-guide') && /^https:/.test(links[name].href));
+  assert.deepEqual(listed.sort(), [...demos, ...elsewhere].sort());
   for (const demo of demos) {
     assert.equal(links[demo]?.href, `/${demo}`);
     assert.equal(links[`${demo}-guide`]?.href, `/${demo}/how-this-is-made`);
-    assert.ok(home.includes(`(demo:${demo}-guide)`), `${demo}: no link to its guide`);
   }
+  for (const demo of elsewhere) {
+    assert.equal(links[`${demo}-guide`]?.href, new URL('how-this-is-made', links[demo].href).href);
+  }
+  for (const demo of listed) assert.ok(home.includes(`(demo:${demo}-guide)`), `${demo}: no link to its guide`);
 });
 
 test(`code lines have at most ${MAX_COLUMNS} columns`, () => {
