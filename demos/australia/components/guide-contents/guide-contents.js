@@ -26,7 +26,7 @@ function markCurrent(sections) {
   }
 }
 
-function fold(title, list) {
+function fold(title, list, ctx) {
   const summary = document.createElement('summary');
   summary.textContent = title.textContent;
   const details = document.createElement('details');
@@ -34,8 +34,21 @@ function fold(title, list) {
   details.append(summary, list);
   const wide = matchMedia(WIDE);
   const adapt = () => { details.open = wide.matches; };
-  wide.addEventListener('change', adapt);
+  ctx.on(wide, 'change', adapt);
   adapt();
+}
+
+/** Marks the current section at most once a frame, and not after the block is gone. */
+function markerOf(sections, signal) {
+  let isWaiting = false;
+  return () => {
+    if (isWaiting) return;
+    isWaiting = true;
+    requestAnimationFrame(() => {
+      isWaiting = false;
+      if (!signal.aborted) markCurrent(sections);
+    });
+  };
 }
 
 export default defineBlock('guide-contents', (fields, ctx) => {
@@ -45,19 +58,11 @@ export default defineBlock('guide-contents', (fields, ctx) => {
   if (!list?.matches('ul')) return;
   ctx.root.setAttribute('role', 'navigation');
   ctx.root.setAttribute('aria-label', title.textContent);
-  fold(title, list);
+  fold(title, list, ctx);
 
-  const sections = sectionsOf(list);
-  let isWaiting = false;
-  const update = () => {
-    if (isWaiting) return;
-    isWaiting = true;
-    requestAnimationFrame(() => {
-      isWaiting = false;
-      markCurrent(sections);
-    });
-  };
-  addEventListener('scroll', update, { passive: true });
-  addEventListener('resize', update);
+  // The block follows the whole page, so its listeners are on the window: ctx.signal removes them with the block.
+  const update = markerOf(sectionsOf(list), ctx.signal);
+  addEventListener('scroll', update, { passive: true, signal: ctx.signal });
+  ctx.on(window, 'resize', update);
   update();
 });

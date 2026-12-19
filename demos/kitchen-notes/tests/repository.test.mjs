@@ -43,6 +43,22 @@ test('every recipe names its allergens', () => {
   for (const name of recipes) assert.match(read(`content/${name}.md`), /^\*\*Contains\*\* /m, name);
 });
 
+/** The lines of the kitchen-ingredients block on a page: the line of what it makes, then the ingredients. */
+function ingredientsOf(name) {
+  const block = /:::kitchen-ingredients\n([^]*?):::/.exec(read(`content/${name}.md`))[1];
+  const lines = block.split('\n').filter((line) => line && !line.startsWith('#'));
+  return { makes: lines[0], items: lines.slice(1).map((line) => line.slice('- '.length)) };
+}
+
+test('every recipe writes "Servings: 4" and "Name: amount", as the labels of kitchen-ingredients say', () => {
+  const recipes = pageNames.filter((name) => read(`content/${name}.md`).includes(':::kitchen-ingredients'));
+  for (const name of recipes) {
+    const { makes, items } = ingredientsOf(name);
+    assert.match(makes, /^[^:]+: \d+$/, name);
+    for (const item of items) assert.match(item, /^[^:]+: \S/, `${name}: ${item}`);
+  }
+});
+
 test('the guide on the site is HOW-IT-IS-MADE.md', () => {
   assert.equal(read('content/how-this-is-made.md'), guidePage(read('HOW-IT-IS-MADE.md')), 'run: npm run guide');
 });

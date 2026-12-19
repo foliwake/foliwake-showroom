@@ -19,14 +19,14 @@
       "name": "makes",
       "type": "text",
       "label": {
-        "en": "What the amounts make, starting with a number: 4 servings"
+        "en": "What the amounts make, a colon and a number: Servings: 4"
       }
     },
     {
       "name": "items",
       "type": "list",
       "label": {
-        "en": "Ingredients, each starting with its amount"
+        "en": "One ingredient per line: the name, a colon and the amount: Plain flour: 250 g"
       }
     }
   ],

@@ -47,6 +47,16 @@ function openingLink({ name, text, link }) {
   return element;
 }
 
+/** Copies the address of the position. When the browser refuses, the button keeps offering to copy. */
+async function copyAddress(copied) {
+  try {
+    await navigator.clipboard.writeText(location.href);
+    copied.value = true;
+  } catch {
+    // No permission, or no clipboard on a page that is not secure: there is nothing to show but the unchanged button.
+  }
+}
+
 /** The buttons under the board and in the messages, by their `data-action`. */
 function createActions(states, player, lookup, file) {
   return {
@@ -54,10 +64,7 @@ function createActions(states, player, lookup, file) {
     restart: player.restart,
     turn: () => { states.turned.value = !states.turned.value; },
     more: () => { states.showsAll.value = true; },
-    copy: async () => {
-      await navigator.clipboard.writeText(location.href);
-      states.copied.value = true;
-    },
+    copy: () => copyAddress(states.copied),
     retry: () => {
       file.close();
       lookup.show();
