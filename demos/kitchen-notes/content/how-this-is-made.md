@@ -92,7 +92,7 @@ The name of the folder is also the name of your site in section 9: at most 12 lo
 Now check it and look at it:
 
 ```sh
-npm test                # 12 tests pass
+npm test                # 13 tests pass
 npm run check           # 0 errors: the server runs the same checks on the code
 foliwake dev --watch    # leave it running; it starts the engine in Docker
 ```

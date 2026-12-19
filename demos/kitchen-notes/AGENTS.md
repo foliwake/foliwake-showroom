@@ -7,7 +7,7 @@ Stop and report when a result is different.
 
 | Command | Expected |
 | --- | --- |
-| `npm test` | `pass 12`, `fail 0` |
+| `npm test` | `pass 13`, `fail 0` |
 | `npm run check` | `0 errors, 0 warnings` |
 | `foliwake dev --port 3000` (keep it running) | `content OK, no diagnostics` |
 | `node tools/crawl.mjs http://127.0.0.1:3000 12` | `12 pages, 41 addresses, 0 problems` |
