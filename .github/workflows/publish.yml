@@ -28,7 +28,7 @@ concurrency:
 env:
   FOLIWAKE_SERVER: ${{ vars.FOLIWAKE_SERVER }}
   FOLIWAKE_SITE: showroom
-  CLI: "@foliwake/cli@0.16.0"
+  CLI: "@foliwake/cli@0.17.0"
 jobs:
   preview:
     if: inputs.action == 'content' && vars.SHOWROOM_PUBLISHING_ENABLED == 'true' && github.ref == 'refs/heads/main'

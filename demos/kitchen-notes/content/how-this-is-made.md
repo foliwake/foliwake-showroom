@@ -70,7 +70,7 @@ What it does not do: there is no search, no form, no account for readers and no 
 This guide was followed on 16 December 2026 with Node.js 22.23, the `foliwake` command 0.16.0, and the server image `ghcr.io/foliwake/foliwake:main` at commit `03c04c0`. You need Node.js 22.22 or newer, Git, and Docker 23 or newer with Compose 2.24 or newer. The project has no dependencies, so there is no lockfile and nothing to install for it.
 
 ```sh
-npm install -g foliwake@0.16.0
+npm install -g foliwake@0.17.0
 foliwake --version
 ```
 
@@ -83,7 +83,7 @@ This demo has no data and no pipeline, so the sample is the site itself. It need
 One command downloads this demo into a new folder, checks it, and makes the first commit of a repository of its own, because a Foliwake server takes code from commits:
 
 ```sh
-npx foliwake@0.16.0 create my-kitchen --template kitchen-notes
+npx foliwake@0.17.0 create my-kitchen --template kitchen-notes
 cd my-kitchen
 ```
 

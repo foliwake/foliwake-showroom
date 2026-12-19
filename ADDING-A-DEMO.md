@@ -55,7 +55,7 @@ demos/<demo>/
   - `note` is one line of at most 300 characters. The command prints it.
   - In the `foliwake.config.json` of the demo, a rule of `mappings` may have only `match` and `path`. One more form is
     taken: `{ "match": "showroom.md", "ignore": true }`, for one Markdown file that `leaveOut` leaves out
-    (`content/showroom.md`). The copy gets neither the file nor the rule. It needs a create-foliwake newer than 0.16.0.
+    (`content/showroom.md`). The copy gets neither the file nor the rule. It needs create-foliwake 0.17.0 or newer.
 - **No `.github/`** in the folder: this repository has one set of checks.
 - **No large data file in Git**, now or in its history: check with `git rev-list --objects --all`. A `.fwix` file is
   named in a `.gitignore` of the demo, and its pointer, `<file>.fwix.ptr`, is committed. `foliwake asset add` writes it.
@@ -77,7 +77,7 @@ git rm -r demos/<demo>/.github
 Every commit of that history comes along, large files too. If a large file was ever committed there, copy the files
 instead and name the source commit in the commit message.
 
-Then change, in the demo: section 4 of its guide and its README, which begin with `npx foliwake@0.16.0 create my-<demo>
+Then change, in the demo: section 4 of its guide and its README, which begin with `npx foliwake@0.17.0 create my-<demo>
 --template <demo>` (see Kitchen Notes), and every mention of its old repository.
 
 ## 4. Connect it
@@ -155,5 +155,5 @@ python3 -m http.server 8011 --bind 127.0.0.1 --directory /tmp/showroom    # leav
 
 ```sh
 FOLIWAKE_SHOWROOM_ARCHIVE=http://127.0.0.1:8011/showroom.tar.gz \
-  npx foliwake@0.16.0 create my-kitchen --template kitchen-notes
+  npx foliwake@0.17.0 create my-kitchen --template kitchen-notes
 ```

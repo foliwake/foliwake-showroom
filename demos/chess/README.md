@@ -9,12 +9,12 @@ Here that file holds January 2013 and has 31 MB; on
 Make your own copy of it (needs Node.js 22.22 or newer, Git and Docker):
 
 ```sh
-npx foliwake@0.16.0 create my-chess --template chess
+npx foliwake@0.17.0 create my-chess --template chess
 cd my-chess
 ```
 
 The data file is not in Git, and without it the board has no numbers. Section 4 of the guide says how to build it. Then
-`npx foliwake@0.16.0 dev --watch` shows the board at `http://127.0.0.1:3000/`.
+`npx foliwake@0.17.0 dev --watch` shows the board at `http://127.0.0.1:3000/`.
 
 - [HOW-IT-IS-MADE.md](HOW-IT-IS-MADE.md): from an empty folder to the published page, a second month, and one step back.
 - [AGENTS.md](AGENTS.md): the same steps as instructions an AI agent can check.
