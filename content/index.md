@@ -74,6 +74,8 @@ No demo has a database or an API behind it: pages and data are prepared files in
 
 :::showroom-demo
 
+![The first page of Halfpenny Coffee: a café counter with hanging bulbs, the line "Coffee on the corner, bread before eight.", today's hours and four things people order.](./images/cafe.png)
+
 ## Halfpenny Coffee
 
 [Open Halfpenny Coffee](demo:cafe)
@@ -82,8 +84,8 @@ No demo has a database or an API behind it: pages and data are prepared files in
 - **What to try** Switch on "Show blocks" at the bottom of a page: every part is one plain block, with its name. Then move through the menu with the arrow keys.
 - **What it shows** A site that looks like a small business, made of Markdown and eight blocks you can copy. Whether the café is open is worked out in your browser from the hours on the page.
 - **The guide** [How Halfpenny Coffee is made](demo:cafe-guide)
-- **Data and licence** Texts and the drawn map made for this demo, under CC0 1.0. The font Figtree is under the SIL Open Font License. The code is Apache-2.0.
-- **What it does not show** Photos yet: grey placeholders stand in for them. No booking, no ordering, no form.
+- **Data and licence** Texts and the drawn map made for this demo, under CC0 1.0. Photos from Unsplash, under the Unsplash License. The font Figtree is under the SIL Open Font License. The code is Apache-2.0.
+- **What it does not show** No booking, no ordering, no form.
 
 :::
 
