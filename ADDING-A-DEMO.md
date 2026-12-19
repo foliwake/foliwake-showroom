@@ -53,7 +53,9 @@ demos/<demo>/
   - A link to such a file must be a paragraph of its own; it is left out too. A link inside a sentence makes the command
     refuse the demo.
   - `note` is one line of at most 300 characters. The command prints it.
-  - In the `foliwake.config.json` of the demo, a rule of `mappings` may have only `match` and `path`.
+  - In the `foliwake.config.json` of the demo, a rule of `mappings` may have only `match` and `path`. One more form is
+    taken: `{ "match": "showroom.md", "ignore": true }`, for one Markdown file that `leaveOut` leaves out
+    (`content/showroom.md`). The copy gets neither the file nor the rule. It needs a create-foliwake newer than 0.16.0.
 - **No `.github/`** in the folder: this repository has one set of checks.
 - **No large data file in Git**, now or in its history: check with `git rev-list --objects --all`. A `.fwix` file is
   named in a `.gitignore` of the demo, and its pointer, `<file>.fwix.ptr`, is committed. `foliwake asset add` writes it.
@@ -92,8 +94,10 @@ Then change, in the demo: section 4 of its guide and its README, which begin wit
    - The site on the server needs the same setting (PUBLISH.md, step 4).
    - A demo can show larger data here than in its own folder. Then `content/showroom.md` is its first page here, and
      `index.md` the one of the demo. The showroom ignores `index.md` in its `mappings`, and a copy of the demo leaves
-     `showroom.md` out (`template.json`). The two need different ids, because a sync compares ignored pages too. Every
-     Opening does this, and a test checks that its two pages differ in the id and the link to the data only.
+     `showroom.md` out (`template.json`). The demo's own `mappings` ignore `showroom.md`, so `foliwake page check` in
+     the demo's folder does not read the data of the showroom. The two need different ids, because a sync compares
+     ignored pages too. Every Opening does this, and a test checks that its two pages differ in the id and the link to
+     the data only.
 2. **`content/frame/<demo>.md`**: copy `content/frame/kitchen-notes.md`; a new `id`, `path`, title and three links.
 3. **`references/demo.json`**: two lines, `<demo>` and `<demo>-guide`.
 4. **`content/index.md`**: its entry (section 5), and a picture `content/images/<demo>.png`, 1440 × 1260 pixels, of the

@@ -114,15 +114,31 @@ test('no demo contains the Foliwake wordmark, which is a trademark and not free 
   for (const file of files) assert.ok(!readFileSync(urlOf(`demos/${file}`)).equals(wordmark), file);
 });
 
+/**
+ * A rule of a demo that the command takes: `match` and `path`, or an ignore rule for one Markdown file that a copy
+ * does not get (its template.json leaves it out). The copy does not get that rule either.
+ */
+function assertTakenRule(demo, rule, { root, leaveOut }) {
+  if (!('ignore' in rule)) {
+    assert.deepEqual(Object.keys(rule), ['match', 'path'], `${demo}: the command takes no other key in a rule`);
+    return;
+  }
+  assert.deepEqual(Object.keys(rule), ['match', 'ignore'], `${demo}: an ignore rule has only "match" and "ignore"`);
+  assert.equal(rule.ignore, true, `${demo}: "ignore" can only be true`);
+  assert.match(rule.match, /^[\w.-]+(\/[\w.-]+)*\.md$/, `${demo}: an ignore rule names one Markdown file`);
+  const file = `${root.replace(/^\.\//, '')}/${rule.match}`;
+  assert.ok(leaveOut.includes(file), `${demo}: it ignores ${file}, so template.json must leave it out`);
+}
+
 test('`foliwake create --template` can take every demo', () => {
   for (const demo of demos) {
     const { leaveOut = [], note = '', ...unknown } = readJson(`demos/${demo}/template.json`);
     assert.deepEqual(unknown, {}, `${demo}: unknown keys in template.json`);
     for (const path of leaveOut) assert.ok(existsSync(urlOf(`demos/${demo}/${path}`)), `${demo} has no ${path}`);
     assert.ok(note.length <= 300 && !/\p{Cc}/u.test(note), `${demo}: the note is one line of at most 300 characters`);
-    for (const rule of readJson(`demos/${demo}/foliwake.config.json`).sites[0].sources[0].mappings) {
-      assert.deepEqual(Object.keys(rule), ['match', 'path'], `${demo}: the command takes no other key in a rule`);
-    }
+    const { settings, mappings } = readJson(`demos/${demo}/foliwake.config.json`).sites[0].sources[0];
+    for (const rule of mappings) assertTakenRule(demo, rule, { root: settings.root, leaveOut });
+    assert.ok(mappings.some((rule) => 'path' in rule), `${demo}: at least one rule gives a "path"`);
   }
 });
 
