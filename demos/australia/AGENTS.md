@@ -8,7 +8,7 @@ Stop and report when a result is different.
 | Command | Expected |
 | --- | --- |
 | `npm run borders && git status --short` | two files written, then nothing: the same input gives the same files |
-| `npm test` | `pass 28`, `fail 0` |
+| `npm test` | `pass 34`, `fail 0` |
 | `npm run check` | `0 errors, 0 warnings` |
 | `foliwake dev --port 3000` (keep it running) | `content OK, no diagnostics` |
 | `node tools/crawl.mjs http://127.0.0.1:3000 2` | `2 pages, 26 addresses, 0 problems`; 16 in a copy without recordings |
@@ -17,12 +17,20 @@ Stop and report when a result is different.
 ## Correct a border
 
 1. Find a public source for the new date or limit: the document itself, or an archive or museum that describes it.
-2. Change the rows in `pipeline/borders.json`: the old shape ends (`to`) in the year in which the new one begins
-   (`from`). Put the document into `source`. Never edit `content/data/colonies.geojson` or `lines.geojson` by hand.
+2. Change the rows in `content/data/borders.json`: the old shape ends (`to`) in the year in which the new one begins
+   (`from`). A row's `id` is its colony and its `from`: rename it with `from`, and move its entry in
+   `pipeline/geometry.json` (`borderLabels`) if it has one. Put the document into `source`. Never edit
+   `content/data/colonies.geojson` or `lines.geojson` by hand.
 3. Run `npm run borders`.
 4. Change every sentence that tells the same fact: in `content/index.md`, in the chapter and in the table at the end.
-   Change the `years` in the settings of that chapter too.
+   The table must equal the rows with a `change` (`npm test` compares them), so change `change`, `sourceLinkText`
+   and `sourceLink` of the row too. Change the `years` in the settings of that chapter too, and the row in
+   `content/data/events.json` if one tells the same fact.
 5. Run `npm test`. It names the chapters that must be recorded again (next section). Commit everything together.
+
+Until the switch in `NOTES-COLLECTIONS.md`, a name of a colony or a town is in two files:
+`references/australia.json` (read by the engine) and `content/data/australia.json` (read by the pipeline). Change both;
+`npm test` compares them.
 
 ## Change a sentence of a chapter
 
