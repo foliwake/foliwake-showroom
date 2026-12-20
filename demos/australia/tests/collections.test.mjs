@@ -19,8 +19,8 @@ const rowsOf = (name) => readJson(`${SOURCE_ROOT}/${configOf(name).from.path}`);
 const keysOf = (name) => rowsOf(name).map((row) => row[modelOf(name).key]);
 
 /** One row of the hand-written table at the end of content/index.md, as a border renders it. */
-function sourcesTableRow({ from, change, sourceLinkText, sourceLink }) {
-  return `| ${from} | ${change} | [${sourceLinkText}](${sourceLink}) |`;
+function sourcesTableRow({ from, change, source_link_text, source_link }) {
+  return `| ${from} | ${change} | [${source_link_text}](${source_link}) |`;
 }
 
 /** The rows of the table that follows "| Year | What changed | Source |" in content/index.md. */

@@ -61,13 +61,13 @@ Each document the story names becomes a link to its row. The author's words stay
 | 1911 | In 1938 | `borders:australian-capital-territory-1938` |
 
 None of them is inside an `australia:` link. Before the switch, check that the voice test still sees the same text:
-a link changes the HTML, not the words. A row with a `sourceLink` makes an outside link in the story; the others give
+a link changes the HTML, not the words. A row with a `source_link` makes an outside link in the story; the others give
 a `<span>` with a title.
 
 ### The table of sources
 
 The 14 rows written by hand at the end of `content/index.md` become a block `australia-sources` with one field
-`{ "type": "collection", "collection": "borders", "fields": ["from", "change", "sourceLinkText", "sourceLink"] }`
+`{ "type": "collection", "collection": "borders", "fields": ["from", "change", "source_link_text", "source_link"] }`
 and the paragraph `` `borders:*` ``. Its code keeps the rows with a `change` and sorts them by `from`
 (`tests/collections.test.mjs` renders it so today). The 1911 row is on `federal-capital-territory-1911` only.
 

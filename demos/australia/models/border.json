@@ -10,8 +10,8 @@
     { "name": "land", "type": "string", "required": true },
     { "name": "source", "type": "string", "required": true, "public": true },
     { "name": "change", "type": "string", "public": true },
-    { "name": "sourceLinkText", "type": "string", "public": true },
-    { "name": "sourceLink", "type": "url", "public": true }
+    { "name": "source_link_text", "type": "string", "public": true },
+    { "name": "source_link", "type": "url", "public": true }
   ],
-  "display": { "label": "source", "href": "sourceLink" }
+  "display": { "label": "source", "href": "source_link" }
 }

@@ -7,8 +7,8 @@
     "land": "NSW; ACT; JBT; VIC; TAS; QLD south of 10.617; NT east of 135; SA east of 135",
     "source": "Governor Phillip's commission, 25 April 1787, read on 7 February 1788",
     "change": "New South Wales: east of 135° E",
-    "sourceLinkText": "Phillip's commission",
-    "sourceLink": "https://www.foundingdocs.gov.au/item-did-35.html"
+    "source_link_text": "Phillip's commission",
+    "source_link": "https://www.foundingdocs.gov.au/item-did-35.html"
   },
   {
     "id": "new-south-wales-1825",
@@ -18,8 +18,8 @@
     "land": "NSW; ACT; JBT; VIC; QLD south of 10.617; NT; SA",
     "source": "Governor Darling's commission, 16 July 1825",
     "change": "New South Wales: east of 129° E",
-    "sourceLinkText": "Darling's commission",
-    "sourceLink": "https://www.foundingdocs.gov.au/item-did-41.html"
+    "source_link_text": "Darling's commission",
+    "source_link": "https://www.foundingdocs.gov.au/item-did-41.html"
   },
   {
     "id": "new-south-wales-1836",
@@ -29,8 +29,8 @@
     "land": "NSW; ACT; JBT; VIC; QLD south of 10.617; NT; SA west of 132",
     "source": "What the letters patent of South Australia left",
     "change": null,
-    "sourceLinkText": null,
-    "sourceLink": null
+    "source_link_text": null,
+    "source_link": null
   },
   {
     "id": "new-south-wales-1851",
@@ -40,8 +40,8 @@
     "land": "NSW; ACT; JBT; QLD south of 10.617; NT; SA west of 132",
     "source": "Australian Constitutions Act 1850",
     "change": null,
-    "sourceLinkText": null,
-    "sourceLink": null
+    "source_link_text": null,
+    "source_link": null
   },
   {
     "id": "new-south-wales-1859",
@@ -51,8 +51,8 @@
     "land": "NSW; ACT; JBT; QLD west of 141; NT; SA west of 132",
     "source": "What the letters patent of Queensland left",
     "change": null,
-    "sourceLinkText": null,
-    "sourceLink": null
+    "source_link_text": null,
+    "source_link": null
   },
   {
     "id": "new-south-wales-1861",
@@ -62,8 +62,8 @@
     "land": "NSW; ACT; JBT; QLD west of 141; NT",
     "source": "Letters patent, 10 October 1861",
     "change": null,
-    "sourceLinkText": null,
-    "sourceLink": null
+    "source_link_text": null,
+    "source_link": null
   },
   {
     "id": "new-south-wales-1862",
@@ -73,8 +73,8 @@
     "land": "NSW; ACT; JBT; NT",
     "source": "Letters patent, 13 March 1862",
     "change": null,
-    "sourceLinkText": null,
-    "sourceLink": null
+    "source_link_text": null,
+    "source_link": null
   },
   {
     "id": "new-south-wales-1863",
@@ -84,8 +84,8 @@
     "land": "NSW; ACT; JBT",
     "source": "Letters patent, 6 July 1863",
     "change": null,
-    "sourceLinkText": null,
-    "sourceLink": null
+    "source_link_text": null,
+    "source_link": null
   },
   {
     "id": "new-south-wales-1911",
@@ -95,8 +95,8 @@
     "land": "NSW; JBT",
     "source": "Seat of Government Acceptance Act 1909, in force on 1 January 1911",
     "change": null,
-    "sourceLinkText": null,
-    "sourceLink": null
+    "source_link_text": null,
+    "source_link": null
   },
   {
     "id": "new-south-wales-1915",
@@ -106,8 +106,8 @@
     "land": "NSW",
     "source": "Jervis Bay Territory Acceptance Act 1915",
     "change": null,
-    "sourceLinkText": null,
-    "sourceLink": null
+    "source_link_text": null,
+    "source_link": null
   },
   {
     "id": "van-diemens-land-1825",
@@ -117,8 +117,8 @@
     "land": "TAS",
     "source": "Order in Council, 14 June 1825, proclaimed on 3 December 1825",
     "change": "Van Diemen's Land separated",
-    "sourceLinkText": "Order in Council",
-    "sourceLink": "https://www.foundingdocs.gov.au/item-did-73.html"
+    "source_link_text": "Order in Council",
+    "source_link": "https://www.foundingdocs.gov.au/item-did-73.html"
   },
   {
     "id": "tasmania-1856",
@@ -128,8 +128,8 @@
     "land": "TAS",
     "source": "Order in Council, 21 July 1855, in force on 1 January 1856",
     "change": "Van Diemen's Land renamed Tasmania",
-    "sourceLinkText": "Order in Council",
-    "sourceLink": "https://www.foundingdocs.gov.au/item-did-78.html"
+    "source_link_text": "Order in Council",
+    "source_link": "https://www.foundingdocs.gov.au/item-did-78.html"
   },
   {
     "id": "swan-river-colony-1829",
@@ -139,8 +139,8 @@
     "land": "WA",
     "source": "Fremantle's claim, 2 May 1829; Stirling's proclamation, 18 June 1829",
     "change": "Swan River Colony: west of 129° E",
-    "sourceLinkText": "National Museum of Australia",
-    "sourceLink": "https://www.nma.gov.au/defining-moments/resources/founding-of-perth"
+    "source_link_text": "National Museum of Australia",
+    "source_link": "https://www.nma.gov.au/defining-moments/resources/founding-of-perth"
   },
   {
     "id": "western-australia-1832",
@@ -150,8 +150,8 @@
     "land": "WA",
     "source": "Stirling's commission as Governor, proclaimed on 6 February 1832",
     "change": null,
-    "sourceLinkText": null,
-    "sourceLink": null
+    "source_link_text": null,
+    "source_link": null
   },
   {
     "id": "south-australia-1836",
@@ -161,8 +161,8 @@
     "land": "SA east of 132",
     "source": "Letters patent, 19 February 1836, proclaimed on 28 December 1836",
     "change": "South Australia: 132° to 141° E, south of 26° S",
-    "sourceLinkText": "Letters patent",
-    "sourceLink": "https://www.foundingdocs.gov.au/item-did-2.html"
+    "source_link_text": "Letters patent",
+    "source_link": "https://www.foundingdocs.gov.au/item-did-2.html"
   },
   {
     "id": "south-australia-1861",
@@ -172,8 +172,8 @@
     "land": "SA",
     "source": "Letters patent, 10 October 1861",
     "change": "South Australia extended to 129° E",
-    "sourceLinkText": "Year Book Australia 1908",
-    "sourceLink": "https://www.abs.gov.au/AUSSTATS/abs@.nsf/7d12b0f6763c78caca257061001cc588/f29d2e01a4a6feb8ca257b4300149a0e!OpenDocument"
+    "source_link_text": "Year Book Australia 1908",
+    "source_link": "https://www.abs.gov.au/AUSSTATS/abs@.nsf/7d12b0f6763c78caca257061001cc588/f29d2e01a4a6feb8ca257b4300149a0e!OpenDocument"
   },
   {
     "id": "victoria-1851",
@@ -183,8 +183,8 @@
     "land": "VIC",
     "source": "Australian Constitutions Act 1850, in force on 1 July 1851",
     "change": "Victoria separated",
-    "sourceLinkText": "Year Book Australia 1908",
-    "sourceLink": "https://www.abs.gov.au/AUSSTATS/abs@.nsf/7d12b0f6763c78caca257061001cc588/f29d2e01a4a6feb8ca257b4300149a0e!OpenDocument"
+    "source_link_text": "Year Book Australia 1908",
+    "source_link": "https://www.abs.gov.au/AUSSTATS/abs@.nsf/7d12b0f6763c78caca257061001cc588/f29d2e01a4a6feb8ca257b4300149a0e!OpenDocument"
   },
   {
     "id": "queensland-1859",
@@ -194,8 +194,8 @@
     "land": "QLD east of 141, south of 10.617",
     "source": "Letters patent, 6 June 1859, proclaimed on 10 December 1859",
     "change": "Queensland separated: east of 141° E",
-    "sourceLinkText": "Letters patent",
-    "sourceLink": "https://www.foundingdocs.gov.au/item-did-64.html"
+    "source_link_text": "Letters patent",
+    "source_link": "https://www.foundingdocs.gov.au/item-did-64.html"
   },
   {
     "id": "queensland-1862",
@@ -205,8 +205,8 @@
     "land": "QLD south of 10.617",
     "source": "Letters patent, 13 March 1862",
     "change": "Queensland extended to 138° E",
-    "sourceLinkText": "Letters patent",
-    "sourceLink": "https://www.foundingdocs.gov.au/item-did-64.html"
+    "source_link_text": "Letters patent",
+    "source_link": "https://www.foundingdocs.gov.au/item-did-64.html"
   },
   {
     "id": "queensland-1879",
@@ -216,8 +216,8 @@
     "land": "QLD",
     "source": "Queensland Coast Islands Act 1879",
     "change": "All islands of Torres Strait to Queensland",
-    "sourceLinkText": "Queensland Coast Islands Act",
-    "sourceLink": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/act-1879-001"
+    "source_link_text": "Queensland Coast Islands Act",
+    "source_link": "https://www.legislation.qld.gov.au/view/whole/html/inforce/current/act-1879-001"
   },
   {
     "id": "northern-territory-sa-1863",
@@ -227,8 +227,8 @@
     "land": "NT",
     "source": "Letters patent, 6 July 1863",
     "change": "Northern Territory to South Australia",
-    "sourceLinkText": "Letters patent",
-    "sourceLink": "https://www.foundingdocs.gov.au/item-did-49.html"
+    "source_link_text": "Letters patent",
+    "source_link": "https://www.foundingdocs.gov.au/item-did-49.html"
   },
   {
     "id": "northern-territory-1911",
@@ -238,8 +238,8 @@
     "land": "NT",
     "source": "Northern Territory Acceptance Act 1910, in force on 1 January 1911",
     "change": null,
-    "sourceLinkText": null,
-    "sourceLink": null
+    "source_link_text": null,
+    "source_link": null
   },
   {
     "id": "federal-capital-territory-1911",
@@ -249,8 +249,8 @@
     "land": "ACT",
     "source": "Seat of Government Acceptance Act 1909, in force on 1 January 1911",
     "change": "Two territories of the Commonwealth",
-    "sourceLinkText": "Parliament of Australia",
-    "sourceLink": "https://www.aph.gov.au/25th_Anniversary_Chronology/Creating_the_national_capital"
+    "source_link_text": "Parliament of Australia",
+    "source_link": "https://www.aph.gov.au/25th_Anniversary_Chronology/Creating_the_national_capital"
   },
   {
     "id": "australian-capital-territory-1938",
@@ -260,8 +260,8 @@
     "land": "ACT",
     "source": "Seat of Government (Administration) Act 1938",
     "change": null,
-    "sourceLinkText": null,
-    "sourceLink": null
+    "source_link_text": null,
+    "source_link": null
   },
   {
     "id": "jervis-bay-territory-1915",
@@ -271,7 +271,7 @@
     "land": "JBT",
     "source": "Jervis Bay Territory Acceptance Act 1915",
     "change": "Jervis Bay Territory",
-    "sourceLinkText": "Acceptance Act",
-    "sourceLink": "https://www.foundingdocs.gov.au/item-sdid-111.html"
+    "source_link_text": "Acceptance Act",
+    "source_link": "https://www.foundingdocs.gov.au/item-sdid-111.html"
   }
 ]

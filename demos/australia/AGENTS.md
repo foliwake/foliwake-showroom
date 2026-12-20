@@ -23,8 +23,8 @@ Stop and report when a result is different.
    `content/data/colonies.geojson` or `lines.geojson` by hand.
 3. Run `npm run borders`.
 4. Change every sentence that tells the same fact: in `content/index.md`, in the chapter and in the table at the end.
-   The table must equal the rows with a `change` (`npm test` compares them), so change `change`, `sourceLinkText`
-   and `sourceLink` of the row too. Change the `years` in the settings of that chapter too, and the row in
+   The table must equal the rows with a `change` (`npm test` compares them), so change `change`, `source_link_text`
+   and `source_link` of the row too. Change the `years` in the settings of that chapter too, and the row in
    `content/data/events.json` if one tells the same fact.
 5. Run `npm test`. It names the chapters that must be recorded again (next section). Commit everything together.
 
