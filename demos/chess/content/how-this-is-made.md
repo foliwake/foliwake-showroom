@@ -72,7 +72,7 @@ On the way you build a chess board that shows what people played in the same pos
 | `components/chess-explorer/` | The one block: its fields, styles and scripts |
 | `components/chess-explorer/vendor/` | Two packages that the block uses: the rules of chess, and the reader of the data file |
 | `templates/chess/` | The look of the pages |
-| `content/data/chess.json`, `models/`, `collections/` | The table of pages: the name and address of each page |
+| `content/data/chess.json`, `content/data/openings.json`, `models/`, `collections/` | Two tables: the pages, with the name and address of each, and the openings of the list, with their ECO codes |
 | `pipeline/` | The builder of the data file, in Python, with its last step in JavaScript |
 | `tests/` | Tests of the scripts, of the builder, and that the parts of the folder agree |
 | `tools/` | A link checker, and the script that writes `vendor/` |
@@ -156,7 +156,7 @@ npm run check              # 0 errors: the server runs the same checks on the co
 foliwake dev --watch
 ```
 
-The first time, `foliwake dev` downloads the engine: a Docker image of about 240 MB. Open `http://127.0.0.1:3000/`. The list must begin with `e4`, played in 72,488 of 121,332 games. Play it, then `c5`: the title is now "Sicilian Defence", and 11,434 games went on from there.
+The first time, `foliwake dev` downloads the engine: a Docker image of about 240 MB. Open `http://127.0.0.1:3000/`. The list must begin with `e4`, played in 72,488 of 121,332 games. Play it, then `c5`: the title is now [Sicilian Defence](openings:B20), and 11,434 games went on from there.
 
 In a second terminal, in the same folder:
 
@@ -482,7 +482,14 @@ More about it: [data files on a page](https://docs.foliwake.org/guide/writing-co
 ## 12. Make it yours {#make-it-yours}
 
 - **Another month.** Section 10, with another date. The months grew quickly: over 64 MiB your server needs an S3-compatible bucket (section 14). `--min-games 2` leaves out the positions that only one game reached, and makes the file much smaller: 2.6 MB instead of 31 MB for January 2013.
-- **Other openings.** Edit the list in `content/index.md`: a name, a colon and the moves. `npm test` plays every line. The name is also shown above the list of replies when a game begins with these moves.
+- **Other openings.** Edit the list in `content/index.md`: a name, a colon and the moves. The name is a reference to
+  its row in `content/data/openings.json`, `[Sicilian Defence](openings:B20)`, so add the row too: the ECO code as
+  `id`, the name and the same moves. `npm test` plays every line and compares the list with the table. The name is
+  also shown above the list of replies when a game begins with these moves.
+
+  The reference keeps the words of the list, and the row adds its moves on hover (`models/opening.json`). A code that
+  no row has is an error, so `foliwake page check` finds a misspelt one. The block does not read the table itself:
+  blocks cannot read collections yet, so it keeps reading the names and moves from the list.
 - **Another look.** Colours and fonts are at the top of `templates/chess/chess.css`, and the pieces are in `components/chess-explorer/pieces.js`.
 - **Other words.** All words of the board are in `components/chess-explorer/chess-explorer.json`.
 - **This guide.** Edit `HOW-IT-IS-MADE.md` and run `npm run guide`, which writes the page you are reading from it.

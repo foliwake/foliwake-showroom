@@ -221,6 +221,26 @@ the map's script makes it a button:
 [Queensland](australia:queensland) was proclaimed on 10 December 1859.
 ```
 
+**References to rows.** The story points at two more tables in the same way. Each document that a chapter names
+is a link to its row in `borders`, and a few sentences point at their row in `events`:
+
+```md
+[Letters patent of 6 June 1859](borders:queensland-1859) made the north-east a colony, …
+[It was proclaimed on 10 December 1859](events:queensland-1859).
+```
+
+The words stay the author's; the row adds the rest. The `display` in `models/border.json` puts the row's `source`
+on hover and makes the words a link to its `source_link`; a row without a link gives the words and the hover only.
+`models/event.json` puts the year on hover. Written as inline code in place of a link, a reference shows the row's
+own label instead of the author's words: for a border, its `source`.
+
+A key that no row has is an error: `foliwake page check` names the reference, and a preview leaves the page out. So
+when a row's `id` changes, its references in `content/index.md` change with it. The map's script makes only the
+`australia` names buttons; references to borders and events stay links and words.
+
+The table of documents at the end of the page is still written by hand, because a block cannot read a collection
+yet. `npm test` checks that it equals the rows of `borders` that have a `change`.
+
 **In the showroom** the same pages live below `/australia`. The showroom reads this folder with rules of its own, in the
 `foliwake.config.json` at the top of its repository. Its copy of the table of names has `/australia` in front of every
 address.
@@ -339,7 +359,11 @@ Queensland took in the islands of Torres Strait in two steps, in 1872 and in 187
    npm run borders
    ```
 
-3. In `content/index.md`, write "The map adds them in 1872, the year of the first letters patent." in place of "The map adds them in 1879, when a law described them all." In the settings of that chapter, write `years: 1863, 1869, 1872` in place of `years: 1863, 1869, 1879`. The table at the end of the page has a row for 1879: change its year too.
+3. In `content/index.md`, write `The map adds them in 1872, [the year of the first letters
+   patent](borders:queensland-1872).` in place of `The map adds them in 1879, [when a law described them
+   all](borders:queensland-1879).` The reference must name the new `id`: the old one is an error now. In the settings of
+   that chapter, write `years: 1863, 1869, 1872` in place of `years: 1863, 1869, 1879`. The table at the end of the page
+   has a row for 1879: change its year too.
 4. Check and commit. The difference shows the decision in the table, the two shapes that changed, and the sentence:
 
    ```sh

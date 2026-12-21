@@ -77,7 +77,7 @@ picture-place: sydney
 
 [Listen to this chapter](./audio/new-south-wales.mp3)
 
-On 26 January 1788, the First Fleet, eleven ships with about 1,400 people, anchored in [Sydney](australia:sydney) Cove, on the Country of the Gadigal people. On 7 February, the commission of Governor Arthur Phillip was read out. It set the limits of [New South Wales](australia:new-south-wales): from Cape York, at 10°37′ S, to the south cape of Van Diemen's Land, at 43°39′ S, and inland as far as the meridian of 135° E.
+On 26 January 1788, the First Fleet, eleven ships with about 1,400 people, anchored in [Sydney](australia:sydney) Cove, on the Country of the Gadigal people. On 7 February, [the commission of Governor Arthur Phillip](borders:new-south-wales-1788) was read out. It set the limits of [New South Wales](australia:new-south-wales): from Cape York, at 10°37′ S, to the south cape of Van Diemen's Land, at 43°39′ S, and inland as far as the meridian of 135° E.
 
 That line cut the continent through country that no European had crossed. Britain did not claim the land to the west of it yet.
 
@@ -101,9 +101,9 @@ show: van-diemens-land, hobart
 
 [Listen to this chapter](./audio/van-diemens-land.mp3)
 
-The commission of Governor Ralph Darling, of 16 July 1825, moved the western limit of New South Wales from 135° to 129° E. The new line took in Melville Island in the north, where the British had set up an outpost, Fort Dundas, the year before.
+[The commission of Governor Ralph Darling, of 16 July 1825](borders:new-south-wales-1825), moved the western limit of New South Wales from 135° to 129° E. The new line took in Melville Island in the north, where the British had set up an outpost, Fort Dundas, the year before.
 
-On 3 December 1825, [Van Diemen's Land](australia:van-diemens-land) became a colony of its own. Its capital was [Hobart](australia:hobart).
+[On 3 December 1825](borders:van-diemens-land-1825), [Van Diemen's Land](australia:van-diemens-land) [became a colony of its own](events:van-diemens-land-1825). Its capital was [Hobart](australia:hobart).
 
 ---
 
@@ -122,9 +122,9 @@ show: swan-river-colony, western-australia, perth
 
 [Listen to this chapter](./audio/swan-river.mp3)
 
-On 2 May 1829, Captain Charles Fremantle claimed for Britain all of the continent that was not in New South Wales. In June settlers landed and Captain James Stirling proclaimed the [Swan River Colony](australia:swan-river-colony); [Perth](australia:perth) was founded on 12 August.
+On 2 May 1829, Captain Charles Fremantle claimed for Britain all of the continent that was not in New South Wales. In June settlers landed and [Captain James Stirling proclaimed](borders:swan-river-colony-1829) the [Swan River Colony](australia:swan-river-colony); [Perth](australia:perth) was founded on 12 August.
 
-No single document gave the colony its later name. The usual date is 6 February 1832, when Stirling's commission as governor of [Western Australia](australia:western-australia) was proclaimed, and the map changes the name in that year.
+No single document gave the colony its later name. The usual date is 6 February 1832, when [Stirling's commission as governor](borders:western-australia-1832) of [Western Australia](australia:western-australia) was proclaimed, and the map changes the name in that year.
 
 ---
 
@@ -143,7 +143,7 @@ show: south-australia, adelaide
 
 [Listen to this chapter](./audio/south-australia.mp3)
 
-Letters patent of 19 February 1836 cut a new province out of New South Wales: [South Australia](australia:south-australia), between 132° and 141° E, and south of 26° S. It was planned for free settlers, without convicts. It was proclaimed on 28 December 1836, and [Adelaide](australia:adelaide) became its capital.
+[Letters patent of 19 February 1836](borders:south-australia-1836) cut a new province out of New South Wales: [South Australia](australia:south-australia), between 132° and 141° E, and south of 26° S. It was planned for free settlers, without convicts. [It was proclaimed on 28 December 1836](events:south-australia-1836), and [Adelaide](australia:adelaide) became its capital.
 
 The letters patent also said that nothing in them should affect the rights of Aboriginal people to the land they occupied or enjoyed. Settlers paid little regard to these words, and what they mean in law is still disputed.
 
@@ -166,11 +166,11 @@ show: victoria, tasmania, melbourne
 
 [Listen to this chapter](./audio/victoria.mp3)
 
-Settlers from Van Diemen's Land had founded [Melbourne](australia:melbourne) in 1835. On 1 July 1851, the district around it became the colony of [Victoria](australia:victoria). Its border with New South Wales runs from Cape Howe in a straight line to the nearest source of the Murray River, and then follows the river.
+Settlers from Van Diemen's Land had founded [Melbourne](australia:melbourne) in 1835. [On 1 July 1851](borders:victoria-1851), the district around it became the colony of [Victoria](australia:victoria). Its border with New South Wales runs from Cape Howe in a straight line to the nearest source of the Murray River, and then follows the river.
 
 The border with South Australia was meant to be the meridian of 141° E. The surveyors who marked it on the ground between 1847 and 1849 were about 3.6 km too far west. In 1914 the Privy Council in London decided that the marked line counts, and the map follows it.
 
-On 1 January 1856, Van Diemen's Land was renamed [Tasmania](australia:tasmania).
+[On 1 January 1856](borders:tasmania-1856), Van Diemen's Land was renamed [Tasmania](australia:tasmania).
 
 ---
 
@@ -189,9 +189,9 @@ picture: 149.6, -10.2, 162, -21.5
 
 [Listen to this chapter](./audio/queensland.mp3)
 
-[Brisbane](australia:brisbane) began as a penal settlement on Moreton Bay in 1824 and moved to its present site in 1825. Letters patent of 6 June 1859 made the north-east a colony, [Queensland](australia:queensland), with its western border at 141° E. It was proclaimed on 10 December 1859.
+[Brisbane](australia:brisbane) began as a penal settlement on Moreton Bay in 1824 and moved to its present site in 1825. [Letters patent of 6 June 1859](borders:queensland-1859) made the north-east a colony, [Queensland](australia:queensland), with its western border at 141° E. [It was proclaimed on 10 December 1859](events:queensland-1859).
 
-Then two lines moved. On 10 October 1861, the strip of New South Wales west of South Australia, between 129° and 132° E, went to [South Australia](australia:south-australia), which now touched Western Australia. Letters patent of 13 March 1862 took Queensland west to 138° E in the north.
+Then two lines moved. [On 10 October 1861](borders:south-australia-1861), the strip of New South Wales west of South Australia, between 129° and 132° E, went to [South Australia](australia:south-australia), which now touched Western Australia. [Letters patent of 13 March 1862](borders:queensland-1862) took Queensland west to 138° E in the north.
 
 New South Wales was left in two parts. The northern part did not touch the rest of the colony at all.
 
@@ -216,9 +216,9 @@ picture: 149.6, -10.2, 162, -21.5
 
 [Listen to this chapter](./audio/northern-territory.mp3)
 
-Letters patent of 6 July 1863 gave the northern part of New South Wales to South Australia, as its [Northern Territory](australia:northern-territory-sa). One colony now ran from the Southern Ocean to the Timor Sea. In 1869 its surveyor-general, George Goyder, laid out [Palmerston](australia:darwin) on the north coast, the later Darwin. In 1872 the Overland Telegraph joined the south coast to Darwin, where a cable came ashore from Java.
+[Letters patent of 6 July 1863](borders:northern-territory-sa-1863) gave the northern part of New South Wales to South Australia, as its [Northern Territory](australia:northern-territory-sa). One colony now ran from the Southern Ocean to the Timor Sea. In 1869 its surveyor-general, George Goyder, laid out [Palmerston](australia:darwin) on the north coast, the later Darwin. In 1872 the Overland Telegraph joined the south coast to Darwin, where a cable came ashore from Java.
 
-Queensland took in islands of Torres Strait in two steps, in 1872 and 1879. The map adds them in 1879, when a law described them all.
+Queensland took in islands of Torres Strait in two steps, in 1872 and 1879. The map adds them in 1879, [when a law described them all](borders:queensland-1879).
 
 ![A coloured map of Australia. Western Australia and Queensland are pink, South Australia and its Northern Territory are pale green and yellow.](./images/map-1865.webp)
 
@@ -242,7 +242,7 @@ picture-place: sydney
 
 [Listen to this chapter](./audio/federation.mp3)
 
-After ten years of conventions and referendums, the British Parliament passed the Constitution of Australia in 1900. Western Australia voted last, on 31 July 1900. On 1 January 1901, the six colonies became the six states of the Commonwealth of Australia, at a ceremony in Centennial Park in [Sydney](australia:sydney). New Zealand had taken part in the early meetings and stayed out.
+After ten years of conventions and referendums, the British Parliament passed the Constitution of Australia in 1900. Western Australia voted last, on 31 July 1900. On 1 January 1901, the six colonies [became the six states of the Commonwealth of Australia](events:federation-1901), at a ceremony in Centennial Park in [Sydney](australia:sydney). New Zealand had taken part in the early meetings and stayed out.
 
 No border moved. But the Constitution said that, in counting the people of the Commonwealth, “aboriginal natives shall not be counted”. A referendum removed that section in 1967.
 
@@ -266,9 +266,9 @@ show: northern-territory, federal-capital-territory, australian-capital-territor
 
 [Listen to this chapter](./audio/territories.mp3)
 
-The Constitution put the capital in New South Wales, at least 100 miles from Sydney. On 1 January 1911, the land around the chosen site became the [Federal Capital Territory](australia:federal-capital-territory), and on the same day South Australia handed the [Northern Territory](australia:northern-territory) to the Commonwealth. The capital was named [Canberra](australia:canberra) on 12 March 1913. In 1915 the Commonwealth also took over a small piece of land at [Jervis Bay](australia:jervis-bay-territory), to give the capital a port.
+The Constitution put the capital in New South Wales, at least 100 miles from Sydney. [On 1 January 1911](borders:federal-capital-territory-1911), [the land around the chosen site](events:territories-1911) became the [Federal Capital Territory](australia:federal-capital-territory), and on the same day South Australia handed the [Northern Territory](australia:northern-territory) to the Commonwealth. The capital was named [Canberra](australia:canberra) on 12 March 1913. [In 1915](borders:jervis-bay-territory-1915) the Commonwealth also took over a small piece of land at [Jervis Bay](australia:jervis-bay-territory), to give the capital a port.
 
-From 1927 to 1931 the Northern Territory was divided in two at 20° S, which this map leaves out. In 1938 the capital's territory was renamed the [Australian Capital Territory](australia:australian-capital-territory). The Northern Territory has governed itself since 1978, the Capital Territory since 1989.
+From 1927 to 1931 the Northern Territory was divided in two at 20° S, which this map leaves out. [In 1938](borders:australian-capital-territory-1938) the capital's territory was renamed the [Australian Capital Territory](australia:australian-capital-territory). The Northern Territory has governed itself since 1978, the Capital Territory since 1989.
 
 These are the borders of today. The idea that the land had belonged to no one when the British came was rejected only on 3 June 1992. In *Mabo v Queensland (No 2)*, the High Court recognised the native title of the Meriam people to land on the Murray Islands in Torres Strait.
 

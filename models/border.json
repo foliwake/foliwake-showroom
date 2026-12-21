@@ -13,5 +13,5 @@
     { "name": "source_link_text", "type": "string", "public": true },
     { "name": "source_link", "type": "url", "public": true }
   ],
-  "display": { "label": "source", "href": "source_link" }
+  "display": { "label": "source", "title": "source", "href": "source_link" }
 }

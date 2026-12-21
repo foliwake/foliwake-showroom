@@ -10,7 +10,7 @@ Needs Docker, Python 3.12 or newer, `zstd`, and the downloads of section 4 of th
 | Command | Expected |
 | --- | --- |
 | `shasum -a 256 content/data/openings-2013-01.fwix` after section 4 | `c369cd36db4494d5d22b4dd0632b9d28a556f057544f7f4b61d3f23e4cc565a8` |
-| `npm test` | `pass 70`, `fail 0`; without `FOLIWAKE_ENGINE` 8 of them are skipped |
+| `npm test` | `pass 71`, `fail 0`; without `FOLIWAKE_ENGINE` 8 of them are skipped |
 | `npm run test:pipeline` | `Ran 17 tests`, `OK`; without `FOLIWAKE_ENGINE` 5 of them are skipped |
 | `npm run check` | `0 errors, 0 warnings` |
 | `foliwake dev --port 3000` (keep it running) | `content OK, no diagnostics` |
@@ -33,7 +33,11 @@ Without the data file, `foliwake dev` shows an error in place of the board's pag
 
 ## Add an opening
 
-Add a line `- Name: 1. e4 e5 2. …` to the list in `content/index.md`. `npm test` plays it.
+Add a line `- [Name](openings:<ECO>): 1. e4 e5 2. …` to the list in `content/index.md`, and the same row to
+`content/data/openings.json`: `id` is the ECO code, then `name` and `moves` as in the list. Use a code only when you
+are sure of it. `npm test` plays the line and compares the list with the table; `foliwake page check` refuses a code
+that has no row. In the showroom's repository, change `content/showroom.md` the same way and run `npm run copies` at
+the top.
 
 ## Publish on a local server
 

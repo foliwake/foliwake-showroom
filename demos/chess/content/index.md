@@ -16,18 +16,18 @@ Move a piece. The yellow arrows and the list show what people did next in the sa
 
 ## Openings to try
 
-- Italian Game: 1. e4 e5 2. Nf3 Nc6 3. Bc4
-- Ruy Lopez: 1. e4 e5 2. Nf3 Nc6 3. Bb5
-- Scotch Game: 1. e4 e5 2. Nf3 Nc6 3. d4
-- King's Gambit: 1. e4 e5 2. f4
-- Sicilian Defence: 1. e4 c5
-- French Defence: 1. e4 e6
-- Caro-Kann Defence: 1. e4 c6
-- Scandinavian Defence: 1. e4 d5
-- Queen's Gambit: 1. d4 d5 2. c4
-- London System: 1. d4 d5 2. Bf4
-- King's Indian Defence: 1. d4 Nf6 2. c4 g6 3. Nc3 Bg7
-- English Opening: 1. c4
+- [Italian Game](openings:C50): 1. e4 e5 2. Nf3 Nc6 3. Bc4
+- [Ruy Lopez](openings:C60): 1. e4 e5 2. Nf3 Nc6 3. Bb5
+- [Scotch Game](openings:C44): 1. e4 e5 2. Nf3 Nc6 3. d4
+- [King's Gambit](openings:C30): 1. e4 e5 2. f4
+- [Sicilian Defence](openings:B20): 1. e4 c5
+- [French Defence](openings:C00): 1. e4 e6
+- [Caro-Kann Defence](openings:B10): 1. e4 c6
+- [Scandinavian Defence](openings:B01): 1. e4 d5
+- [Queen's Gambit](openings:D06): 1. d4 d5 2. c4
+- [London System](openings:D00): 1. d4 d5 2. Bf4
+- [King's Indian Defence](openings:E61): 1. d4 Nf6 2. c4 g6 3. Nc3 Bg7
+- [English Opening](openings:A10): 1. c4
 
 :::
 

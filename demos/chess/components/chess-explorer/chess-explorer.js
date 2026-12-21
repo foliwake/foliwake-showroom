@@ -32,16 +32,23 @@ function linkOpenings(list) {
   return [...list.children].flatMap((item) => {
     const opening = readOpening(item.textContent);
     if (!opening) return [];
-    item.replaceChildren(openingLink(opening));
+    item.replaceChildren(openingLink(opening, nameReference(item)));
     return [opening];
   });
 }
 
-function openingLink({ name, text, link }) {
+/** `[Sicilian Defence](openings:B20)` arrives as a span with the moves as its title; it stays the name. */
+function nameReference(item) {
+  const reference = item.querySelector('[data-ref^="openings:"]');
+  return reference?.textContent ? reference : null;
+}
+
+function openingLink({ name, text, link }, reference) {
   const element = document.createElement('a');
   const [title, moves] = [document.createElement('b'), document.createElement('span')];
   element.href = link;
-  title.textContent = name;
+  if (reference) title.append(reference);
+  else title.textContent = name;
   moves.textContent = text;
   element.append(title, ' ', moves);
   return element;

@@ -2,8 +2,8 @@
 
 Status: switched in the repository, not yet live. `references/australia.json` is gone; the engine reads the
 collections (`"collections": {}` in `foliwake.config.json`). Sheets are out, all rows are files in git.
-What waits: the server's site needs the same setting before the code release, and the references to borders in the
-prose and the table of sources (below) are not done yet.
+What waits: the server's site needs the same setting before the code release, and the table of sources (below) is
+not done yet. The references to borders and events in the prose are done.
 
 ## What is here
 
@@ -40,9 +40,14 @@ One commit, one code release and one publish:
    `content/data/borders.json`, `pipeline/geometry.json`, `models/`, `collections/`; section 11 edits rows in
    `content/data/borders.json`; the deletion step edits `content/data/australia.json`. Run `npm run guide`.
 
-### References to borders in the prose (later)
+### References to borders in the prose (done)
 
-Not part of the switch: they change the HTML of the story, and the switch keeps it as it was.
+Not part of the switch: they change the HTML of the story, and the switch keeps it as it was. Done since, with the
+link form and the words below. The display of `models/border.json` got `"title": "source"`, so that the two rows
+without a `source_link` (1832, 1938) still show their document on hover, and the linked ones name it too. Five
+sentences also point at their row of `events` (1825, 1836, 1859, 1901, 1911). The words stay the same, but a link
+is a piece of the text of its own, so the `sha256` of seven voice records changed (not `spoken`): `npm run voice --
+--save` noted them, with the same recordings and times.
 
 Each document the story names becomes a link to its row. The author's words stay; the row gives `title` and `href`.
 

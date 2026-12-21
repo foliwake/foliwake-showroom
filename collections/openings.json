@@ -1,0 +1,6 @@
+{
+  "schema": "foliwake-collection/1",
+  "model": "opening",
+  "from": { "source": "chess", "path": "data/openings.json" },
+  "rows": { "acknowledge": "every row of openings is public" }
+}

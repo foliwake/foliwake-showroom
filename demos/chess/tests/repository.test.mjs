@@ -11,6 +11,7 @@ const NOT_OURS = /^scripts\/components\.js$|\.venv\//; // the loader of `foliwak
 const CODE_FOLDERS = ['components', 'pipeline', 'scripts', 'styles', 'templates', 'tests', 'tools'];
 const NOT_LINKED = ['nav', 'footer', 'showroom']; // showroom.md replaces index.md on showroom.foliwake.org
 
+const byId = (a, b) => a.id.localeCompare(b.id);
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const pageNames = readdirSync(new URL('../content/', import.meta.url))
   .filter((file) => file.endsWith('.md'))
@@ -28,10 +29,29 @@ test('every page has a row in the table of pages, and every row has a page', () 
   assert.deepEqual(rows.map(({ id }) => id).sort(), pageNames.sort());
 });
 
+/** A line of the list: `- Name: 1. e4 …`, or with the name as a reference, `- [Name](openings:B20): 1. e4 …`. */
+const LISTED = /^- (?:\[(?<linked>[^\]]+)\]\(openings:(?<key>[^)]+)\)|(?<plain>[^:[]+)): (?<moves>1\. .+)$/;
+
+/** The listed openings as a reader sees them: a reference keeps its words. */
+function listedOpenings() {
+  return read('content/index.md').split('\n').flatMap((line) => {
+    const match = LISTED.exec(line);
+    if (!match) return [];
+    const { linked, plain, key, moves } = match.groups;
+    return [{ line, name: linked ?? plain, key, moves }];
+  });
+}
+
 test('every listed opening can be played', () => {
-  const lines = read('content/index.md').split('\n').filter((line) => /^- .*: 1\. /.test(line));
-  assert.ok(lines.length > 0);
-  for (const line of lines) assert.ok(readOpening(line.slice('- '.length)), line);
+  const openings = listedOpenings();
+  assert.ok(openings.length > 0);
+  for (const { line, name, moves } of openings) assert.ok(readOpening(`${name}: ${moves}`), line);
+});
+
+test('every listed opening names its row of openings, with the same name and moves, and every row is listed', () => {
+  const rows = JSON.parse(read('content/data/openings.json'));
+  const listed = listedOpenings().map(({ name, key, moves }) => ({ id: key, name, moves }));
+  assert.deepEqual(listed.toSorted(byId), rows.toSorted(byId));
 });
 
 test('the guide on the site is HOW-IT-IS-MADE.md', () => {
