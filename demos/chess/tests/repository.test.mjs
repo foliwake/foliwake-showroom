@@ -23,9 +23,9 @@ function codeFiles() {
     .filter((file) => /\.(css|js|mjs|py)$/.test(file) && !NOT_OURS.test(file));
 }
 
-test('every page has an entry in the link table, and every entry has a page', () => {
-  const links = JSON.parse(read('references/chess.json')).sets['*'];
-  assert.deepEqual(Object.keys(links).sort(), pageNames.sort());
+test('every page has a row in the table of pages, and every row has a page', () => {
+  const rows = JSON.parse(read('content/data/chess.json'));
+  assert.deepEqual(rows.map(({ id }) => id).sort(), pageNames.sort());
 });
 
 test('every listed opening can be played', () => {

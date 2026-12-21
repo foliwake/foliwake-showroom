@@ -4,6 +4,7 @@
     {
       "id": "australia",
       "code": { "root": "." },
+      "collections": {},
       "files": {},
       "sources": [
         {

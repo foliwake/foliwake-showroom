@@ -1,0 +1,10 @@
+[
+  { "id": "chess", "label": "Every Opening", "href": "/chess" },
+  { "id": "chess-guide", "label": "Guide", "href": "/chess/how-this-is-made" },
+  { "id": "australia", "label": "Australia", "href": "/australia" },
+  { "id": "australia-guide", "label": "Guide", "href": "/australia/how-this-is-made" },
+  { "id": "kitchen-notes", "label": "Kitchen Notes", "href": "/kitchen-notes" },
+  { "id": "kitchen-notes-guide", "label": "Guide", "href": "/kitchen-notes/how-this-is-made" },
+  { "id": "cafe", "label": "Halfpenny Coffee", "href": "https://cafe.showroom.foliwake.org/" },
+  { "id": "cafe-guide", "label": "Guide", "href": "https://cafe.showroom.foliwake.org/how-this-is-made" }
+]

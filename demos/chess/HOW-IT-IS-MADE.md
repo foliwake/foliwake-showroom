@@ -40,7 +40,7 @@ On the way you build a chess board that shows what people played in the same pos
 | `components/chess-explorer/` | The one block: its fields, styles and scripts |
 | `components/chess-explorer/vendor/` | Two packages that the block uses: the rules of chess, and the reader of the data file |
 | `templates/chess/` | The look of the pages |
-| `references/chess.json` | The link table: the name of each page and its address |
+| `content/data/chess.json`, `models/`, `collections/` | The table of pages: the name and address of each page |
 | `pipeline/` | The builder of the data file, in Python, with its last step in JavaScript |
 | `tests/` | Tests of the scripts, of the builder, and that the parts of the folder agree |
 | `tools/` | A link checker, and the script that writes `vendor/` |

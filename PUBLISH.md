@@ -93,6 +93,13 @@ foliwake site set --site showroom --server $SERVER files \
 
 The last line is the setting `files` of `foliwake.config.json`. Without `limits`, the file of step 6 is refused.
 
+```sh
+foliwake site set --site showroom --server $SERVER collections '{}'
+```
+
+This is the setting `collections` of `foliwake.config.json`: syncs read the tables of the collections, such as
+`content/data/kitchen.json`. Without it, every link between pages is an error and those pages are left out.
+
 ## 5. The first code
 
 ```sh
@@ -271,6 +278,11 @@ in `main`, the setting `sources` before the first sync (step 7). Another page is
 the old setting a sync would put it at `/chess/showroom`.
 
 **A new demo.** See [ADDING-A-DEMO.md](ADDING-A-DEMO.md). Set `files` and `sources` of the site again (steps 4 and 7).
+
+**From link tables to collections.** A showroom whose code still has `references/` needs the setting `collections`
+(step 4) before the new code; with the old code it reads no table and changes nothing. Then every section has pages
+that need new code: run the steps of "Pages that need new code" above, with a sync of all four sections.
+**Not tried** on the server.
 
 **The workflow** `.github/workflows/publish.yml` can do the same from GitHub. It starts by hand only, and is switched
 off until the repository has:

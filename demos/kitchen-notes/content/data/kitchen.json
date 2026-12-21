@@ -1,0 +1,14 @@
+[
+  { "id": "index", "label": "Kitchen Notes", "href": "/" },
+  { "id": "flatbread", "label": "Skillet flatbread", "href": "/flatbread" },
+  { "id": "tomato-eggs", "label": "Tomato eggs", "href": "/tomato-eggs" },
+  { "id": "cucumber-salad", "label": "Cucumber and dill salad", "href": "/cucumber-salad" },
+  { "id": "chickpea-pan", "label": "Chickpea and spinach pan", "href": "/chickpea-pan" },
+  { "id": "lemon-rice", "label": "Lemon rice", "href": "/lemon-rice" },
+  { "id": "lentil-soup", "label": "Red lentil soup", "href": "/lentil-soup" },
+  { "id": "roast-carrots", "label": "Roast carrots with cumin", "href": "/roast-carrots" },
+  { "id": "potato-omelette", "label": "Potato and onion omelette", "href": "/potato-omelette" },
+  { "id": "baked-apples", "label": "Baked apples with oats", "href": "/baked-apples" },
+  { "id": "yogurt-loaf", "label": "Yogurt loaf", "href": "/yogurt-loaf" },
+  { "id": "how-this-is-made", "label": "How this is made", "href": "/how-this-is-made" }
+]

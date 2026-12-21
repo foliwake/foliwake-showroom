@@ -1,5 +1,5 @@
-// The collections of the structured-content model (models/, collections/, content/data/*.json) are not read by the
-// engine yet. Until the switch (NOTES-COLLECTIONS.md), these tests keep them equal to what the engine reads today.
+// The collections (models/, collections/, content/data/*.json): their rows, checked without the engine
+// (`foliwake collection check` does it with the engine), and what no engine knows: that they agree with the story.
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
@@ -71,12 +71,6 @@ test('every row has its required fields, a unique key, and references that resol
     assert.ok(fields.find((field) => field.name === key).public, `${name}: the key is public`);
     for (const row of rowsOf(name)) checkRow(name, row, fields);
   }
-});
-
-test('the collection australia equals the link table that the engine reads today', () => {
-  const table = Object.entries(readJson('references/australia.json').sets['*'])
-    .map(([id, { label, href }]) => (href ? { id, label: label.en, href } : { id, label: label.en }));
-  assert.deepEqual(rowsOf('australia'), table);
 });
 
 test('the names that the towns have today are the labels of the collection australia', () => {

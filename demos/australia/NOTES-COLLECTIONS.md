@@ -1,9 +1,9 @@
 # Notes: the switch to collections
 
-Status: prepared, not switched. The engine does not read `models/` or `collections/` yet
-(plan `structured-content.md`, §3 and §6.1; Sheets are out, all rows are files in git).
-Until the switch, `references/australia.json` is what the engine reads, and `tests/collections.test.mjs` keeps
-the new files equal to it.
+Status: switched in the repository, not yet live. `references/australia.json` is gone; the engine reads the
+collections (`"collections": {}` in `foliwake.config.json`). Sheets are out, all rows are files in git.
+What waits: the server's site needs the same setting before the code release, and the references to borders in the
+prose and the table of sources (below) are not done yet.
 
 ## What is here
 
@@ -24,7 +24,7 @@ The pipeline reads `content/data/borders.json`, the names from `content/data/aus
 Label positions and ruled lines stay in the pipeline: they are coordinates for the drawing, no text names them, and
 no reader needs them as entities. A border row holds facts; `geometry.json` says how to draw them.
 
-## The switch (when the engine reads collections)
+## The switch (done)
 
 One commit, one code release and one publish:
 
@@ -32,12 +32,17 @@ One commit, one code release and one publish:
 2. `tests/repository.test.mjs` reads `content/data/australia.json`; the equality test in
    `tests/collections.test.mjs` goes.
 3. In the showroom: `tools/copies.mjs` copies `models/` and `collections/`, and sets `from.source` to the
-   showroom's source id `australia` (the demo's is `content`), with `data/<name>.json` unchanged.
+   showroom's source id `australia` (the demo's is `content`), with `data/<name>.json` unchanged. A table with
+   addresses of pages, here `australia.json`, cannot be read from the demo's folder there, because its pages live
+   below `/australia`: `tools/copies.mjs` writes a copy with `/australia` in front of every address into the
+   showroom's own `content/data/`, and its collection reads that copy from the source `home`.
 4. `HOW-IT-IS-MADE.md` (rendered as a page, so not changed before the switch): the table of files names
    `content/data/borders.json`, `pipeline/geometry.json`, `models/`, `collections/`; section 11 edits rows in
    `content/data/borders.json`; the deletion step edits `content/data/australia.json`. Run `npm run guide`.
 
-### References to borders in the prose
+### References to borders in the prose (later)
+
+Not part of the switch: they change the HTML of the story, and the switch keeps it as it was.
 
 Each document the story names becomes a link to its row. The author's words stay; the row gives `title` and `href`.
 
@@ -64,7 +69,9 @@ None of them is inside an `australia:` link. Before the switch, check that the v
 a link changes the HTML, not the words. A row with a `source_link` makes an outside link in the story; the others give
 a `<span>` with a title.
 
-### The table of sources
+### The table of sources (later)
+
+Not part of the switch, for the same reason, and the order below is still open.
 
 The 14 rows written by hand at the end of `content/index.md` become a block `australia-sources` with one field
 `{ "type": "collection", "collection": "borders", "fields": ["from", "change", "source_link_text", "source_link"] }`

@@ -4,6 +4,7 @@
     {
       "id": "kitchen",
       "code": { "root": "." },
+      "collections": {},
       "sources": [
         {
           "id": "content",

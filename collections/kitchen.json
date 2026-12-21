@@ -1,0 +1,6 @@
+{
+  "schema": "foliwake-collection/1",
+  "model": "link",
+  "from": { "source": "home", "path": "data/kitchen.json" },
+  "rows": { "acknowledge": "every row of kitchen is public" }
+}

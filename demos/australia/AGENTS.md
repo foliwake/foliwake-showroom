@@ -8,7 +8,7 @@ Stop and report when a result is different.
 | Command | Expected |
 | --- | --- |
 | `npm run borders && git status --short` | two files written, then nothing: the same input gives the same files |
-| `npm test` | `pass 34`, `fail 0` |
+| `npm test` | `pass 33`, `fail 0` |
 | `npm run check` | `0 errors, 0 warnings` |
 | `foliwake dev --port 3000` (keep it running) | `content OK, no diagnostics` |
 | `node tools/crawl.mjs http://127.0.0.1:3000 2` | `2 pages, 26 addresses, 0 problems`; 16 in a copy without recordings |
@@ -28,9 +28,9 @@ Stop and report when a result is different.
    `content/data/events.json` if one tells the same fact.
 5. Run `npm test`. It names the chapters that must be recorded again (next section). Commit everything together.
 
-Until the switch in `NOTES-COLLECTIONS.md`, a name of a colony or a town is in two files:
-`references/australia.json` (read by the engine) and `content/data/australia.json` (read by the pipeline). Change both;
-`npm test` compares them.
+A name of a colony or a town is in one file, `content/data/australia.json`: the engine shows it in the text (the
+collection `australia`), and the pipeline writes it on the map. `content/data/places.geojson` repeats the names of
+today; `npm test` compares them.
 
 ## Change a sentence of a chapter
 

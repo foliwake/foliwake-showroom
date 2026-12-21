@@ -43,9 +43,10 @@ a site of its own, and the home page only links to it.
 | `demos/<demo>/` | One demo: pages, blocks, look, guide, tests |
 | `content/index.md` | The home page |
 | `content/frame/` | The header of the home page, the same as on foliwake.org, the footer, and one header for each demo with the way back |
-| `components/showroom-demo/`, `templates/home/`, `references/demo.json` | The code of the home page |
+| `components/showroom-demo/`, `templates/home/`, `collections/demo.json` | The code of the home page |
+| `content/data/demo.json` | The table of the demos and their guides, which the home page links |
 | `components/guide-contents/` | The contents beside each guide. Written here and copied into every demo |
-| The other files in `components/`, `templates/`, `references/` | Copies from the demos. Do not edit them |
+| The other files in `components/`, `templates/`, `models/`, `collections/`, `content/data/` | Copies from the demos |
 | `styles/`, `scripts/`, `access.yaml` | The frame that all demos share |
 | `foliwake.config.json` | The sources: which folder fills which section, and the addresses of its pages |
 | `tools/` | The copies, the checks, the link checker, publishing |
@@ -66,11 +67,16 @@ guide says how to build that month.
 
 ### Why some files exist twice
 
-The engine takes the code of a site from `components/`, `templates/` and `references/` at the root of a repository. It
-skips symbolic links and cannot take blocks from several folders. So a demo's blocks are written in `demos/<demo>/` and
-copied to the root, and the shared frame is copied into each demo. Edit the source, run `npm run copies`, and commit the
-copies with the change. `npm run check:all` fails when a copy differs. One file changes on the way: in the link table,
-`/flatbread` becomes `/kitchen-notes/flatbread`.
+The engine takes the code of a site from `components/`, `templates/`, `models/` and `collections/` at the root of a
+repository. It skips symbolic links and cannot take blocks from several folders. So a demo's code is written in
+`demos/<demo>/` and copied to the root, and the shared frame is copied into each demo. Edit the source, run
+`npm run copies`, and commit the copies with the change. `npm run check:all` fails when a copy differs.
+
+Some files change on the way. A collection here reads its table from the source of the demo's name, not from
+`content`. A table with addresses of pages, such as the table of Kitchen Notes, is copied into `content/data/` here,
+with `/flatbread` as `/kitchen-notes/flatbread`, and its collection reads that copy from the source `home`. Two demos
+may have a model of the same name only if it is the same file: the home page's collection `demo` uses `models/link.json`
+of the demos too.
 
 ## Licences
 

@@ -24,9 +24,9 @@ function codeFiles() {
 
 const minutesIn = (text) => text.match(/\d+ min (?:hands-on|waiting)/g) ?? [];
 
-test('every page has an entry in the link table, and every entry has a page', () => {
-  const links = JSON.parse(read('references/kitchen.json')).sets['*'];
-  assert.deepEqual(Object.keys(links).sort(), pageNames.sort());
+test('every page has a row in the table of pages, and every row has a page', () => {
+  const rows = JSON.parse(read('content/data/kitchen.json'));
+  assert.deepEqual(rows.map(({ id }) => id).sort(), pageNames.sort());
 });
 
 test('the shelf gives the same minutes as each recipe', () => {

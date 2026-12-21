@@ -45,17 +45,25 @@ test('a block imports nothing from another demo', () => {
   }
 });
 
-test("every file of a demo's code carries the demo's code name", () => {
+// Models and collections need no code name: `npm run copies` refuses two demos that give one name different files.
+test("every block and template of a demo carries the demo's code name", () => {
   for (const demo of demos) {
     const name = codeName(demo);
-    const own = [`components/${name}-`, `templates/${name}/`, `references/${name}.json`];
-    const allowed = [...own, 'components/guide-contents/'];
-    for (const folder of ['components', 'templates', 'references']) {
+    const allowed = [`components/${name}-`, `templates/${name}/`, 'components/guide-contents/'];
+    for (const folder of ['components', 'templates']) {
       for (const file of readdirSync(urlOf(`demos/${demo}/${folder}/`))) {
-        const path = folder === 'references' ? `${folder}/${file}` : `${folder}/${file}/`;
-        assert.ok(allowed.some((start) => path.startsWith(start)), `${demo}: ${path}`);
+        assert.ok(allowed.some((start) => `${folder}/${file}/`.startsWith(start)), `${demo}: ${folder}/${file}/`);
       }
     }
+  }
+});
+
+test("every demo's links between its pages are its collection with the demo's code name", () => {
+  for (const demo of demos) {
+    const name = codeName(demo);
+    const { model, from } = readJson(`demos/${demo}/collections/${name}.json`);
+    assert.equal(from.path, `data/${name}.json`, demo);
+    assert.ok(readJson(`demos/${demo}/models/${model}.json`).fields.some((field) => field.type === 'url'), demo);
   }
 });
 
@@ -153,7 +161,7 @@ test('a copy of a demo does not get the first page of the showroom, nor its data
 test('the home page lists every demo, with its guide', () => {
   const home = read('content/index.md');
   const listed = [...home.matchAll(/^\[Open [^\]]+\]\(demo:([a-z0-9-]+)\)$/gm)].map((match) => match[1]);
-  const links = readJson('references/demo.json').sets['*'];
+  const links = Object.fromEntries(readJson('content/data/demo.json').map(({ id, ...row }) => [id, row]));
   /** A demo in a repository of its own, such as the café, is only linked, at an address of its own. */
   const elsewhere = Object.keys(links).filter((name) => !name.endsWith('-guide') && /^https:/.test(links[name].href));
   assert.deepEqual(listed.sort(), [...demos, ...elsewhere].sort());
