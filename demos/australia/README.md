@@ -7,9 +7,9 @@ shows how a text and the data behind it change together, go live together and go
 Make your own copy of it, without the recordings, and run it (needs Node.js 22.22 or newer, Git and Docker):
 
 ```sh
-npx foliwake@0.17.0 create my-australia --template australia
+npx foliwake@0.18.0 create my-australia --template australia
 cd my-australia
-npx foliwake@0.17.0 dev --watch        # http://127.0.0.1:3000/
+npx foliwake@0.18.0 dev --watch        # http://127.0.0.1:3000/
 ```
 
 - [HOW-IT-IS-MADE.md](HOW-IT-IS-MADE.md): how to make a copy, correct a border, publish it, and take it back.

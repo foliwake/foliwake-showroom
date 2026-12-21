@@ -79,7 +79,7 @@ What it does not do: it loads no map tiles and no map library. It shows no borde
 This guide was followed on 16 December 2026 with Node.js 22.23, the `foliwake` command 0.16.0, and the server image `ghcr.io/foliwake/foliwake:main` at commit `03c04c0`. If `foliwake dev` says `unknown key "files"`, your image of the server is too old: `docker pull ghcr.io/foliwake/foliwake:main`. You need Node.js 22.22 or newer, Git, and Docker 23 or newer with Compose 2.24 or newer. The project has no dependencies, so there is no lockfile and nothing to install for it.
 
 ```sh
-npm install -g foliwake@0.17.0
+npm install -g foliwake@0.18.0
 foliwake --version
 ```
 
@@ -90,7 +90,7 @@ Foliwake is an early beta: commands can change between versions.
 It needs no account. One command downloads this demo into a new folder, without the recordings of the voice, checks it, and makes the first commit of a repository of its own, because a Foliwake server takes code from commits:
 
 ```sh
-npx foliwake@0.17.0 create my-australia --template australia
+npx foliwake@0.18.0 create my-australia --template australia
 cd my-australia
 ```
 
