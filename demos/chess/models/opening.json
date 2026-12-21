@@ -1,0 +1,11 @@
+{
+  "schema": "foliwake-model/1",
+  "label": { "en": "Chess opening" },
+  "key": "id",
+  "fields": [
+    { "name": "id", "type": "string", "public": true, "pattern": "^[A-E][0-9]{2}$", "label": { "en": "ECO code" } },
+    { "name": "name", "type": "string", "required": true, "public": true, "label": { "en": "Name" } },
+    { "name": "moves", "type": "string", "required": true, "public": true, "label": { "en": "First moves" } }
+  ],
+  "display": { "label": "name", "title": "moves" }
+}

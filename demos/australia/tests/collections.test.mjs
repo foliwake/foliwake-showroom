@@ -98,3 +98,10 @@ test('every event is told in the story: a year of a chapter, and a document of a
     assert.ok(documents.has(source) || story.includes(source), `${id}: "${source}" is not in the demo`);
   }
 });
+
+test('every reference in the story names a row of its collection', () => {
+  const references = [...read('content/index.md').matchAll(/\]\(([a-z]+):([a-z0-9-]+)\)/g)];
+  const named = references.filter(([, name]) => collectionNames.includes(name));
+  assert.ok(named.some(([, name]) => name === 'borders') && named.some(([, name]) => name === 'events'));
+  for (const [reference, name, key] of named) assert.ok(keysOf(name).includes(key), `${reference} names no row`);
+});
