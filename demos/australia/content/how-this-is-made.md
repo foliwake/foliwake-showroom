@@ -56,13 +56,16 @@ What it does not do: it loads no map tiles and no map library. It shows no borde
 | Path | What it is |
 | --- | --- |
 | `content/` | The pages, their pictures, the recordings in `content/audio/`, and in `content/data/` the files that the map loads. Authors work here. |
-| `pipeline/borders.json` | The table of the borders: years, parts, documents. Authors work here too. |
+| `content/data/borders.json` | The table of the borders: years, parts, documents. Authors work here too. |
+| `content/data/australia.json` | The table of names: the pages with their addresses, and the names of the map |
+| `content/data/events.json` | The table of events that the story tells |
+| `models/`, `collections/` | What the fields of each table are, and which file each collection reads: code |
+| `pipeline/geometry.json` | Where the map writes the names, and the ruled lines: drawing only |
 | `pipeline/*.mjs` | The scripts that build the files in `content/data/` from the table |
 | `voice/` | What the voice reads: the rules for years, dates and degrees, and a script that says what to record |
 | `pipeline/outlines/` | The outlines of today's states, from Natural Earth: the input of the scripts |
 | `components/australia-map/` | The block of the map: its fields, styles and scripts |
 | `templates/australia/` | The look of every page of this demo, and its typeface |
-| `references/australia.json` | The link table: pages with their addresses, and the names of the map |
 | `components/guide-contents/`, `tools/guide.mjs` | The contents beside this guide, and the script that writes this page from `HOW-IT-IS-MADE.md` |
 | `styles/styles.css` | The frame that all demos of the showroom share: header, footer, plain defaults |
 | `scripts/components.js` | The loader that starts the blocks, as `foliwake create` wrote it |
@@ -76,7 +79,7 @@ What it does not do: it loads no map tiles and no map library. It shows no borde
 This guide was followed on 16 December 2026 with Node.js 22.23, the `foliwake` command 0.16.0, and the server image `ghcr.io/foliwake/foliwake:main` at commit `03c04c0`. If `foliwake dev` says `unknown key "files"`, your image of the server is too old: `docker pull ghcr.io/foliwake/foliwake:main`. You need Node.js 22.22 or newer, Git, and Docker 23 or newer with Compose 2.24 or newer. The project has no dependencies, so there is no lockfile and nothing to install for it.
 
 ```sh
-npm install -g foliwake@0.17.0
+npm install -g foliwake@0.18.0
 foliwake --version
 ```
 
@@ -87,7 +90,7 @@ Foliwake is an early beta: commands can change between versions.
 It needs no account. One command downloads this demo into a new folder, without the recordings of the voice, checks it, and makes the first commit of a repository of its own, because a Foliwake server takes code from commits:
 
 ```sh
-npx foliwake@0.17.0 create my-australia --template australia
+npx foliwake@0.18.0 create my-australia --template australia
 cd my-australia
 ```
 
@@ -138,17 +141,22 @@ At every position one chapter must be in sight, the map must stand at the year t
 
 **Step 1, rarely needed: the outlines.** `sh pipeline/outlines.sh` downloads Natural Earth (14 MB), checks its SHA-256, and takes today's states and the countries around Australia out of it. It leaves out details smaller than about 2 km and islands smaller than about 12 km². A border that two states share is simplified once, so they still fit together. The results are `pipeline/outlines/states.json` (54 KB) and `content/data/neighbours.geojson` (33 KB), and both are in the repository.
 
-**Step 2: the borders.** `npm run borders` reads the table. One row of it:
+**Step 2: the borders.** `npm run borders` reads the table `content/data/borders.json`. One row of it:
 
 ```json
 {
-  "id": "south-australia", "from": 1836, "to": 1861, "labels": [[136.5, -30.1]],
-  "land": ["SA east of 132"],
-  "source": "Letters patent, 19 February 1836, proclaimed on 28 December 1836"
+  "id": "south-australia-1836", "colony": "south-australia", "from": 1836, "to": 1861,
+  "land": "SA east of 132",
+  "source": "Letters patent, 19 February 1836, proclaimed on 28 December 1836",
+  "change": "South Australia: 132° to 141° E, south of 26° S",
+  "source_link_text": "Letters patent", "source_link": "https://www.foundingdocs.gov.au/item-did-2.html"
 }
 ```
 
-It says: from 1836 up to 1861, South Australia was the part of today's state that lies east of 132° E. `pipeline/regions.mjs` cuts the states along such lines and joins the parts. The result is `content/data/colonies.geojson`, one shape for each row.
+It says: from 1836 up to 1861, South Australia was the part of today's state that lies east of 132° E. A row's `id` is
+its colony and its `from`. Where the name of a colony stands on the map, and the lines ruled across it, are drawing
+only: they are in `pipeline/geometry.json`. `pipeline/regions.mjs` cuts the states along such lines and joins the parts.
+The result is `content/data/colonies.geojson`, one shape for each row.
 
 **What is approximate.** Where a border was a river or a range, today's border stands in for it. The map shows each year as it ended. `npm test` checks that from 1829 on the colonies of every year cover the whole continent, without gaps and overlaps. It cannot check that a date is right: for that, each row names its document, and the page links them.
 
@@ -203,13 +211,19 @@ In `site.yaml`:
 
 `access.yaml` opens every page to everyone, for delivery services that ask.
 
-**Links** go through the link table, because an address such as `/how-this-is-made` is wrong inside the showroom. An entry with an address is a link to a page. An entry without one is a name on the map, and the map's script makes it a button:
+**Links** go through the table of names, the collection `australia`, because an address such as `/how-this-is-made` is
+wrong inside the showroom. `"collections": {}` in `foliwake.config.json` turns collections on. `models/term.json` says
+what a row has: an `id`, a `label` and maybe an `href`; `collections/australia.json` says that the rows are in
+`content/data/australia.json`. A row with an address is a link to a page. A row without one is a name on the map, and
+the map's script makes it a button:
 
 ```md
 [Queensland](australia:queensland) was proclaimed on 10 December 1859.
 ```
 
-**In the showroom** the same pages live below `/australia`. The showroom reads this folder with rules of its own, in the `foliwake.config.json` at the top of its repository. Its copy of the link table has `/australia` in front of every address.
+**In the showroom** the same pages live below `/australia`. The showroom reads this folder with rules of its own, in the
+`foliwake.config.json` at the top of its repository. Its copy of the table of names has `/australia` in front of every
+address.
 
 ## 8. The page {#the-page}
 
@@ -289,7 +303,8 @@ foliwake release rollback
 
 It shows what will change and asks. A rollback returns the whole site to an earlier release. On your own copy that is what you want. On a site with other sections, such as the showroom, it would take them back as well. There, the older text and data are published again instead.
 
-**New code.** Scripts, styles, templates and the link table are code. The server takes code from your last commit only, so commit it first. After a change of a colour, for example:
+**New code.** Scripts, styles, templates, `models/` and `collections/` are code; the tables in `content/data/` are not.
+The server takes code from your last commit only, so commit it first. After a change of a colour, for example:
 
 ```sh
 git commit -am "Another colour for Victoria"
@@ -306,7 +321,8 @@ foliwake project unpublish content/how-this-is-made.md
 git rm content/how-this-is-made.md
 ```
 
-Remove its line from `references/australia.json` too. That goes live with your next code release.
+Remove its row from `content/data/australia.json` too. The table is content, and no page shows that row any more, so
+nothing else changes.
 
 **A cache that was not refreshed.** This setup has no cache, so there is nothing to refresh. With a cache, a publication can succeed while the refresh fails; `foliwake operation recover --wait` tries the refresh again.
 
@@ -314,7 +330,9 @@ Remove its line from `references/australia.json` too. That goes live with your n
 
 Queensland took in the islands of Torres Strait in two steps, in 1872 and in 1879. The story adds them in 1879. Suppose you decide for 1872. That is one decision in two places, the data and the text, and they belong into one commit.
 
-1. In `pipeline/borders.json`, find the two rows of `queensland` that meet in 1879. Change `"to": 1879` and `"from": 1879` to 1872, and the source of the second row to `Letters patent, 30 May 1872`.
+1. In `content/data/borders.json`, find the two rows of `queensland` that meet in 1879. Change `"to": 1879` and
+   `"from": 1879` to 1872, the `id` of the second row to `queensland-1872`, and its source to
+   `Letters patent, 30 May 1872`.
 2. Build the data again:
 
    ```sh

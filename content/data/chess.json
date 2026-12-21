@@ -1,0 +1,4 @@
+[
+  { "id": "index", "label": "Every Opening", "href": "/chess" },
+  { "id": "how-this-is-made", "label": "How this is made", "href": "/chess/how-this-is-made" }
+]

@@ -22,7 +22,7 @@ Stop and report when a result is different.
 ## Add a page
 
 1. Create `content/<name>.md` with a new `id` that starts with `kitchen-`. Do not write a `path`.
-2. Add `<name>` to `references/kitchen.json`.
+2. Add a row for `<name>` to `content/data/kitchen.json`: its `id`, `label` and `href` (`/<name>`).
 3. Link to it as `[text](kitchen:<name>)`. Never write an address such as `/flatbread`: it breaks in the showroom.
 4. Raise the expected number of pages: `pages` in `package.json`, here, and in `HOW-IT-IS-MADE.md`. In the showroom's
    repository, raise `pages` in the top `package.json` too.

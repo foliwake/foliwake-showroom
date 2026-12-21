@@ -40,7 +40,7 @@ On the way you build a chess board that shows what people played in the same pos
 | `components/chess-explorer/` | The one block: its fields, styles and scripts |
 | `components/chess-explorer/vendor/` | Two packages that the block uses: the rules of chess, and the reader of the data file |
 | `templates/chess/` | The look of the pages |
-| `references/chess.json` | The link table: the name of each page and its address |
+| `content/data/chess.json`, `models/`, `collections/` | The table of pages: the name and address of each page |
 | `pipeline/` | The builder of the data file, in Python, with its last step in JavaScript |
 | `tests/` | Tests of the scripts, of the builder, and that the parts of the folder agree |
 | `tools/` | A link checker, and the script that writes `vendor/` |
@@ -58,7 +58,7 @@ This guide was followed on 15 and 16 December 2026 on macOS with:
 - Python 3.14, python-chess 1.11.2, NumPy 2.5.5 and zstd, for the builder. You need Python 3.12 or newer.
 
 ```sh
-npm install -g foliwake@0.17.0
+npm install -g foliwake@0.18.0
 foliwake --version
 ```
 
@@ -69,7 +69,7 @@ The page itself needs no installation: `package.json` lists only the tools that 
 **Get the demo.** One command downloads it into a new folder, checks it, and makes the first commit of a repository of its own, because a Foliwake server takes code from commits:
 
 ```sh
-npx foliwake@0.17.0 create my-chess --template chess
+npx foliwake@0.18.0 create my-chess --template chess
 cd my-chess
 ```
 

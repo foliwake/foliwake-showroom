@@ -4,6 +4,7 @@
     {
       "id": "showroom",
       "code": { "root": "." },
+      "collections": {},
       "files": { "allow": ["indexed"], "limits": { "indexed": { "maxBytes": 2147483648 } } },
       "sources": [
         {

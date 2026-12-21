@@ -24,10 +24,10 @@ function codeFiles() {
     .filter((file) => /\.(css|js|mjs|sh)$/.test(file) && file !== FROM_CREATE_FOLIWAKE);
 }
 
-test('the link table has every page with its address, and every name of the map without one', () => {
-  const entries = Object.entries(JSON.parse(read('references/australia.json')).sets['*']);
-  const pages = entries.filter(([, { href }]) => href).map(([name]) => name);
-  const places = entries.filter(([, { href }]) => !href).map(([name]) => name);
+test('the collection australia has every page with its address, and every name of the map without one', () => {
+  const rows = JSON.parse(read('content/data/australia.json'));
+  const pages = rows.filter(({ href }) => href).map(({ id }) => id);
+  const places = rows.filter(({ href }) => !href).map(({ id }) => id);
   assert.deepEqual(pages.sort(), pageNames.sort());
   assert.deepEqual(places.sort(), [...new Set([...idsIn('colonies'), ...idsIn('places')])].sort());
 });

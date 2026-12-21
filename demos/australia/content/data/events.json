@@ -1,0 +1,65 @@
+[
+  {
+    "id": "new-south-wales-1788",
+    "year": 1788,
+    "title": "The commission of Governor Arthur Phillip is read out and sets the limits of New South Wales",
+    "place": "new-south-wales",
+    "source": "Governor Phillip's commission, 25 April 1787, read on 7 February 1788"
+  },
+  {
+    "id": "van-diemens-land-1825",
+    "year": 1825,
+    "title": "Van Diemen's Land becomes a colony of its own",
+    "place": "van-diemens-land",
+    "source": "Order in Council, 14 June 1825, proclaimed on 3 December 1825"
+  },
+  {
+    "id": "swan-river-colony-1829",
+    "year": 1829,
+    "title": "Captain James Stirling proclaims the Swan River Colony",
+    "place": "swan-river-colony",
+    "source": "Fremantle's claim, 2 May 1829; Stirling's proclamation, 18 June 1829"
+  },
+  {
+    "id": "south-australia-1836",
+    "year": 1836,
+    "title": "South Australia is proclaimed, and Adelaide becomes its capital",
+    "place": "south-australia",
+    "source": "Letters patent, 19 February 1836, proclaimed on 28 December 1836"
+  },
+  {
+    "id": "victoria-1851",
+    "year": 1851,
+    "title": "The district around Melbourne becomes the colony of Victoria",
+    "place": "victoria",
+    "source": "Australian Constitutions Act 1850, in force on 1 July 1851"
+  },
+  {
+    "id": "queensland-1859",
+    "year": 1859,
+    "title": "Queensland is proclaimed, with its western border at 141° E",
+    "place": "queensland",
+    "source": "Letters patent, 6 June 1859, proclaimed on 10 December 1859"
+  },
+  {
+    "id": "northern-territory-sa-1863",
+    "year": 1863,
+    "title": "The northern part of New South Wales goes to South Australia as its Northern Territory",
+    "place": "northern-territory-sa",
+    "source": "Letters patent, 6 July 1863"
+  },
+  {
+    "id": "federation-1901",
+    "year": 1901,
+    "title": "The six colonies become the six states of the Commonwealth of Australia",
+    "place": "sydney",
+    "source": "Constitution of Australia"
+  },
+  {
+    "id": "territories-1911",
+    "year": 1911,
+    "title": "The land around the chosen site of the capital becomes the Federal Capital Territory",
+    "place": "federal-capital-territory",
+    "source": "Seat of Government Acceptance Act 1909, in force on 1 January 1911"
+  }
+]

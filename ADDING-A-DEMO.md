@@ -8,7 +8,7 @@ example to compare with.
 | Name | Rule | Kitchen Notes | Australia | Every Opening |
 | --- | --- | --- | --- | --- |
 | Folder, also the address | `demos/<demo>/` is served at `/<demo>` | `kitchen-notes` | `australia` | `chess` |
-| Code name | starts the name of every block; also the name of the template and of the link table | `kitchen` | `australia` | `chess` |
+| Code name | starts every block's name; names the template and the table of pages | `kitchen` | `australia` | `chess` |
 | Page ids | `id: <code name>-…` in the front matter | `kitchen-index` | `australia-index` | `chess-index` |
 
 ## 2. The folder
@@ -18,7 +18,8 @@ demos/<demo>/
 ├── content/                      index.md, nav.md, footer.md, how-this-is-made.md, the other pages, their files
 ├── components/<code name>-*/     the blocks
 ├── templates/<code name>/        one template: the look
-├── references/<code name>.json   the link table: every page, with its address as a site at "/"
+├── models/, collections/          what a table's rows hold, and which file each collection reads
+├── content/data/<code name>.json the table of pages: every page, with its address as a site at "/"
 ├── tests/                        *.test.mjs, run by `npm test`
 ├── foliwake.config.json, site.yaml, package.json
 ├── template.json                 what a reader's copy leaves out, and a note for the reader
@@ -29,7 +30,12 @@ demos/<demo>/
 
 - **No `path:` in a page.** The address comes from `mappings`, because it differs between the two places.
 - **Links between pages** are written `[text](<code name>:page)`, never as an address. Pictures and data files are
-  linked with a path relative to the page.
+  linked with a path relative to the page. The collection `<code name>` reads the table of pages,
+  `content/data/<code name>.json`, from the source `content`, with the model `link` (`id`, `label`, `href`): copy the
+  three files from Kitchen Notes. `foliwake.config.json` has `"collections": {}`.
+- **Other collections** may have any name that no other demo uses for a different file: `npm run copies` refuses two.
+  Their tables are content, in `content/`. A picture that a collection shows comes with the code, in
+  `collections/<collection>/`.
 - **A block imports** only `@foliwake/block-kit` and files of blocks with the same code name.
 - **`package.json`** has the scripts `check` and `test`, and `"pages"`: the number of pages the link checker must find.
 - **`content/how-this-is-made.md`** is written from `HOW-IT-IS-MADE.md` by `npm run guide`, which adds the list of the
@@ -56,6 +62,7 @@ demos/<demo>/
   - In the `foliwake.config.json` of the demo, a rule of `mappings` may have only `match` and `path`. One more form is
     taken: `{ "match": "showroom.md", "ignore": true }`, for one Markdown file that `leaveOut` leaves out
     (`content/showroom.md`). The copy gets neither the file nor the rule. It needs create-foliwake 0.17.0 or newer.
+  - A demo with `"collections": {}` (structured content) needs create-foliwake 0.18.0 or newer.
 - **No `.github/`** in the folder: this repository has one set of checks.
 - **No large data file in Git**, now or in its history: check with `git rev-list --objects --all`. A `.fwix` file is
   named in a `.gitignore` of the demo, and its pointer, `<file>.fwix.ptr`, is committed. `foliwake asset add` writes it.
@@ -77,7 +84,7 @@ git rm -r demos/<demo>/.github
 Every commit of that history comes along, large files too. If a large file was ever committed there, copy the files
 instead and name the source commit in the commit message.
 
-Then change, in the demo: section 4 of its guide and its README, which begin with `npx foliwake@0.17.0 create my-<demo>
+Then change, in the demo: section 4 of its guide and its README, which begin with `npx foliwake@0.18.0 create my-<demo>
 --template <demo>` (see Kitchen Notes), and every mention of its old repository.
 
 ## 4. Connect it
@@ -99,12 +106,13 @@ Then change, in the demo: section 4 of its guide and its README, which begin wit
      ignored pages too. Every Opening does this, and a test checks that its two pages differ in the id and the link to
      the data only.
 2. **`content/frame/<demo>.md`**: copy `content/frame/kitchen-notes.md`; a new `id`, `path`, title and three links.
-3. **`references/demo.json`**: two lines, `<demo>` and `<demo>-guide`.
+3. **`content/data/demo.json`**: two rows, `<demo>` and `<demo>-guide`.
 4. **`content/index.md`**: its entry (section 5), and a picture `content/images/<demo>.png`, 1440 × 1260 pixels, of the
    demo's first page. The order is Every Opening, Australia, Kitchen Notes, with `---` between two entries. The first
    entry gets the whole width, the next two share a row; the styles see to it.
 5. **`package.json`** at the top: raise `pages` by the number of pages of the demo.
-6. Run `npm run copies`.
+6. Run `npm run copies`. It copies the demo's `models/` and `collections/` to the top, and its table of pages, with
+   `/<demo>` in front of every address, to `content/data/`.
 
 ## 5. The entry for the home page
 
@@ -155,5 +163,5 @@ python3 -m http.server 8011 --bind 127.0.0.1 --directory /tmp/showroom    # leav
 
 ```sh
 FOLIWAKE_SHOWROOM_ARCHIVE=http://127.0.0.1:8011/showroom.tar.gz \
-  npx foliwake@0.17.0 create my-kitchen --template kitchen-notes
+  npx foliwake@0.18.0 create my-kitchen --template kitchen-notes
 ```

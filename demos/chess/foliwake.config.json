@@ -4,6 +4,7 @@
     {
       "id": "chess",
       "code": { "root": "." },
+      "collections": {},
       "files": { "allow": ["indexed"] },
       "sources": [
         {

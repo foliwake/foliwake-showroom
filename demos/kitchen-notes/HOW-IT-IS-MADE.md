@@ -25,7 +25,8 @@ What it does not do: there is no search, no form, no account for readers and no 
 | `content/` | The pages, one Markdown file each, and their pictures. Authors work here. |
 | `components/kitchen-*/` | The four blocks: their fields, styles and scripts |
 | `templates/kitchen/` | The look of every page of this demo |
-| `references/kitchen.json` | The link table: the name of each page and its address |
+| `content/data/kitchen.json` | The table of pages: the name of each page and its address. Authors work here too. |
+| `models/`, `collections/` | What the fields of the table are, and which file the collection reads |
 | `components/guide-contents/`, `tools/guide.mjs` | The contents beside this guide, and the script that writes this page from `HOW-IT-IS-MADE.md` |
 | `styles/styles.css` | The frame that all demos of the showroom share: header, footer, plain defaults |
 | `scripts/components.js` | The loader that starts the blocks, as `foliwake create` wrote it |
@@ -39,7 +40,7 @@ What it does not do: there is no search, no form, no account for readers and no 
 This guide was followed on 16 December 2026 with Node.js 22.23, the `foliwake` command 0.16.0, and the server image `ghcr.io/foliwake/foliwake:main` at commit `03c04c0`. You need Node.js 22.22 or newer, Git, and Docker 23 or newer with Compose 2.24 or newer. The project has no dependencies, so there is no lockfile and nothing to install for it.
 
 ```sh
-npm install -g foliwake@0.17.0
+npm install -g foliwake@0.18.0
 foliwake --version
 ```
 
@@ -52,7 +53,7 @@ This demo has no data and no pipeline, so the sample is the site itself. It need
 One command downloads this demo into a new folder, checks it, and makes the first commit of a repository of its own, because a Foliwake server takes code from commits:
 
 ```sh
-npx foliwake@0.17.0 create my-kitchen --template kitchen-notes
+npx foliwake@0.18.0 create my-kitchen --template kitchen-notes
 cd my-kitchen
 ```
 
@@ -109,13 +110,18 @@ In `site.yaml`:
 
 `access.yaml` opens every page to everyone, for delivery services that ask.
 
-**Links between pages** go through the link table, because an address such as `/flatbread` is wrong inside the showroom. An author writes a name, and the table turns it into an address:
+**Links between pages** go through the table of pages, because an address such as `/flatbread` is wrong inside the
+showroom. An author writes a name, and the table turns it into an address. `"collections": {}` in
+`foliwake.config.json` turns tables on; `models/link.json` says that a row has an `id`, a `label` and an `href`, and
+`collections/kitchen.json` that the rows of the collection `kitchen` are in `content/data/kitchen.json`:
 
 ```md
 Good with a [skillet flatbread](kitchen:flatbread).
 ```
 
-**In the showroom** the same pages live below `/kitchen-notes`. The showroom reads this folder with rules of its own, in the `foliwake.config.json` at the top of its repository. Its copy of the link table has `/kitchen-notes` in front of every address.
+**In the showroom** the same pages live below `/kitchen-notes`. The showroom reads this folder with rules of its own, in
+the `foliwake.config.json` at the top of its repository. Its copy of the table has `/kitchen-notes` in front of every
+address.
 
 ## 8. The page
 
@@ -200,22 +206,17 @@ git checkout content/yogurt-loaf.md
 
 A rollback returns the whole site to an earlier release. On your own copy that is what you want. On a site with other sections, such as the showroom, it would take them back as well. There, the older text of a page is published again instead.
 
-**A new page with new code.** A new recipe needs a line in the link table, and the table is code. Pages and code can go live in one step. Copy `content/tomato-eggs.md` to `content/garlic-toast.md` and give it another `id` and title. Add a line for it to the list in `content/index.md` and to `references/kitchen.json`. Then commit, because the server takes code from your last commit only:
+**A new page.** A new recipe needs a row in the table of pages. The table is content, as the pages are, so no code
+changes. Copy `content/tomato-eggs.md` to `content/garlic-toast.md` and give it another `id` and title. Add a line for
+it to the list in `content/index.md`, and a row to `content/data/kitchen.json`:
 
 ```sh
-git add content references
-git commit -m "Add garlic toast"
 foliwake preview
-```
-
-The answer says that the preview uses new site code. Publish the pages and the code together:
-
-```sh
-foliwake publish        # asks before it releases the code too
+foliwake publish
 node tools/crawl.mjs http://my-kitchen.live.localhost:8080 13
 ```
 
-That is one release, so `foliwake release rollback` takes back the page and the code together.
+That is one release, so `foliwake release rollback` takes back the new page and the list together.
 
 **A deletion.** First remove the line from the list and publish that, so that no link leads nowhere. Then take the page off the live site, and delete its file:
 
@@ -226,7 +227,7 @@ foliwake project unpublish content/garlic-toast.md
 git rm content/garlic-toast.md
 ```
 
-Remove its line from `references/kitchen.json` too. That goes live with your next code release.
+Remove its row from `content/data/kitchen.json` too. No page shows that row any more, so nothing else changes.
 
 **A cache that was not refreshed.** This setup has no cache, so there is nothing to refresh. With a cache, a publication can succeed while the refresh fails; `foliwake operation recover --wait` tries the refresh again.
 
@@ -238,7 +239,8 @@ If nothing changed, `foliwake publish` says "Nothing to publish" and makes no re
 
 ## 12. Make it yours
 
-- **Other recipes.** Replace the files in `content/` and the lines in `references/kitchen.json`. `npm test` tells you when they disagree.
+- **Other recipes.** Replace the files in `content/` and the rows in `content/data/kitchen.json`. `npm test` tells you
+  when they disagree.
 - **Another look.** Colours and fonts are at the top of `templates/kitchen/kitchen.css`.
 - **Photographs.** Put them next to the pages as JPEG, PNG or WebP; the engine makes smaller sizes. With photographs the history of your repository soon passes 512 KiB, and then the server no longer takes the code from your folder. Put the repository on GitHub or GitLab and give its address to `foliwake connect` in place of `none`.
 - **This guide.** Edit `HOW-IT-IS-MADE.md` and run `npm run guide`, which writes the page you are reading from it.

@@ -6,9 +6,9 @@ file, look at a preview, publish exactly what you looked at, and undo it.
 Make your own copy of it and run it (needs Node.js 22.22 or newer, Git and Docker):
 
 ```sh
-npx foliwake@0.17.0 create my-kitchen --template kitchen-notes
+npx foliwake@0.18.0 create my-kitchen --template kitchen-notes
 cd my-kitchen
-npx foliwake@0.17.0 dev --watch        # http://127.0.0.1:3000/
+npx foliwake@0.18.0 dev --watch        # http://127.0.0.1:3000/
 ```
 
 - [HOW-IT-IS-MADE.md](HOW-IT-IS-MADE.md): how to make a copy, change it, publish it, and take one step back.

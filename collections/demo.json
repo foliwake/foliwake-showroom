@@ -1,0 +1,6 @@
+{
+  "schema": "foliwake-collection/1",
+  "model": "link",
+  "from": { "source": "home", "path": "data/demo.json" },
+  "rows": { "acknowledge": "every row of demo is public" }
+}

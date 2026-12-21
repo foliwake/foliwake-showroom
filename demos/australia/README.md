@@ -7,14 +7,14 @@ shows how a text and the data behind it change together, go live together and go
 Make your own copy of it, without the recordings, and run it (needs Node.js 22.22 or newer, Git and Docker):
 
 ```sh
-npx foliwake@0.17.0 create my-australia --template australia
+npx foliwake@0.18.0 create my-australia --template australia
 cd my-australia
-npx foliwake@0.17.0 dev --watch        # http://127.0.0.1:3000/
+npx foliwake@0.18.0 dev --watch        # http://127.0.0.1:3000/
 ```
 
 - [HOW-IT-IS-MADE.md](HOW-IT-IS-MADE.md): how to make a copy, correct a border, publish it, and take it back.
 - [AGENTS.md](AGENTS.md): the same steps as instructions an AI agent can check.
-- [pipeline/borders.json](pipeline/borders.json): every border with its years and its document.
+- [content/data/borders.json](content/data/borders.json): every border with its years and its document.
 
 The borders are approximate reconstructions. None of them follows the borders of the Aboriginal and Torres Strait
 Islander nations whose Country they cross.
