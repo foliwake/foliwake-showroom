@@ -65,6 +65,13 @@ so here its board has no numbers. With an engine that does not know files of thi
 error stands in place of this page, and `check:all` fails there. The demo in its own folder uses a month of 31 MB; its
 guide says how to build that month.
 
+### The screenshots of the home page
+
+The four screenshots of the home page are in the media catalog of the site, not in Git: the page names them, as in
+`asset:screenshots/chess`. In a checkout that is not linked to the site, `foliwake dev` shows a placeholder with the
+name instead, and a warning. Every picture of a demo is a file in the demo's own folder, so a copy of a demo has all
+of its pictures.
+
 ### Why some files exist twice
 
 The engine takes the code of a site from `components/`, `templates/`, `models/` and `collections/` at the root of a
