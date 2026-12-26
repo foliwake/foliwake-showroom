@@ -17,7 +17,7 @@ No demo has a database or an API behind it: pages and data are prepared files in
 
 :::showroom-demo
 
-![A chess board with yellow arrows for the most played first moves, and the list of replies beside it.](./images/chess.png)
+![A chess board with yellow arrows for the most played first moves, and the list of replies beside it.](asset:screenshots/chess)
 
 ## Every Opening
 
@@ -36,7 +36,7 @@ No demo has a database or an API behind it: pages and data are prepared files in
 
 :::showroom-demo
 
-![The first page of Six colonies, one country: a map of Australia with its states in different colours, a button that plays the story, and below the map the word Today and a strip of years.](./images/australia.png)
+![The first page of Six colonies, one country: a map of Australia with its states in different colours, a button that plays the story, and below the map the word Today and a strip of years.](asset:screenshots/australia)
 
 ## Australia
 
@@ -55,7 +55,7 @@ No demo has a database or an API behind it: pages and data are prepared files in
 
 :::showroom-demo
 
-![The first page of Kitchen Notes: ten recipes with a bar for the time each one takes, and a slider set to 45 minutes.](./images/kitchen-notes.png)
+![The first page of Kitchen Notes: ten recipes with a bar for the time each one takes, and a slider set to 45 minutes.](asset:screenshots/kitchen-notes)
 
 ## Kitchen Notes
 
@@ -74,7 +74,7 @@ No demo has a database or an API behind it: pages and data are prepared files in
 
 :::showroom-demo
 
-![The first page of Halfpenny Coffee: a café counter with hanging bulbs, the line "Coffee on the corner, bread before eight.", today's hours and four things people order.](./images/cafe.png)
+![The first page of Halfpenny Coffee: a café counter with hanging bulbs, the line "Coffee on the corner, bread before eight.", today's hours and four things people order.](asset:screenshots/cafe)
 
 ## Halfpenny Coffee
 

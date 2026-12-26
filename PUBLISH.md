@@ -250,6 +250,21 @@ node tools/publish.mjs publish <section> $(node tools/publish.mjs preview)
 
 The other sections keep what they have, also when their sources were synced.
 
+**A screenshot of the home page.** The four screenshots are in the media catalog of the site, not in Git. Save the new
+one as a PNG of 1440 × 1260 pixels in the folder of this checkout, and do not commit it. Look at the names with
+`foliwake asset ls`, then send it as a new version and publish the home page:
+
+```sh
+foliwake asset add <file>.png --as screenshots/<demo> --update --site showroom --server $SERVER
+node tools/publish.mjs publish home $(node tools/publish.mjs preview)
+```
+
+- Live pages keep the version they were published with until the second command. A rollback brings the earlier one back.
+- A new demo leaves out `--update`, and adds `--title` and `--alt`. Its picture must be in the catalog before the sync
+  of `home`, or the sync refuses the page.
+- The catalog needs an engine and a `foliwake` command from 26 December 2026 or newer (0.21.0). A site that has one
+  cannot get another bucket, and its pictures cannot be deleted yet.
+
 **Code.** Run steps 5 and 9 in another way, so that every page is rebuilt with the new code before it is live:
 
 ```sh

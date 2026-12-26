@@ -107,9 +107,11 @@ Then change, in the demo: section 4 of its guide and its README, which begin wit
      the data only.
 2. **`content/frame/<demo>.md`**: copy `content/frame/kitchen-notes.md`; a new `id`, `path`, title and three links.
 3. **`content/data/demo.json`**: two rows, `<demo>` and `<demo>-guide`.
-4. **`content/index.md`**: its entry (section 5), and a picture `content/images/<demo>.png`, 1440 × 1260 pixels, of the
-   demo's first page. The order is Every Opening, Australia, Kitchen Notes, with `---` between two entries. The first
-   entry gets the whole width, the next two share a row; the styles see to it.
+4. **`content/index.md`**: its entry (section 5), and a picture of the demo's first page, a PNG of 1440 × 1260 pixels.
+   The picture is not a file of this repository. Attach it to the pull request; the operator puts it into the site's
+   media catalog as `screenshots/<demo>` before the merge (PUBLISH.md, "A screenshot of the home page"). The order is
+   Every Opening, Australia, Kitchen Notes, with `---` between two entries. The first entry gets the whole width, the
+   next two share a row; the styles see to it.
 5. **`package.json`** at the top: raise `pages` by the number of pages of the demo.
 6. Run `npm run copies`. It copies the demo's `models/` and `collections/` to the top, and its table of pages, with
    `/<demo>` in front of every address, to `content/data/`.
@@ -121,7 +123,7 @@ The home page lists only what is here. An entry looks like this:
 ```md
 :::showroom-demo
 
-![What the picture shows, for people who cannot see it.](./images/quakes.png)
+![What the picture shows, for people who cannot see it.](asset:screenshots/quakes)
 
 ## Quakes
 
