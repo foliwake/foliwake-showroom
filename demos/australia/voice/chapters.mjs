@@ -1,5 +1,6 @@
-// The chapters of the story as they are written in the page that has the voice, and the text of each one that is read
-// aloud: its title and its paragraphs. A picture, the line about it and the link to the recording are not read.
+// The chapters of the story, and the text of each one that is read aloud: its title and its paragraphs. A picture, the
+// line about it and the link to the recording are not read. The text always comes from content/index.md, where it is
+// written; the page that has the voice may be older until `npm run voice -- --save` writes it again.
 import { existsSync, readFileSync } from 'node:fs';
 import { sentencesOf } from '../components/australia-map/sentences.js';
 import { spokenParagraph, spokenTitle } from './spoken.mjs';
@@ -11,7 +12,7 @@ export const urlOf = (file) => new URL(`../${file}`, import.meta.url);
 export const STORY = urlOf('content/index.md');
 export const SHOWROOM = urlOf('content/showroom.md');
 /** A copy made with `foliwake create` has no showroom.md: its voice goes into the story itself. */
-export const PAGE = existsSync(SHOWROOM) ? SHOWROOM : STORY;
+export const VOICE_PAGE = existsSync(SHOWROOM) ? SHOWROOM : STORY;
 /** The name of a chapter's recording in the media catalog of the site. */
 export const itemOf = (id) => `australia/voice/${id}`;
 export const AUDIO_LINK = /^\[[^\]]+\]\(asset:([a-z0-9/-]+)\)$/;
@@ -49,6 +50,7 @@ function readChapter(section) {
   }];
 }
 
-export function readChapters() {
-  return readFileSync(PAGE, 'utf8').split('\n---\n').flatMap(readChapter);
+/** The chapters as they are written; with `VOICE_PAGE`, as they are on the page that has the links and the times. */
+export function readChapters(page = STORY) {
+  return readFileSync(page, 'utf8').split('\n---\n').flatMap(readChapter);
 }

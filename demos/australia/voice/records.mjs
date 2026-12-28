@@ -35,6 +35,19 @@ export function validStartsOf(chapter) {
   return spoken === now.spoken && audio === now.audio ? starts : undefined;
 }
 
+/** Whether the text changed and the recording did not: then the voice reads something else than the page says. */
+export function isOutdated(chapter) {
+  if (!hasRecording(chapter)) return false;
+  const saved = savedRecordOf(chapter);
+  const now = recordOf(chapter);
+  return saved.spoken !== now.spoken && saved.audio === now.audio;
+}
+
+/** Whether the file on this computer is another recording than the one of the record. */
+export function isNewFile(chapter) {
+  return hasFile(chapter) && savedRecordOf(chapter).audio !== recordOf(chapter).audio;
+}
+
 export function saveRecord(chapter, starts) {
   mkdirSync(urlOf(FOLDER), { recursive: true });
   writeFileSync(recordUrlOf(chapter), `${JSON.stringify({ ...recordOf(chapter), starts })}\n`);

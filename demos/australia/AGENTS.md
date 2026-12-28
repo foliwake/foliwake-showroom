@@ -8,7 +8,7 @@ Stop and report when a result is different.
 | Command | Expected |
 | --- | --- |
 | `npm run borders && git status --short` | two files written, then nothing: the same input gives the same files |
-| `npm test` | `pass 34`, `fail 0` |
+| `npm test` | `pass 52`, `fail 0` |
 | `npm run check` | `0 errors, 0 warnings` |
 | `foliwake dev --port 3000` (keep it running) | `content OK, no diagnostics` |
 | `node tools/crawl.mjs http://127.0.0.1:3000 2` | `2 pages, 16 addresses, 0 problems` |
@@ -48,8 +48,8 @@ than its text. Nothing else warns, neither `foliwake dev` nor the server.
 2. `npm run voice` prints what is to be read. Give the person the text of that chapter and its number of characters.
 3. A new recording costs money and needs an account: never call a speech service by yourself.
 4. When the new file is in `voice/recordings/`, run `npm run voice -- --save`, then `--measure` if whisper.cpp is there
-   (guide, section 6), and `npm test`. Commit the text and the record together. Never run `--save` to silence the
-   test while the old recording is in `voice/recordings/`: it notes that file for the new text.
+   (guide, section 6), and `npm test`. Commit the text and the record together. Both commands refuse a changed text with
+   the old recording. Never delete a record to get past that.
 5. `--save` prints the `foliwake asset add` command that sends the file. It changes the server: leave it to the person,
    unless they asked you to run it. The file must be there before the page is synced.
 
@@ -76,9 +76,9 @@ and `foliwake publish` needs `--yes --with-code` when the preview has new code.
 ## Do not
 
 - In the showroom's repository, do not edit the shared files here (`styles/styles.css`, `scripts/components.js`,
-  `components/guide-contents/`, `tools/crawl.mjs`, `tools/guide.mjs`, `access.yaml`, `jsconfig.json`, `.gitignore`,
-  `LICENSE`). Edit the ones at the top and run
-  `npm run copies` there. The same command copies the block of this folder to the top.
+  `components/guide-contents/`, `tools/crawl.mjs`, `tools/guide.mjs`, `tools/media-links.mjs`, `access.yaml`,
+  `jsconfig.json`, `.gitignore`, `LICENSE`). Edit the ones at the top and run `npm run copies` there. The same command
+  copies the block of this folder to the top.
 - Do not edit `content/how-this-is-made.md`: edit `HOW-IT-IS-MADE.md` and run `npm run guide`.
 - Do not publish, roll back or delete on a server unless the person who asked you said so.
 - Do not commit keys, tokens or the folder `.foliwake/`.

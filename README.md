@@ -61,15 +61,15 @@ npm run check:all           # the showroom, and each demo as a site of its own
 ```
 
 The file of 2 GB behind Every Opening and the recorded voice of Australia are not in Git. They are in the media catalog
-of the site, and the pages name them, as in `asset:chess/openings-2017-01`. In a checkout that is not linked to the site,
-and wherever `foliwake dev` runs in Docker, as it does with the `foliwake` command from npm, nobody can be asked about the
-names: the board has no numbers, Australia has no voice, `foliwake dev` warns, and the link checker says "Not checked".
-With the engine on your computer and the folder linked to the site, all of it is there. The file of 2 GB is too large to
-be fetched by itself: `foliwake asset fetch --item chess/openings-2017-01` once (it also writes the file into the folder
-you are in: do not commit it).
+of the site, and the pages name them, as in `asset:chess/openings-2017-01`. In a checkout that is not linked to the
+site, and wherever `foliwake dev` runs in Docker, as it does with the `foliwake` command from npm, nobody can be asked
+about the names: the board has no numbers, Australia has no voice, `foliwake dev` warns, and the link checker says "Not
+checked". With the engine on your computer and the folder linked to the site, all of it is there. The file of 2 GB is
+too large to be fetched by itself: `foliwake asset fetch --item chess/openings-2017-01` once (it also writes the file
+into the folder you are in: do not commit it).
 
-Each demo in its own folder works without the showroom's files: Every Opening uses a month of 31 MB that its guide builds,
-and the story of Australia has no voice there.
+Each demo in its own folder works without the showroom's files: Every Opening uses a month of 31 MB that its guide
+builds, and the story of Australia has no voice there.
 
 ### The screenshots of the home page
 

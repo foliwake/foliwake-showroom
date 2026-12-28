@@ -3,12 +3,13 @@
 // Exit status 1: a broken address, a link to an unknown page, or another number of pages than expected.
 //
 // Files of the media catalog are linked by name (`asset:…`). Where `foliwake dev` cannot look the names up, as in CI,
-// such a link has the address "#" and leads nowhere. That is accepted only when dev itself says so, and it is
-// reported. On a published site an address "#" is a problem.
+// such a link has the address "#" and leads nowhere. It is accepted, and reported, when dev warns about that page and
+// the page's Markdown has the link (media-links.mjs). Any other link with the address "#" is a problem.
+import { unresolvedLinks } from './media-links.mjs';
+
 const ADDRESS = /\s(?:href|src)="([^"#]+)/g;
 const UNKNOWN_LINK = /class="ref-unknown" data-ref="([^"]+)"/g;
-const LINK_TO_NOTHING = /<a [^>]*href="#"/g;
-const NOT_LOOKED_UP = 'CONTENT_ASSET_UNCHECKED'; // in the diagnostics of `foliwake dev`
+const LINK_TO_NOTHING = /<a [^>]*href="#"[^>]*>([^]*?)<\/a>/g;
 const DATA_FILE = /^\/media\/.+\.fwix$/;
 const TIMEOUT_MS = 15_000;
 
@@ -23,6 +24,7 @@ const visited = new Set([start.href]);
 const queue = [{ url: start, from: 'the start' }];
 const problems = [];
 const notLookedUp = [];
+let unresolved;
 let pages = 0;
 
 function enqueueLinks(html, page) {
@@ -35,18 +37,24 @@ function enqueueLinks(html, page) {
   }
 }
 
-/** Whether this is `foliwake dev`, and it could not look up the names of the media catalog. */
-async function saysNotLookedUp() {
+/** Only `foliwake dev` has diagnostics; a published site has no link that may lead nowhere. */
+async function readUnresolved() {
   const response = await fetch(new URL('/_dev/diagnostics', start), { signal: AbortSignal.timeout(TIMEOUT_MS) });
-  return response.ok && (await response.text()).includes(NOT_LOOKED_UP);
+  return unresolvedLinks(response.ok ? await response.text() : '');
 }
 
 async function checkLinksToNothing(html, page) {
-  const count = [...html.matchAll(LINK_TO_NOTHING)].length;
-  if (count === 0) return;
-  const where = `${count} on ${page.pathname}`;
-  if (await saysNotLookedUp()) notLookedUp.push(where);
-  else problems.push(`links with the address "#": ${where}`);
+  const found = [...html.matchAll(LINK_TO_NOTHING)].map((match) => match[1]);
+  if (found.length === 0) return;
+  unresolved ??= await readUnresolved();
+  const expected = [...(unresolved.get(page.pathname) ?? [])];
+  for (const words of found) {
+    const index = expected.indexOf(words);
+    if (index < 0) problems.push(`a link with the address "#" on ${page.pathname}: ${words}`);
+    else expected.splice(index, 1);
+  }
+  const accepted = (unresolved.get(page.pathname) ?? []).length - expected.length;
+  if (accepted > 0) notLookedUp.push(`${accepted} on ${page.pathname}`);
 }
 
 async function visit({ url, from }) {

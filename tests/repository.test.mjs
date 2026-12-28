@@ -1,5 +1,6 @@
 // What the engine cannot know about the showroom: that the demos stay apart and the configuration agrees.
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
@@ -111,11 +112,36 @@ test('every page of a demo has an id of its own, the ignored ones too', () => {
   }
 });
 
+const mediaLinksIn = (page) => [...read(page).matchAll(MEDIA_LINK)].map((match) => match[1]);
+/** The files of Media that each first page of a demo links: in the demo's own folder, and in the showroom. */
+const MEDIA_FILES = {
+  'demos/chess/content/index.md': ['chess/openings-2013-01'],
+  'demos/chess/content/showroom.md': ['chess/openings-2017-01'],
+  'demos/australia/content/index.md': [],
+  'demos/australia/content/showroom.md': ['before-1788', 'new-south-wales', 'van-diemens-land', 'swan-river',
+    'south-australia', 'victoria', 'queensland', 'northern-territory', 'federation', 'territories']
+    .map((chapter) => `australia/voice/${chapter}`),
+};
+
+test('the first pages of the demos link exactly their files of Media', () => {
+  for (const [page, names] of Object.entries(MEDIA_FILES)) assert.deepEqual(mediaLinksIn(page), names, page);
+  const [index, showroom] = ['index', 'showroom'].map((page) => read(`demos/australia/content/${page}.md`));
+  assert.ok(!index.includes('voice-starts:'), 'the page that a copy gets has no voice');
+  assert.equal(showroom.match(/^voice-starts: /gm).length, 10);
+});
+
+test('the showroom ignores the page of the demo that its own first page replaces', () => {
+  const { sources } = readJson('foliwake.config.json').sites[0];
+  for (const demo of demos.filter((name) => firstPageOf(name) === 'showroom.md')) {
+    const rule = sources.find(({ id }) => id === demo).mappings.find(({ match }) => match === 'index.md');
+    assert.equal(rule?.ignore, true, `${demo}: a rule for index.md with "ignore": true`);
+  }
+});
+
 test('the files of Media that the showroom links are named after their demo, and PUBLISH.md lists them', () => {
   const guide = read('PUBLISH.md');
   for (const demo of demos) {
-    const page = read(`demos/${demo}/content/${firstPageOf(demo)}`);
-    for (const [, name] of page.matchAll(MEDIA_LINK)) {
+    for (const name of mediaLinksIn(`demos/${demo}/content/${firstPageOf(demo)}`)) {
       assert.ok(name.startsWith(`${demo}/`), `${demo} links ${name}`);
       assert.ok(guide.includes(`\`${name}\``), `PUBLISH.md does not name ${name}`);
     }
@@ -129,11 +155,16 @@ test('the showroom allows the size of every indexed file that PUBLISH.md lists',
   for (const [row, size] of sizes) assert.ok(Number(size.replaceAll(',', '')) <= limits.indexed.maxBytes, row);
 });
 
-test('no large file and no pointer to one is in the pages of a demo: large files are in Media', () => {
-  for (const demo of demos) {
-    const files = readdirSync(urlOf(`demos/${demo}/content/`), { recursive: true });
-    assert.deepEqual(files.filter((file) => /\.(mp3|ptr)$/.test(file)), [], demo);
-  }
+test('no recording, no indexed file and no pointer is in Git: large files are in Media', () => {
+  const tracked = execFileSync('git', ['ls-files', '-z'], { cwd: urlOf('.'), encoding: 'utf8' }).split('\0');
+  assert.ok(tracked.includes('demos/chess/content/index.md'));
+  assert.deepEqual(tracked.filter((file) => /\.(mp3|fwix|ptr)$/.test(file)), []);
+});
+
+test('PUBLISH.md names every picture of the home page, which must be in Media before the first sync', () => {
+  const pictures = [...read('content/index.md').matchAll(/^!\[[^\]]*\]\(asset:([a-z0-9/-]+)\)$/gm)];
+  assert.ok(pictures.length > 0);
+  for (const [, name] of pictures) assert.ok(read('PUBLISH.md').includes(`\`${name}\``), name);
 });
 
 test('no demo contains the Foliwake wordmark, which is a trademark and not free to copy', () => {

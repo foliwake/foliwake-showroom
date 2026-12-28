@@ -6,18 +6,18 @@ the first time. Follow its steps in this order: several of them fail, or fail la
 The steps were tried on a local server with SeaweedFS as the S3-compatible store. Parts that this could not show are
 marked **not tried**.
 
-Names used below: `$SERVER` is the address of the server's dashboard. `foliwake` is the command from npm, 0.28.0 or
-newer (`npm install -g foliwake@0.28.0`): older ones cannot put every file into the media catalog. Sign in once with `foliwake login
-$SERVER`, as the owner of the installation.
+Names used below: `$SERVER` is the address of the server's dashboard. `foliwake` is the command from npm, 0.27.0 or
+newer (`npm install -g foliwake@0.28.0`): older ones put only pictures into the media catalog under a name. Sign in once
+with `foliwake login $SERVER`, as the owner of the installation.
 
 ## 1. The engine
 
 Every Opening reads a file of 2 GB. The server needs an engine that accepts indexed files over 64 MiB: one with the pull
 requests [135](https://github.com/foliwake/foliwake/pull/135), [136](https://github.com/foliwake/foliwake/pull/136),
 [138](https://github.com/foliwake/foliwake/pull/138) and [143](https://github.com/foliwake/foliwake/pull/143). An older
-one refuses the page `/chess` with `CONTENT_DATA_TOO_LARGE`. It also needs to link files of the
-media catalog, commit `9fd4073` or later: an older one refuses the pages of Every Opening and Australia. The public image
-is `ghcr.io/foliwake/foliwake:main`. Make a backup before the update:
+one refuses the page `/chess` with `CONTENT_DATA_TOO_LARGE`. It also needs to link files of the media catalog, commit
+`bc0b84bc` or later: an older one refuses the pages of Every Opening and Australia. The public image is
+`ghcr.io/foliwake/foliwake:main`. Make a backup before the update:
 
 ```sh
 foliwake docker backup <instance>
@@ -119,6 +119,7 @@ must be there before the sync of its section: a sync refuses a page that links a
 
 | Name in the catalog | File | Bytes |
 | --- | --- | --- |
+| `screenshots/chess`, `screenshots/australia`, `screenshots/kitchen-notes`, `screenshots/cafe` | a PNG each | |
 | `chess/openings-2017-01` | `openings-2017-01.fwix` | 2,097,318,347 |
 | `australia/voice/before-1788` | `before-1788.mp3` | 373,255 |
 | `australia/voice/new-south-wales` | `new-south-wales.mp3` | 296,299 |
@@ -131,13 +132,23 @@ must be there before the sync of its section: a sync refuses a page that links a
 | `australia/voice/federation` | `federation.mp3` | 280,782 |
 | `australia/voice/territories` | `territories.mp3` | 484,694 |
 
-**Every Opening.** Build the file as section 4 of [its guide](demos/chess/HOW-IT-IS-MADE.md) says, with `2017-01` in place
-of `2013-01`; section 14 there says what that takes. Then:
+**The home page.** The four pictures are screenshots of 1440 × 1260 pixels. The page has the words that describe each
+one; give them to `--alt`. For each of the four:
 
 ```sh
-shasum -a 256 openings-2017-01.fwix    # 6ade9c5483053a813920638e43679417dbc31dab142f3adc15aeb65cd373b41b
-foliwake asset add openings-2017-01.fwix --as chess/openings-2017-01 --title "Games of January 2017" \
+foliwake asset add chess.png --as screenshots/chess --title "Every Opening" --alt "<the words of the page>" \
   --site showroom --server $SERVER
+```
+
+**Every Opening.** Build the file as section 4 of [its guide](demos/chess/HOW-IT-IS-MADE.md) says, with `2017-01` in
+place of `2013-01`; section 14 there says what that takes. That writes it into `demos/chess/content/data/`, where Git
+ignores it. Then, in the top folder of this repository:
+
+```sh
+shasum -a 256 demos/chess/content/data/openings-2017-01.fwix
+# 6ade9c5483053a813920638e43679417dbc31dab142f3adc15aeb65cd373b41b
+foliwake asset add demos/chess/content/data/openings-2017-01.fwix --as chess/openings-2017-01 \
+  --title "Games of January 2017" --site showroom --server $SERVER
 ```
 
 The command reads the file, sends it in parts, and waits while the server checks all of it. On one laptop, with the
@@ -145,14 +156,14 @@ server and the store on it too, this took 3 minutes 20 seconds with the command 
 upload takes as long as your connection needs for 2.1 GB. When it is stopped, run it again: it sends what is missing.
 Before release 1 the command fails with `SITE_NOT_ADOPTED`.
 
-**Australia.** The ten recordings are not free to reuse, so they are kept outside this repository too. The SHA-256 of each
-is `audio` in `demos/australia/voice/records/<chapter>.json`. In the folder that has them:
+**Australia.** The ten recordings are not free to reuse, so they are kept outside this repository too. The SHA-256 of
+each is `audio` in `demos/australia/voice/records/<chapter>.json`. In the folder that has them:
 
 ```sh
 for file in *.mp3; do
   foliwake asset add $file --as australia/voice/${file%.mp3} --site showroom --server $SERVER
 done
-foliwake asset ls --site showroom --server $SERVER    # all eleven names
+foliwake asset ls --site showroom --server $SERVER    # all fifteen names
 ```
 
 The page `demos/chess/content/index.md` links `chess/openings-2013-01`. The showroom does not show that page, so its
@@ -322,7 +333,8 @@ brings it back. Between the two steps, a preview has the new recording with the 
 engine (step 1), the names in the catalog (step 6), and, after the change is in `main`, the setting `sources` (step 7),
 because the first page of `/australia` is now `showroom.md`; with the old setting a sync would put it at
 `/australia/showroom`. The block of Every Opening has changed too. A sync checks the pages with the live code, and the
-live code is enough for them, so publish `chess` and `australia` as above, and release the code as below.
+live code is enough for them, so publish `chess` and `australia` as above, and then release the code as in
+**Code** above.
 **Not tried** on the server.
 
 **From January 2013 to January 2017.** A showroom that was set up with the small month needs four things first, in this

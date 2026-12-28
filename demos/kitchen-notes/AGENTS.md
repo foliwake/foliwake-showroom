@@ -43,9 +43,9 @@ and `foliwake publish` needs `--yes --with-code` when the preview has new code.
 ## Do not
 
 - In the showroom's repository, do not edit the shared files here (`styles/styles.css`, `scripts/components.js`,
-  `components/guide-contents/`, `tools/crawl.mjs`, `tools/guide.mjs`, `access.yaml`, `jsconfig.json`, `.gitignore`,
-  `LICENSE`). Edit the ones at the top and run
-  `npm run copies` there. The same command copies the blocks of this folder to the top.
+  `components/guide-contents/`, `tools/crawl.mjs`, `tools/guide.mjs`, `tools/media-links.mjs`, `access.yaml`,
+  `jsconfig.json`, `.gitignore`, `LICENSE`). Edit the ones at the top and run `npm run copies` there. The same command
+  copies the blocks of this folder to the top.
 - Do not edit `content/how-this-is-made.md`: edit `HOW-IT-IS-MADE.md` and run `npm run guide`.
 - Do not publish, roll back or delete on a server unless the person who asked you said so.
 - Do not commit keys, tokens or the folder `.foliwake/`.

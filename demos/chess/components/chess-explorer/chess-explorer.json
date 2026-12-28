@@ -61,6 +61,7 @@
       "start": "The first move",
       "after": "After {move}",
       "hint": "Drag a piece, or choose a reply from the list.",
+      "hintNoFile": "Drag a piece, or choose an opening below.",
       "line": "Moves so far",
       "refused": "The link asks for {move}, which is not possible here. This is the position before it.",
       "whiteToMove": "White to move.",

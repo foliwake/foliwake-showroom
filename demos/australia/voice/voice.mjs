@@ -7,20 +7,24 @@
 // writes it: content/index.md with another id, the links and the times. In a copy the voice goes into index.md.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { AUDIO_LINK, itemOf, PAGE, readChapters, SHOWROOM, STORY, urlOf } from './chapters.mjs';
+import { AUDIO_LINK, itemOf, readChapters, SHOWROOM, STORY, urlOf, VOICE_PAGE } from './chapters.mjs';
 import { measure } from './measure.mjs';
-import { hasFile, hasRecording, recordOf, savedRecordOf, saveRecord, validStartsOf } from './records.mjs';
+import { hasFile, hasRecording, isNewFile, isOutdated, saveRecord, validStartsOf } from './records.mjs';
 
 const PAGE_ID = /^id: .+$/m;
 const SHOWROOM_ID = 'id: australia-index';
 const STARTS = /\nvoice-starts: .*/g;
 
-const changePage = (change) => writeFileSync(PAGE, change(readFileSync(PAGE, 'utf8')));
+const changePage = (change) => writeFileSync(VOICE_PAGE, change(readFileSync(VOICE_PAGE, 'utf8')));
 const linkTo = (id) => `[Listen to this chapter](asset:${itemOf(id)})`;
 
 function print() {
   const chapters = readChapters();
-  for (const { file, spoken } of chapters) console.log(`=== ${file}, ${spoken.length} characters\n\n${spoken}\n`);
+  for (const chapter of chapters) {
+    const { file, spoken } = chapter;
+    const note = isOutdated(chapter) ? ', record it again: the text changed' : '';
+    console.log(`=== ${file}, ${spoken.length} characters${note}\n\n${spoken}\n`);
+  }
   const total = chapters.reduce((sum, { spoken }) => sum + spoken.length, 0);
   console.log(`=== ${chapters.length} chapters, ${total} characters`);
 }
@@ -57,29 +61,48 @@ function renewShowroomPage() {
   writeFileSync(SHOWROOM, readFileSync(STORY, 'utf8').replace(PAGE_ID, SHOWROOM_ID));
 }
 
-/** A file on this computer may be new: its record is written, and the command that sends it is printed. */
+/** Stops with these words before anything is written. */
+function refuse(lines) {
+  for (const line of lines) console.error(line);
+  console.error('Nothing was written.');
+  process.exit(1);
+}
+
+/** A recording is never noted for a text that it does not read. */
+function refuseOutdated(chapters) {
+  const outdated = chapters.filter(isOutdated);
+  if (outdated.length === 0) return;
+  refuse(outdated.map(({ id, file }) => `${id}: the text changed, and the recording is still the old one. `
+    + `Record it again as ${file}, or take the old text back.`));
+}
+
+/** The record of a new file is written, and the command that sends the file is printed. */
 function noteFile(chapter) {
-  const { audio } = savedRecordOf(chapter);
-  const isNew = audio !== recordOf(chapter).audio;
-  const update = audio ? ' --update' : '';
-  saveRecord(chapter, validStartsOf(chapter));
-  if (isNew) console.log(`Send it: foliwake asset add ${chapter.file} --as ${itemOf(chapter.id)}${update}`);
+  const update = hasRecording(chapter) ? ' --update' : '';
+  saveRecord(chapter, undefined);
+  console.log(`Send it: foliwake asset add ${chapter.file} --as ${itemOf(chapter.id)}${update}`);
 }
 
 function save() {
-  if (PAGE === SHOWROOM) renewShowroomPage();
-  readChapters().filter(hasFile).forEach(noteFile);
-  const recorded = readChapters().filter(hasRecording);
+  const chapters = readChapters();
+  refuseOutdated(chapters);
+  chapters.filter(isNewFile).forEach(noteFile);
+  if (VOICE_PAGE === SHOWROOM) renewShowroomPage();
+  const [recorded, missing] = [hasRecording, (chapter) => !hasRecording(chapter)]
+    .map((isWanted) => readChapters(VOICE_PAGE).filter(isWanted));
   recorded.forEach(addLink);
   for (const chapter of recorded) writeStarts(chapter.id, validStartsOf(chapter));
   console.log(`Chapters with a recording: ${recorded.length}`);
-  const missing = readChapters().filter((chapter) => !hasRecording(chapter));
   missing.forEach(removeLink);
   for (const { file } of missing) console.log(`No recording: ${file}`);
 }
 
 function measureAll() {
-  for (const chapter of readChapters().filter((one) => hasFile(one) && !validStartsOf(one))) {
+  const chapters = readChapters();
+  refuseOutdated(chapters);
+  const unsaved = chapters.filter(isNewFile);
+  if (unsaved.length > 0) refuse(unsaved.map(({ file }) => `${file} is new. First run: npm run voice -- --save`));
+  for (const chapter of chapters.filter((one) => hasFile(one) && !validStartsOf(one))) {
     const { starts, doubts } = measure(fileURLToPath(urlOf(chapter.file)), chapter.sentences);
     saveStarts(chapter, starts);
     console.log(`${chapter.id}: ${starts.length - 1} sentences`);

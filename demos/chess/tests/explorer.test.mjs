@@ -7,7 +7,7 @@ import { linkOfGame, movesOfLink, playLine, playSquares } from '../components/ch
 import { nameOfLine, readOpening } from '../components/chess-explorer/opening-names.js';
 import { OpeningsFile, problemOf } from '../components/chess-explorer/openings-file.js';
 import { IndexedFileError } from '../components/chess-explorer/vendor/foliwake-client.js';
-import { describeMove, formatBytes, formatShare, monthOfFile } from '../components/chess-explorer/words.js';
+import { describeMove, formatBytes, formatShare, hintFor, monthOfFile } from '../components/chess-explorer/words.js';
 
 const LABELS = {
   p: 'Pawn', n: 'Knight', q: 'Queen', k: 'King', to: 'to', takes: 'takes', check: 'check', mate: 'checkmate',
@@ -102,6 +102,8 @@ test('an arrow is longer than wide, also for one square and to a piece', () => {
 test('without the address of a file the page says so, and nothing is asked for', async () => {
   const error = await new OpeningsFile(undefined).movesAt('463b96181691fc9c').catch((reason) => reason);
   assert.equal(problemOf(error), 'noFile');
+  assert.equal(hintFor('noFile'), 'hintNoFile');
+  for (const status of ['ready', 'loading', 'offline']) assert.equal(hintFor(status), 'hint');
 });
 
 test('every failure of the file is a problem the page has words for; another error is a bug', () => {

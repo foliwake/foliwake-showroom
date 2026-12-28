@@ -67,15 +67,15 @@ demos/<demo>/
     (`content/showroom.md`). The copy gets neither the file nor the rule. It needs create-foliwake 0.17.0 or newer.
   - A demo with `"collections": {}` (structured content) needs create-foliwake 0.18.0 or newer.
 - **No `.github/`** in the folder: this repository has one set of checks.
-- **No large file in Git**, now or in its history: check with `git rev-list --objects --all`. Large data and recordings go
-  into the media catalog of the site, with names that begin with the demo's folder: `foliwake asset add <file> --as
-  <demo>/<name>`, and the page links `[…](asset:<demo>/<name>)`. PUBLISH.md, step 6, lists every name; a test compares.
-  The operator adds the files before the merge. What a build leaves in the folder is named in a `.gitignore` of the demo.
-  Where the names cannot be looked up, the link checker says "Not checked".
+- **No large file in Git**, now or in its history: check with `git rev-list --objects --all`. Large data and recordings
+  go into the media catalog of the site, with names that begin with the demo's folder:
+  `foliwake asset add <file> --as <demo>/<name>`, and the page links `[…](asset:<demo>/<name>)`. PUBLISH.md, step 6,
+  lists every name; a test compares. The operator adds the files before the merge. What a build leaves in the folder is
+  named in a `.gitignore` of the demo. Where the names cannot be looked up, the link checker says "Not checked".
 - **The shared files** (`styles/styles.css`, `scripts/components.js`, `components/guide-contents/`, `tools/crawl.mjs`,
-  `tools/guide.mjs`, `access.yaml`, `jsconfig.json`, `.gitignore`, `LICENSE`) are written into the folder by step 4. A
-  different version in the demo is overwritten: put what the demo needs into its template, and what it ignores into a
-  second `.gitignore` in a folder below.
+  `tools/guide.mjs`, `tools/media-links.mjs`, `access.yaml`, `jsconfig.json`, `.gitignore`, `LICENSE`) are written into
+  the folder by step 4. A different version in the demo is overwritten: put what the demo needs into its template, and
+  what it ignores into a second `.gitignore` in a folder below.
 
 ## 3. Bring it in
 
@@ -98,8 +98,9 @@ Then change, in the demo: section 4 of its guide and its README, which begin wit
    beside `sources`. It is one setting for the whole site:
    - `{}` lets pages link GeoJSON and MP3 files beside them. Australia needs that. Files of the media catalog need no
      setting to be linked.
-   - `"allow"` adds further kinds and keeps those. Every Opening needs `{ "allow": ["indexed"] }`, for the file
-     beside the page in section 5 of its guide; write that in place of `{}`, and it serves Australia too. A test compares the setting with what each demo asks for.
+   - `"allow"` adds further kinds and keeps those. Every Opening needs `{ "allow": ["indexed"] }`, for the file beside
+     the page in section 5 of its guide; write that in place of `{}`, and it serves Australia too. A test compares the
+     setting with what each demo asks for.
    - A demo with data files needs an engine that knows `files`, and `indexed` needs `cf965e75` or later: an older engine
      refuses the whole configuration. A page must read a `.fwix` file in parts, at most 2 MiB at a time.
    - `"limits"` raises the size of a kind. The live page of Every Opening reads a file of 2 GB, and without it 100 MB
@@ -109,8 +110,8 @@ Then change, in the demo: section 4 of its guide and its README, which begin wit
      `index.md` the one of the demo. The showroom ignores `index.md` in its `mappings`, and a copy of the demo leaves
      `showroom.md` out (`template.json`). The demo's own `mappings` ignore `showroom.md`, so `foliwake page check` in
      the demo's folder does not read the data of the showroom. The two need different ids, because a sync compares
-     ignored pages too. Every Opening and Australia do this, and a test checks that the two pages differ in the id and in
-     what belongs to files of the media catalog only.
+     ignored pages too. Every Opening and Australia do this, and a test checks that the two pages differ in the id and
+     in what belongs to files of the media catalog only.
 2. **`content/frame/<demo>.md`**: copy `content/frame/kitchen-notes.md`; a new `id`, `path`, title and three links.
 3. **`content/data/demo.json`**: two rows, `<demo>` and `<demo>-guide`.
 4. **`content/index.md`**: its entry (section 5), and a picture of the demo's first page, a PNG of 1440 × 1260 pixels.
