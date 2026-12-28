@@ -2,11 +2,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createVoice, sentenceAt } from '../components/australia-map/voice.js';
-import { AUDIO_LINK, readChapters } from '../voice/chapters.mjs';
+import { AUDIO_LINK, itemOf, readChapters, VOICE_PAGE } from '../voice/chapters.mjs';
 import { hasRecording, recordOf, savedRecordOf, validStartsOf } from '../voice/records.mjs';
 import { spokenParagraph, spokenTitle } from '../voice/spoken.mjs';
 
-const chapters = readChapters();
+const chapters = readChapters(); // the text as it is written
+const onPage = readChapters(VOICE_PAGE); // the links and the times
 
 test('years, dates, degrees and numbers are spoken as words', () => {
   const spoken = {
@@ -31,12 +32,13 @@ test('every recording was made from the text as it is now', () => {
   for (const chapter of chapters.filter(hasRecording)) {
     const advice = `${chapter.id}: the text changed. Record it again, then run: npm run voice -- --save`;
     const { starts, ...saved } = savedRecordOf(chapter);
+    assert.match(saved.audio, /^[0-9a-f]{64}$/, chapter.id);
     assert.deepEqual(saved, recordOf(chapter), advice);
   }
 });
 
 test('measured times: one for each sentence and the end, rising, the same in the record and on the page', () => {
-  for (const chapter of chapters.filter(hasRecording)) {
+  for (const chapter of onPage.filter(hasRecording)) {
     const starts = validStartsOf(chapter);
     assert.equal(chapter.settings['voice-starts'], starts?.join(', '), `${chapter.id}: npm run voice -- --save`);
     if (!starts) continue;
@@ -53,9 +55,9 @@ test('the sentence being read: by the measured times, or by the length of the te
 });
 
 test('a chapter links its own recording when there is one, and only then', () => {
-  for (const chapter of chapters) {
+  for (const chapter of onPage) {
     const links = chapter.blocks.flatMap((block) => AUDIO_LINK.exec(block)?.[1] ?? []);
-    assert.deepEqual(links, hasRecording(chapter) ? [`${chapter.id}.mp3`] : [], chapter.id);
+    assert.deepEqual(links, hasRecording(chapter) ? [itemOf(chapter.id)] : [], chapter.id);
   }
 });
 

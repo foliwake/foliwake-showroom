@@ -2,7 +2,7 @@
 import { html, nothing } from '@foliwake/block-kit';
 import { linkOfGame, playLine } from './line.js';
 import { movesView } from './moves-view.js';
-import { fill, formatCount } from './words.js';
+import { fill, formatCount, hintFor } from './words.js';
 
 const ROWS_AT_FIRST = 8;
 const CAN_RETRY = ['offline', 'unavailable', 'changed', 'damaged'];
@@ -11,7 +11,7 @@ export function sideView({ line, name, answer, month, showsAll }, t) {
   const { game } = line;
   const rows = showsAll ? answer.rows : answer.rows.slice(0, ROWS_AT_FIRST);
   return html`<h2>${name ?? titleOf(game, t)}</h2>
-    ${lineView(game.history(), t)}
+    ${lineView(game.history(), answer.status, t)}
     ${line.refused ? html`<p class="chess-note">${fill(t('refused'), { move: line.refused })}</p>` : nothing}
     <p class="chess-status" role="status">${statusText(answer, game, month, t)}</p>
     ${helpView(answer.status, game, t)}
@@ -27,8 +27,8 @@ function titleOf(game, t) {
 const numbered = (san, ply) => `${Math.floor(ply / 2) + 1}${ply % 2 === 0 ? '.' : '…'} ${san}`;
 
 /** The moves so far, each a link back to its position. */
-function lineView(moves, t) {
-  if (moves.length === 0) return html`<p class="chess-hint">${t('hint')}</p>`;
+function lineView(moves, status, t) {
+  if (moves.length === 0) return html`<p class="chess-hint">${t(hintFor(status))}</p>`;
   const item = (san, ply) => html`<li><a href=${linkOfGame(playLine(moves.slice(0, ply + 1)).game)}
     aria-current=${ply === moves.length - 1 ? 'step' : nothing}>${ply % 2 === 0 ? numbered(san, ply) : san}</a></li>`;
   return html`<ol class="chess-line" aria-label=${t('line')}>${moves.map(item)}</ol>`;

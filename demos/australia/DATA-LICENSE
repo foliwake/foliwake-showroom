@@ -27,7 +27,8 @@ Pictures, all from Wikimedia Commons, resized to 880 pixels and saved as WebP. E
     Public domain (PD-Australia). https://commons.wikimedia.org/wiki/File:Federation_Pavilion,_Centennial_Park_02.jpg
 
 The voice
-  content/audio/*.mp3: made with ElevenLabs on a paid plan, under the terms of that service
+  The recordings that content/showroom.md links (asset:australia/voice/...), which are in the media catalog of
+  showroom.foliwake.org and not in this folder: made with ElevenLabs on a paid plan, under the terms of that service
   (https://elevenlabs.io/terms-of-use). The recordings are NOT under CC0 and are not offered for reuse on their own.
   They are not part of a copy (HOW-IT-IS-MADE.md, section 4). The text that they
   read is under CC0 1.0.

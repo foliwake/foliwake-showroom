@@ -1,7 +1,7 @@
 # Chess openings
 
-The block needs an indexed data file, which an example cannot link. So the example shows what a reader sees without
-the script: the line about the file and the list of openings.
+The block needs an indexed data file, which an example cannot link. So the example shows the board without numbers.
+Without the script a reader sees the line about the file and the list of openings.
 
 <!-- example: Without a data file -->
 

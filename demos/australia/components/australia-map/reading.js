@@ -11,6 +11,8 @@ export function stopAt(stops, sentence) {
 export function createReading(story) {
   const cards = createCards(story.map(({ section }) => section), story.map(({ stops }) => Math.max(stops.length, 1)));
 
+  let isMeasured = false;
+
   function rangeOfSentence({ paragraphs, sentences }, number) {
     const { paragraph, start, end } = sentences[number];
     return rangeOf(paragraphs[paragraph], start, end);
@@ -26,9 +28,16 @@ export function createReading(story) {
         return { top: box.top - top, middle: (box.top + box.bottom) / 2 - top };
       });
     });
+    isMeasured = true;
+  }
+
+  /** Play or Space can be pressed before the browser has reported the first layout, long before it in a hidden tab. */
+  function measureFirst() {
+    if (!isMeasured) measure();
   }
 
   function positionOf(chapter, number, part) {
+    measureFirst();
     return cards.positionOf(story.indexOf(chapter), chapter.lines[number][part]);
   }
 
@@ -37,6 +46,7 @@ export function createReading(story) {
 
     /** Where the page stands: the chapter in sight and the sentence at the line being read. */
     current() {
+      measureFirst();
       const { index, line } = cards.current();
       const chapter = story[index];
       return { chapter, sentence: Math.max(chapter.lines.findLastIndex(({ top }) => top <= line + 1), 0) };
@@ -48,6 +58,7 @@ export function createReading(story) {
 
     /** The last position of a chapter: its end is in sight, with the picture when that lies in the text. */
     endOf(chapter) {
+      measureFirst();
       const { start, way } = cards.cards[story.indexOf(chapter)];
       return start + way - 2;
     },
@@ -60,6 +71,7 @@ export function createReading(story) {
 
     /** Where Space and Page Down stop: each chapter, each of its years, and each window of a long one. */
     stations() {
+      measureFirst();
       return story.flatMap((chapter, index) => {
         const { start, height, space } = cards.cards[index];
         const windows = Math.ceil(Math.max(height - space, 0) / (space * 0.85));

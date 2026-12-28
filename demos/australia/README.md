@@ -4,12 +4,12 @@ How the map of Australia was divided into colonies between 1788 and 1911, and be
 story with a map and a voice that follow the years. Published with [Foliwake](https://foliwake.org). It
 shows how a text and the data behind it change together, go live together and go back together.
 
-Make your own copy of it, without the recordings, and run it (needs Node.js 22.22 or newer, Git and Docker):
+Make your own copy of it, without the recorded voice, and run it (needs Node.js 22.22 or newer, Git and Docker):
 
 ```sh
-npx foliwake@0.18.0 create my-australia --template australia
+npx foliwake@0.28.0 create my-australia --template australia
 cd my-australia
-npx foliwake@0.18.0 dev --watch        # http://127.0.0.1:3000/
+npx foliwake@0.28.0 dev --watch        # http://127.0.0.1:3000/
 ```
 
 - [HOW-IT-IS-MADE.md](HOW-IT-IS-MADE.md): how to make a copy, correct a border, publish it, and take it back.

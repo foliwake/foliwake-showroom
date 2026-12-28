@@ -1,12 +1,14 @@
 // What the engine cannot know about the showroom: that the demos stay apart and the configuration agrees.
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 const MAX_COLUMNS = 120;
 const FROM_CREATE_FOLIWAKE = 'scripts/components.js'; // the block loader, kept as `foliwake create` wrote it
 const CODE_FOLDERS = ['components', 'scripts', 'styles', 'templates', 'tests', 'tools'];
-const DATA_LINK = /^\[.*\]\(\.\/data\/(.*\.fwix)\)$/m;
+const MEDIA_LINK = /^\[[^\]]*\]\(asset:([a-z0-9/_-]+)\)$/gm; // a paragraph of its own
+const VOICE_STARTS = /^voice-starts: .*\n/gm;
 const PAGE_ID = /^id: (.+)$/m;
 const IMPORT = /(?:from|import)\s*\(?\s*['"]([^'"]+)['"]/g;
 
@@ -89,10 +91,15 @@ test('the showroom allows every kind of data file that a demo needs', () => {
   }
 });
 
-test('a first page for the showroom differs from the one of the demo in its id and its data file only', () => {
+/** A page without what a first page for the showroom may have of its own: the id, files of Media, times of a voice. */
+function commonText(page) {
+  return read(page).replace(PAGE_ID, '').replace(VOICE_STARTS, '').replace(MEDIA_LINK, '').replace(/\n{3,}/g, '\n\n');
+}
+
+test('a first page for the showroom differs from the one of the demo in its id and its files of Media only', () => {
   for (const demo of demos.filter((name) => firstPageOf(name) === 'showroom.md')) {
-    const common = (page) => read(`demos/${demo}/content/${page}`).replace(PAGE_ID, '').replace(DATA_LINK, '');
-    assert.equal(common('showroom.md'), common('index.md'), demo);
+    const [showroom, own] = ['showroom.md', 'index.md'].map((page) => commonText(`demos/${demo}/content/${page}`));
+    assert.equal(showroom, own, demo);
   }
 });
 
@@ -105,15 +112,93 @@ test('every page of a demo has an id of its own, the ignored ones too', () => {
   }
 });
 
-test('a data file of a first page has a pointer, and the showroom allows its size', () => {
-  const { limits } = readJson('foliwake.config.json').sites[0].files;
-  for (const demo of demos) {
-    const [, file] = DATA_LINK.exec(read(`demos/${demo}/content/${firstPageOf(demo)}`)) ?? [];
-    if (!file) continue;
-    const pointer = readJson(`demos/${demo}/content/data/${file}.ptr`);
-    assert.equal(pointer.schema, 'foliwake-pointer/1');
-    assert.ok(pointer.bytes <= limits.indexed.maxBytes, `${file} has ${pointer.bytes} bytes`);
+const mediaLinksIn = (page) => [...read(page).matchAll(MEDIA_LINK)].map((match) => match[1]);
+/** The files of Media that each first page of a demo links: in the demo's own folder, and in the showroom. */
+const MEDIA_FILES = {
+  'demos/chess/content/index.md': ['chess/openings-2013-01'],
+  'demos/chess/content/showroom.md': ['chess/openings-2017-01'],
+  'demos/australia/content/index.md': [],
+  'demos/australia/content/showroom.md': ['before-1788', 'new-south-wales', 'van-diemens-land', 'swan-river',
+    'south-australia', 'victoria', 'queensland', 'northern-territory', 'federation', 'territories']
+    .map((chapter) => `australia/voice/${chapter}`),
+};
+
+test('the first pages of the demos link exactly their files of Media', () => {
+  for (const [page, names] of Object.entries(MEDIA_FILES)) assert.deepEqual(mediaLinksIn(page), names, page);
+  assert.ok(!read('demos/australia/content/index.md').includes('voice-starts:'), 'a copy gets a page without a voice');
+});
+
+const RECORDS = 'demos/australia/voice/records/';
+
+/** A recording that nobody has measured has no times, neither in its record nor on the page. */
+function assertTimesOfRecords({ page, records }) {
+  const sections = page.split('\n---\n');
+  for (const [chapter, { starts }] of records) {
+    const section = sections.find((text) => text.includes(`\nid: ${chapter}\n`));
+    assert.equal(/^voice-starts: (.*)$/m.exec(section)?.[1], starts?.join(', '), chapter);
   }
+}
+
+test('the times of the voice on the page are those of the records', () => {
+  const records = readdirSync(urlOf(RECORDS)).map((file) => [file.replace('.json', ''), readJson(RECORDS + file)]);
+  assertTimesOfRecords({ page: read('demos/australia/content/showroom.md'), records });
+});
+
+test('a replaced recording without measurement passes, and times on one side only do not', () => {
+  const measured = '\nid: victoria\nvoice-starts: 0, 3.5\n';
+  const page = `${measured}\n---\n\nid: queensland\nstyle: chapter\n`;
+  const records = [['victoria', { starts: [0, 3.5] }], ['queensland', {}]];
+  assertTimesOfRecords({ page, records });
+  const pageOnly = page.replace('style: chapter', 'voice-starts: 0, 6');
+  assert.throws(() => assertTimesOfRecords({ page: pageOnly, records }));
+  const recordOnly = [records[0], ['queensland', { starts: [0, 6] }]];
+  assert.throws(() => assertTimesOfRecords({ page, records: recordOnly }));
+});
+
+test('the showroom ignores the page of the demo that its own first page replaces', () => {
+  const { sources } = readJson('foliwake.config.json').sites[0];
+  for (const demo of demos.filter((name) => firstPageOf(name) === 'showroom.md')) {
+    const rule = sources.find(({ id }) => id === demo).mappings.find(({ match }) => match === 'index.md');
+    assert.equal(rule?.ignore, true, `${demo}: a rule for index.md with "ignore": true`);
+  }
+});
+
+test('the files of Media that the showroom links are named after their demo, and PUBLISH.md lists them', () => {
+  const guide = read('PUBLISH.md');
+  for (const demo of demos) {
+    for (const name of mediaLinksIn(`demos/${demo}/content/${firstPageOf(demo)}`)) {
+      assert.ok(name.startsWith(`${demo}/`), `${demo} links ${name}`);
+      assert.ok(guide.includes(`\`${name}\``), `PUBLISH.md does not name ${name}`);
+    }
+  }
+});
+
+test('the showroom allows the size of every indexed file that PUBLISH.md lists', () => {
+  const { limits } = readJson('foliwake.config.json').sites[0].files;
+  const sizes = [...read('PUBLISH.md').matchAll(/^\| `[^`]+` \| `[^`]+\.fwix` \| ([\d,]+) \|/gm)];
+  assert.ok(sizes.length > 0);
+  for (const [row, size] of sizes) assert.ok(Number(size.replaceAll(',', '')) <= limits.indexed.maxBytes, row);
+});
+
+test('no recording, no indexed file and no pointer is in Git: large files are in Media', () => {
+  const tracked = execFileSync('git', ['ls-files', '-z'], { cwd: urlOf('.'), encoding: 'utf8' }).split('\0');
+  assert.ok(tracked.includes('demos/chess/content/index.md'));
+  assert.deepEqual(tracked.filter((file) => /\.(mp3|fwix|ptr)$/.test(file)), []);
+});
+
+test('PUBLISH.md names every picture of the home page, which must be in Media before the first sync', () => {
+  const pictures = [...read('content/index.md').matchAll(/^!\[[^\]]*\]\(asset:([a-z0-9/-]+)\)$/gm)];
+  assert.ok(pictures.length > 0);
+  for (const [, name] of pictures) assert.ok(read('PUBLISH.md').includes(`\`${name}\``), name);
+});
+
+test('PUBLISH.md sends a picture and the file of games before the first sync, from where the build writes it', () => {
+  const beforeSync = read('PUBLISH.md').split('\n## 7. ')[0];
+  assert.ok(beforeSync.includes('foliwake asset add chess.png --as screenshots/chess '));
+  const [name] = mediaLinksIn('demos/chess/content/showroom.md');
+  const file = `demos/chess/content/data/${name.split('/').at(-1)}.fwix`;
+  assert.ok(beforeSync.includes(`foliwake asset add ${file} --as ${name} `));
+  assert.ok(beforeSync.includes('\ncd demos/chess\n'));
 });
 
 test('no demo contains the Foliwake wordmark, which is a trademark and not free to copy', () => {
@@ -150,11 +235,10 @@ test('`foliwake create --template` can take every demo', () => {
   }
 });
 
-test('a copy of a demo does not get the first page of the showroom, nor its data', () => {
+test('a copy of a demo does not get the first page of the showroom', () => {
   for (const demo of demos.filter((name) => firstPageOf(name) === 'showroom.md')) {
-    const [, file] = DATA_LINK.exec(read(`demos/${demo}/content/showroom.md`));
     const { leaveOut } = readJson(`demos/${demo}/template.json`);
-    for (const path of ['content/showroom.md', `content/data/${file}.ptr`]) assert.ok(leaveOut.includes(path), path);
+    assert.ok(leaveOut.includes('content/showroom.md'), demo);
   }
 });
 

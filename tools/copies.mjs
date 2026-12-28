@@ -21,7 +21,8 @@ const OWN_TABLES = ['content/data/demo.json'];
 const HOME = 'home'; // the source of content/ in foliwake.config.json
 const SHARED = [
   '.gitignore', 'LICENSE', 'access.yaml', 'jsconfig.json',
-  'scripts/components.js', 'styles/styles.css', 'tools/crawl.mjs', 'tools/guide.mjs',
+  'scripts/components.js', 'styles/styles.css',
+  ...['crawl', 'guide', 'media-links'].map((name) => `tools/${name}.mjs`),
   ...['css', 'example.md', 'js', 'json'].map((ending) => `components/guide-contents/guide-contents.${ending}`),
   'components/guide-contents/code-blocks.js', 'components/guide-contents/code-tokens.js',
 ];

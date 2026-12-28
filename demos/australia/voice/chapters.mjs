@@ -1,12 +1,21 @@
-// The chapters of the story as they are written in content/index.md, and the text of each one that is read aloud:
-// its title and its paragraphs. A picture, the line about it and the link to the recording are not read.
-import { readFileSync } from 'node:fs';
+// The chapters of the story, and the text of each one that is read aloud: its title and its paragraphs. A picture, the
+// line about it and the link to the recording are not read. The text always comes from content/index.md, where it is
+// written; the page that has the voice may be older until `npm run voice -- --save` writes it again.
+import { existsSync, readFileSync } from 'node:fs';
 import { sentencesOf } from '../components/australia-map/sentences.js';
 import { spokenParagraph, spokenTitle } from './spoken.mjs';
 
 const METADATA = /^:::section-metadata\n([^]*?)\n:::$/m;
 const ADDRESS = /\((?:[^()]|\([^()]*\))*\)/; // of a link or picture; it may hold a pair of brackets itself
-export const AUDIO_LINK = /^\[[^\]]+\]\(\.\/audio\/([a-z0-9-]+\.mp3)\)$/;
+export const urlOf = (file) => new URL(`../${file}`, import.meta.url);
+/** The story as it is written, and the same page with the voice, which only the showroom has (see voice.mjs). */
+export const STORY = urlOf('content/index.md');
+export const SHOWROOM = urlOf('content/showroom.md');
+/** A copy made with `foliwake create` has no showroom.md: its voice goes into the story itself. */
+export const VOICE_PAGE = existsSync(SHOWROOM) ? SHOWROOM : STORY;
+/** The name of a chapter's recording in the media catalog of the site. */
+export const itemOf = (id) => `australia/voice/${id}`;
+export const AUDIO_LINK = /^\[[^\]]+\]\(asset:([a-z0-9/-]+)\)$/;
 export const PICTURE = new RegExp(`!\\[[^\\]]*\\]${ADDRESS.source}`, 'g');
 export const LINK = new RegExp(`\\[([^\\]]*)\\]${ADDRESS.source}`, 'g');
 
@@ -33,7 +42,7 @@ function readChapter(section) {
   const [title, ...others] = paragraphs;
   return [{
     id: settings.id,
-    file: `content/audio/${settings.id}.mp3`,
+    file: `voice/recordings/${settings.id}.mp3`,
     settings,
     blocks,
     sentences: sentencesOf(paragraphs),
@@ -41,7 +50,7 @@ function readChapter(section) {
   }];
 }
 
-export function readChapters() {
-  const page = readFileSync(new URL('../content/index.md', import.meta.url), 'utf8');
-  return page.split('\n---\n').flatMap(readChapter);
+/** The chapters as they are written; with `VOICE_PAGE`, as they are on the page that has the links and the times. */
+export function readChapters(page = STORY) {
+  return readFileSync(page, 'utf8').split('\n---\n').flatMap(readChapter);
 }

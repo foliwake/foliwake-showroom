@@ -41,9 +41,10 @@
           "settings": { "root": "./demos/australia/content" },
           "mappings": [
             { "match": "nav.md", "ignore": true, "note": "the showroom has content/frame/australia.md" },
+            { "match": "index.md", "ignore": true, "note": "in the showroom, showroom.md is the first page" },
             { "match": "footer.md", "path": "/australia/footer" },
             {
-              "match": "index.md",
+              "match": "showroom.md",
               "path": "/australia",
               "metadata": { "header": "/frame/australia", "footer": "/australia/footer" }
             },

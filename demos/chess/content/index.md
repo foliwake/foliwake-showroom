@@ -12,7 +12,7 @@ Move a piece. The yellow arrows and the list show what people did next in the sa
 
 :::chess-explorer
 
-[Games of January 2013](./data/openings-2013-01.fwix)
+[Games of January 2013](asset:chess/openings-2013-01)
 
 ## Openings to try
 

@@ -47,3 +47,6 @@ function ending(move, t) {
 export function namePiece(piece, t) {
   return `${piece.color === 'w' ? t('white') : t('black')} ${t(piece.type).toLowerCase()}`;
 }
+
+/** What to do first. Without the file of games there is no list of replies to choose from. */
+export const hintFor = (status) => (status === 'noFile' ? 'hintNoFile' : 'hint');

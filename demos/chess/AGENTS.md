@@ -10,22 +10,23 @@ Needs Docker, Python 3.12 or newer, `zstd`, and the downloads of section 4 of th
 | Command | Expected |
 | --- | --- |
 | `shasum -a 256 content/data/openings-2013-01.fwix` after section 4 | `c369cd36db4494d5d22b4dd0632b9d28a556f057544f7f4b61d3f23e4cc565a8` |
-| `npm test` | `pass 71`, `fail 0`; without `FOLIWAKE_ENGINE` 8 of them are skipped |
+| `npm test` | `pass 72`, `fail 0`; without `FOLIWAKE_ENGINE` 8 of them are skipped |
 | `npm run test:pipeline` | `Ran 17 tests`, `OK`; without `FOLIWAKE_ENGINE` 5 of them are skipped |
 | `npm run check` | `0 errors, 0 warnings` |
-| `foliwake dev --port 3000` (keep it running) | `content OK, no diagnostics` |
+| Link the file in the folder for now (guide, section 5), then `foliwake dev --port 3000` (keep it running) | `content OK, no diagnostics` |
 | `node tools/crawl.mjs http://127.0.0.1:3000 2` | `2 pages, 9 addresses, 0 problems` |
 | `/#moves=e4.c5` in a browser | "Sicilian Defence", "11,434 games of January 2013" |
 
-Without the data file, `foliwake dev` shows an error in place of the board's page, because a copy has no pointer until
-`foliwake asset add` has written it. With the pointer and without the file, the content is OK, the link checker says
-`Not checked: the data file is not here, only its pointer`, and the board says that it got no part of the file.
+As committed, the page links the file by its name in the media catalog of a site, `asset:chess/openings-2013-01`. In a
+folder that is not linked to a site, and in every `foliwake dev` that runs in Docker, that name cannot be looked up: dev
+warns `CONTENT_ASSET_UNCHECKED`, the link checker says `Not checked: links to files of the media catalog, 1 on /` and
+finds 8 addresses, and the board says that the file of games is not here. Do not commit the link of section 5.
 
 ## Change the month
 
-1. Follow section 10 of the guide: build, `foliwake asset add`, commit the pointer, preview, publish. The only line to
-   change is the link in `content/index.md`.
-2. Keep the form of the file name, `openings-YYYY-MM.fwix`: the page reads the month from it.
+1. Follow section 10 of the guide: build, `foliwake asset add … --as chess/openings-YYYY-MM`, preview, publish. The only
+   line to change is the link in `content/index.md`.
+2. Keep the form of the name, `chess/openings-YYYY-MM`: the page reads the month from it.
 3. Do not write a number of games into a text or a script of the page. The page takes it from the file.
 4. `content/showroom.md` is not part of this site, and nothing here links it: it takes the place of `index.md` in the showroom, with a larger
    month. In the showroom's repository, change the other text of both together; `npm test` at the top compares them.
@@ -41,7 +42,7 @@ the top.
 
 ## Publish on a local server
 
-Follow sections 6, 7 and 9 of the guide, with the `foliwake` command 0.16.0 or newer. Without a terminal, the commands
+Follow sections 6, 7 and 9 of the guide, with the `foliwake` command 0.28.0 or newer. Without a terminal, the commands
 that ask need `--yes`, and `foliwake publish` needs `--yes --with-code` when the preview has new code.
 `foliwake preview` sends the files of `content/` as they are, but the code of the last commit: commit code first.
 
@@ -60,9 +61,9 @@ that ask need `--yes`, and `foliwake publish` needs `--yes --with-code` when the
 
 - Do not commit a `.fwix` file or a download. Git keeps them forever.
 - In the showroom's repository, do not edit the shared files here (`styles/styles.css`, `scripts/components.js`,
-  `components/guide-contents/`, `tools/crawl.mjs`, `tools/guide.mjs`, `access.yaml`, `jsconfig.json`, `.gitignore`,
-  `LICENSE`). Edit the ones at the top and run
-  `npm run copies` there. The same command copies the block of this folder to the top.
+  `components/guide-contents/`, `tools/crawl.mjs`, `tools/guide.mjs`, `tools/media-links.mjs`, `access.yaml`,
+  `jsconfig.json`, `.gitignore`, `LICENSE`). Edit the ones at the top and run `npm run copies` there. The same command
+  copies the block of this folder to the top.
 - Do not edit `content/how-this-is-made.md`: edit `HOW-IT-IS-MADE.md` and run `npm run guide`.
 - Do not publish, roll back or delete on a server unless the person who asked you said so.
 - Do not commit keys, tokens or the folder `.foliwake/`.
