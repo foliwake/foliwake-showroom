@@ -202,7 +202,10 @@ the site first (section 9, up to `foliwake connect`):
 
    Run these commands. `foliwake preview` refuses the page while it links a name that Media does not have
    (`CONTENT_ASSET_UNKNOWN`).
-5. Optional: `npm run voice -- --measure` finds out when each sentence begins and notes it in the record and in the chapter (`voice-starts`). It needs [whisper.cpp](https://github.com/ggml-org/whisper.cpp) with its model `large-v3-turbo`, and nothing leaves your computer. Without it the page estimates the times from the length of the sentences, so the mark in the text and the years can be some seconds early or late.
+5. Optional: `npm run voice -- --measure` finds out when each sentence begins and notes it in the record and in the
+   chapter (`voice-starts`). It needs [whisper.cpp](https://github.com/ggml-org/whisper.cpp) with its model
+   `large-v3-turbo`, and nothing leaves your computer. Without it the page estimates the times from the length of the
+   sentences, so the mark in the text and the years can be some seconds early or late.
 
    ```sh
    WHISPER_MODEL=~/models/ggml-large-v3-turbo.bin npm run voice -- --measure

@@ -43,11 +43,20 @@ async function readUnresolved() {
   return unresolvedLinks(response.ok ? await response.text() : '');
 }
 
+/** Words as a reader sees them: "R&D" is `R&#x26;D` in the page. */
+function decode(words) {
+  return words
+    .replace(/&#x([0-9a-f]+);/gi, (_, code) => String.fromCodePoint(parseInt(code, 16)))
+    .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number(code)))
+    .replace(/&(lt|gt|quot|apos);/g, (_, name) => ({ lt: '<', gt: '>', quot: '"', apos: "'" })[name])
+    .replaceAll('&amp;', '&');
+}
+
 async function checkLinksToNothing(html, page) {
-  const found = [...html.matchAll(LINK_TO_NOTHING)].map((match) => match[1]);
+  const found = [...html.matchAll(LINK_TO_NOTHING)].map((match) => decode(match[1]));
   if (found.length === 0) return;
   unresolved ??= await readUnresolved();
-  const expected = [...(unresolved.get(page.pathname) ?? [])];
+  const expected = (unresolved.get(page.pathname) ?? []).map(decode);
   for (const words of found) {
     const index = expected.indexOf(words);
     if (index < 0) problems.push(`a link with the address "#" on ${page.pathname}: ${words}`);

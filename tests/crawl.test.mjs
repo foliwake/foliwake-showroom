@@ -110,9 +110,28 @@ test('a warning about pictures only excuses no link', async () => {
   assert.match(output, /a link with the address "#" on \/: A board/);
 });
 
-test('a link that is only shown as code excuses none', async () => {
-  const chessText = `\`${ONE.trim()}\`\n\n\`\`\`md\n${ONE}\`\`\`\n${PICTURE}`;
-  assert.equal((await crawl(showroom({ chessText, warned: ['chess/showroom.md'] }))).exit, 1);
+const codeExamples = {
+  'inline code': `\`${ONE.trim()}\`\n`,
+  'a fence of backticks': `\`\`\`md\n${ONE}\`\`\`\n`,
+  'a fence of tildes': `~~~md\n${ONE}~~~\n`,
+  'indented lines': `An example:\n\n    ${ONE}`,
+};
+
+for (const [kind, example] of Object.entries(codeExamples)) {
+  test(`a link that is only shown as code excuses none: ${kind}`, async () => {
+    const site = (text) => showroom({ chessText: `${PICTURE}\n${text}`, warned: ['chess/showroom.md'] });
+    assert.equal((await crawl(site(example))).exit, 1);
+    const { exit, output } = await crawl(site(`${example}\n${ONE}`));
+    assert.equal(exit, 0, output);
+  });
+}
+
+test('the words of a link are compared as a reader sees them', async () => {
+  const chessText = '[R&D](asset:chess/data)\n\n[1 &lt; 2](asset:chess/less)\n';
+  const chess = nothing('R&#x26;D') + nothing('1 &#x3C; 2');
+  const { exit, output } = await crawl(showroom({ chess, chessText, warned: ['chess/showroom.md'] }));
+  assert.equal(exit, 0, output);
+  assert.match(output, /2 on \/chess\n/);
 });
 
 test('a link that leads nowhere is a problem on a published site, and in dev without a warning', async () => {

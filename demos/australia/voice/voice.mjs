@@ -88,8 +88,9 @@ function save() {
   refuseOutdated(chapters);
   chapters.filter(isNewFile).forEach(noteFile);
   if (VOICE_PAGE === SHOWROOM) renewShowroomPage();
-  const [recorded, missing] = [hasRecording, (chapter) => !hasRecording(chapter)]
-    .map((isWanted) => readChapters(VOICE_PAGE).filter(isWanted));
+  const onPage = readChapters(VOICE_PAGE);
+  const recorded = onPage.filter(hasRecording);
+  const missing = onPage.filter((chapter) => !hasRecording(chapter));
   recorded.forEach(addLink);
   for (const chapter of recorded) writeStarts(chapter.id, validStartsOf(chapter));
   console.log(`Chapters with a recording: ${recorded.length}`);

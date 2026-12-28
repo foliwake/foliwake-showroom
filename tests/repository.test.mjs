@@ -125,9 +125,34 @@ const MEDIA_FILES = {
 
 test('the first pages of the demos link exactly their files of Media', () => {
   for (const [page, names] of Object.entries(MEDIA_FILES)) assert.deepEqual(mediaLinksIn(page), names, page);
-  const [index, showroom] = ['index', 'showroom'].map((page) => read(`demos/australia/content/${page}.md`));
-  assert.ok(!index.includes('voice-starts:'), 'the page that a copy gets has no voice');
-  assert.equal(showroom.match(/^voice-starts: /gm).length, 10);
+  assert.ok(!read('demos/australia/content/index.md').includes('voice-starts:'), 'a copy gets a page without a voice');
+});
+
+const RECORDS = 'demos/australia/voice/records/';
+
+/** A recording that nobody has measured has no times, neither in its record nor on the page. */
+function assertTimesOfRecords({ page, records }) {
+  const sections = page.split('\n---\n');
+  for (const [chapter, { starts }] of records) {
+    const section = sections.find((text) => text.includes(`\nid: ${chapter}\n`));
+    assert.equal(/^voice-starts: (.*)$/m.exec(section)?.[1], starts?.join(', '), chapter);
+  }
+}
+
+test('the times of the voice on the page are those of the records', () => {
+  const records = readdirSync(urlOf(RECORDS)).map((file) => [file.replace('.json', ''), readJson(RECORDS + file)]);
+  assertTimesOfRecords({ page: read('demos/australia/content/showroom.md'), records });
+});
+
+test('a replaced recording without measurement passes, and times on one side only do not', () => {
+  const measured = '\nid: victoria\nvoice-starts: 0, 3.5\n';
+  const page = `${measured}\n---\n\nid: queensland\nstyle: chapter\n`;
+  const records = [['victoria', { starts: [0, 3.5] }], ['queensland', {}]];
+  assertTimesOfRecords({ page, records });
+  const pageOnly = page.replace('style: chapter', 'voice-starts: 0, 6');
+  assert.throws(() => assertTimesOfRecords({ page: pageOnly, records }));
+  const recordOnly = [records[0], ['queensland', { starts: [0, 6] }]];
+  assert.throws(() => assertTimesOfRecords({ page, records: recordOnly }));
 });
 
 test('the showroom ignores the page of the demo that its own first page replaces', () => {
@@ -165,6 +190,15 @@ test('PUBLISH.md names every picture of the home page, which must be in Media be
   const pictures = [...read('content/index.md').matchAll(/^!\[[^\]]*\]\(asset:([a-z0-9/-]+)\)$/gm)];
   assert.ok(pictures.length > 0);
   for (const [, name] of pictures) assert.ok(read('PUBLISH.md').includes(`\`${name}\``), name);
+});
+
+test('PUBLISH.md sends a picture and the file of games before the first sync, from where the build writes it', () => {
+  const beforeSync = read('PUBLISH.md').split('\n## 7. ')[0];
+  assert.ok(beforeSync.includes('foliwake asset add chess.png --as screenshots/chess '));
+  const [name] = mediaLinksIn('demos/chess/content/showroom.md');
+  const file = `demos/chess/content/data/${name.split('/').at(-1)}.fwix`;
+  assert.ok(beforeSync.includes(`foliwake asset add ${file} --as ${name} `));
+  assert.ok(beforeSync.includes('\ncd demos/chess\n'));
 });
 
 test('no demo contains the Foliwake wordmark, which is a trademark and not free to copy', () => {

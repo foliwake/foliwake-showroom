@@ -140,11 +140,19 @@ foliwake asset add chess.png --as screenshots/chess --title "Every Opening" --al
   --site showroom --server $SERVER
 ```
 
-**Every Opening.** Build the file as section 4 of [its guide](demos/chess/HOW-IT-IS-MADE.md) says, with `2017-01` in
-place of `2013-01`; section 14 there says what that takes. That writes it into `demos/chess/content/data/`, where Git
-ignores it. Then, in the top folder of this repository:
+**Every Opening.** Build the file in the folder of the demo, in this repository:
 
 ```sh
+cd demos/chess
+```
+
+Follow section 4 of [its guide](demos/chess/HOW-IT-IS-MADE.md) from "Prepare the builder" on: do not create a project.
+Write `2017-01` in place of `2013-01`, and `../../../foliwake-engine` in place of `../foliwake-engine`, so that the
+engine does not land in `demos/`. Section 14 there says what the build takes. It writes the file into
+`demos/chess/content/data/`, where Git ignores it. Then:
+
+```sh
+cd ../..    # the top folder of this repository
 shasum -a 256 demos/chess/content/data/openings-2017-01.fwix
 # 6ade9c5483053a813920638e43679417dbc31dab142f3adc15aeb65cd373b41b
 foliwake asset add demos/chess/content/data/openings-2017-01.fwix --as chess/openings-2017-01 \

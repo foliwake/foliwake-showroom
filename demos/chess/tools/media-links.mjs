@@ -7,7 +7,9 @@ import path from 'node:path';
 
 const WARNING = /class="where">([^<]+?):\d+:\d+<\/code> <strong>warning<\/strong> <code>CONTENT_ASSET_UNCHECKED</g;
 const COMBINED = /(?:^|\/)combined-[^/]+\/content\/([^/]+)\/(.+)$/; // dev puts the folders of several sources together
-const CODE = /^```[^]*?^```$|`[^`\n]*`/gm;
+const FENCED = /^ {0,3}(`{3,}|~{3,})[^]*?^ {0,3}\1[`~]*[ \t]*$/gm;
+const INDENTED = /(?<=\n[ \t]*\n)(?:(?: {4}|\t).*\n?)+/g;
+const INLINE = /`[^`\n]*`/g;
 const LINK = /(?<!!)\[([^\]]*)\]\(asset:[^)\s]+\)/g; // with a "!" in front it is a picture, which has no link
 const OWN_PATH = /^---\n(?:.*\n)*?path: *["']?([^\s"']+)["']?\n(?:.*\n)*?---\n/;
 
@@ -42,6 +44,8 @@ function addressOf(file, text, { mappings }) {
   return OWN_PATH.exec(text)?.[1] ?? `/${file.replace(/(?:^|\/)index\.md$|\.md$/, '')}`;
 }
 
+const withoutCode = (text) => [FENCED, INDENTED, INLINE].reduce((rest, code) => rest.replace(code, ''), text);
+
 /** Address of a page → the words of its links that dev could not look up, from the diagnostics of dev. */
 export function unresolvedLinks(diagnostics) {
   const sources = readSources();
@@ -50,7 +54,7 @@ export function unresolvedLinks(diagnostics) {
     const { source, file } = placeOf(where, sources);
     if (!source) continue;
     const text = readFileSync(path.join(source.settings.root, file), 'utf8');
-    const words = [...text.replace(CODE, '').matchAll(LINK)].map((match) => match[1]);
+    const words = [...withoutCode(text).matchAll(LINK)].map((match) => match[1]);
     pages.set(addressOf(file, text, source), words);
   }
   return pages;

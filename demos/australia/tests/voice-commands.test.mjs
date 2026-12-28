@@ -1,5 +1,5 @@
 // `npm run voice` and its two commands, run in a copy of this folder: which text is recorded, and that no recording is
-// ever noted for a text that it does not read.
+// ever noted for a text that it does not read. The story there is a short one of its own.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -14,8 +14,28 @@ const FILE = 'voice/recordings/queensland.mp3';
 const RECORD = 'voice/records/queensland.json';
 const STORY = 'content/index.md';
 const SHOWROOM = 'content/showroom.md';
-const SENTENCE = 'Then two lines moved.';
-const CHANGED = 'After that, two borders moved.';
+const SENTENCE = 'The first text.';
+const CHANGED = 'Another text.';
+const chapter = (id, title, text) => `
+---
+
+:::section-metadata
+
+id: ${id}
+style: chapter
+
+:::
+
+## ${title}
+
+${text}
+`;
+const FIXTURE = `---
+id: a-story
+---
+
+# A story
+${chapter('victoria', 'Victoria', 'A chapter without a recording.')}${chapter('queensland', 'Queensland', SENTENCE)}`;
 
 let folder;
 const at = (file) => path.join(folder, file);
@@ -30,11 +50,12 @@ function voice(...args) {
 
 /** A folder with one recording that is noted; `hasShowroom`: with the page that only the showroom has. */
 function prepare(hasShowroom) {
-  for (const part of ['package.json', 'content', 'components', 'voice']) {
+  for (const part of ['package.json', 'components', 'voice']) {
     cpSync(path.join(HERE, part), at(part), { recursive: true });
   }
-  const own = ['voice/records', 'voice/recordings', SHOWROOM];
-  for (const part of own) rmSync(at(part), { recursive: true, force: true });
+  for (const part of ['voice/records', 'voice/recordings']) rmSync(at(part), { recursive: true, force: true });
+  mkdirSync(at('content'));
+  writeFileSync(at(STORY), FIXTURE);
   if (hasShowroom) writeFileSync(at(SHOWROOM), read(STORY));
   mkdirSync(at('voice/recordings'), { recursive: true });
   writeFileSync(at(FILE), 'the first recording');

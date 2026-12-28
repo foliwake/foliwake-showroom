@@ -36,7 +36,13 @@ function fakeBrowser(sentences) {
   };
   const createTreeWalker = () => {
     const nodes = [{ length: Infinity }];
-    return { currentNode: undefined, nextNode() { this.currentNode = nodes.shift(); return this.currentNode; } };
+    return {
+      currentNode: undefined,
+      nextNode() {
+        this.currentNode = nodes.shift();
+        return this.currentNode;
+      },
+    };
   };
   Object.assign(globalThis, {
     scrollY: 0,
