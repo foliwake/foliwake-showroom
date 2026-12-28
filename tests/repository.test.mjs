@@ -6,7 +6,8 @@ import { test } from 'node:test';
 const MAX_COLUMNS = 120;
 const FROM_CREATE_FOLIWAKE = 'scripts/components.js'; // the block loader, kept as `foliwake create` wrote it
 const CODE_FOLDERS = ['components', 'scripts', 'styles', 'templates', 'tests', 'tools'];
-const DATA_LINK = /^\[.*\]\(\.\/data\/(.*\.fwix)\)$/m;
+const MEDIA_LINK = /^\[[^\]]*\]\(asset:([a-z0-9/_-]+)\)$/gm; // a paragraph of its own
+const VOICE_STARTS = /^voice-starts: .*\n/gm;
 const PAGE_ID = /^id: (.+)$/m;
 const IMPORT = /(?:from|import)\s*\(?\s*['"]([^'"]+)['"]/g;
 
@@ -89,10 +90,15 @@ test('the showroom allows every kind of data file that a demo needs', () => {
   }
 });
 
-test('a first page for the showroom differs from the one of the demo in its id and its data file only', () => {
+/** A page without what a first page for the showroom may have of its own: the id, files of Media, times of a voice. */
+function commonText(page) {
+  return read(page).replace(PAGE_ID, '').replace(VOICE_STARTS, '').replace(MEDIA_LINK, '').replace(/\n{3,}/g, '\n\n');
+}
+
+test('a first page for the showroom differs from the one of the demo in its id and its files of Media only', () => {
   for (const demo of demos.filter((name) => firstPageOf(name) === 'showroom.md')) {
-    const common = (page) => read(`demos/${demo}/content/${page}`).replace(PAGE_ID, '').replace(DATA_LINK, '');
-    assert.equal(common('showroom.md'), common('index.md'), demo);
+    const [showroom, own] = ['showroom.md', 'index.md'].map((page) => commonText(`demos/${demo}/content/${page}`));
+    assert.equal(showroom, own, demo);
   }
 });
 
@@ -105,14 +111,28 @@ test('every page of a demo has an id of its own, the ignored ones too', () => {
   }
 });
 
-test('a data file of a first page has a pointer, and the showroom allows its size', () => {
-  const { limits } = readJson('foliwake.config.json').sites[0].files;
+test('the files of Media that the showroom links are named after their demo, and PUBLISH.md lists them', () => {
+  const guide = read('PUBLISH.md');
   for (const demo of demos) {
-    const [, file] = DATA_LINK.exec(read(`demos/${demo}/content/${firstPageOf(demo)}`)) ?? [];
-    if (!file) continue;
-    const pointer = readJson(`demos/${demo}/content/data/${file}.ptr`);
-    assert.equal(pointer.schema, 'foliwake-pointer/1');
-    assert.ok(pointer.bytes <= limits.indexed.maxBytes, `${file} has ${pointer.bytes} bytes`);
+    const page = read(`demos/${demo}/content/${firstPageOf(demo)}`);
+    for (const [, name] of page.matchAll(MEDIA_LINK)) {
+      assert.ok(name.startsWith(`${demo}/`), `${demo} links ${name}`);
+      assert.ok(guide.includes(`\`${name}\``), `PUBLISH.md does not name ${name}`);
+    }
+  }
+});
+
+test('the showroom allows the size of every indexed file that PUBLISH.md lists', () => {
+  const { limits } = readJson('foliwake.config.json').sites[0].files;
+  const sizes = [...read('PUBLISH.md').matchAll(/^\| `[^`]+` \| `[^`]+\.fwix` \| ([\d,]+) \|/gm)];
+  assert.ok(sizes.length > 0);
+  for (const [row, size] of sizes) assert.ok(Number(size.replaceAll(',', '')) <= limits.indexed.maxBytes, row);
+});
+
+test('no large file and no pointer to one is in the pages of a demo: large files are in Media', () => {
+  for (const demo of demos) {
+    const files = readdirSync(urlOf(`demos/${demo}/content/`), { recursive: true });
+    assert.deepEqual(files.filter((file) => /\.(mp3|ptr)$/.test(file)), [], demo);
   }
 });
 
@@ -150,11 +170,10 @@ test('`foliwake create --template` can take every demo', () => {
   }
 });
 
-test('a copy of a demo does not get the first page of the showroom, nor its data', () => {
+test('a copy of a demo does not get the first page of the showroom', () => {
   for (const demo of demos.filter((name) => firstPageOf(name) === 'showroom.md')) {
-    const [, file] = DATA_LINK.exec(read(`demos/${demo}/content/showroom.md`));
     const { leaveOut } = readJson(`demos/${demo}/template.json`);
-    for (const path of ['content/showroom.md', `content/data/${file}.ptr`]) assert.ok(leaveOut.includes(path), path);
+    assert.ok(leaveOut.includes('content/showroom.md'), demo);
   }
 });
 

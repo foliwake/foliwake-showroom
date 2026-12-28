@@ -8,7 +8,7 @@ import { guidePage } from '../tools/guide.mjs';
 const MAX_COLUMNS = 120;
 const FROM_CREATE_FOLIWAKE = 'scripts/components.js'; // the block loader, kept as `foliwake create` wrote it
 const CODE_FOLDERS = ['components', 'pipeline', 'scripts', 'styles', 'templates', 'tests', 'tools', 'voice'];
-const NOT_LINKED = ['nav', 'footer'];
+const NOT_LINKED = ['nav', 'footer', 'showroom']; // showroom.md replaces index.md on showroom.foliwake.org
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const featuresIn = (name) => JSON.parse(read(`content/data/${name}.geojson`)).features;

@@ -18,10 +18,10 @@ together. Foliwake is an early beta, and commands still change between versions.
 Each demo is a complete site. You need Node.js 22.22 or newer, Git and Docker. For Kitchen Notes, the simplest one:
 
 ```sh
-npx foliwake@0.18.0 create my-kitchen --template kitchen-notes
+npx foliwake@0.28.0 create my-kitchen --template kitchen-notes
 cd my-kitchen
 
-npm install -g foliwake@0.18.0
+npm install -g foliwake@0.28.0
 foliwake dev --watch        # http://127.0.0.1:3000/
 ```
 
@@ -60,10 +60,16 @@ foliwake dev --port 3000    # restart it after a change of a page
 npm run check:all           # the showroom, and each demo as a site of its own
 ```
 
-The page of Every Opening reads a file of 2 GB. It is not in Git, and `foliwake dev` does not serve a file over 64 MiB,
-so here its board has no numbers. With an engine that does not know files of this size, such as commit `cf965e75`, an
-error stands in place of this page, and `check:all` fails there. The demo in its own folder uses a month of 31 MB; its
-guide says how to build that month.
+The file of 2 GB behind Every Opening and the recorded voice of Australia are not in Git. They are in the media catalog
+of the site, and the pages name them, as in `asset:chess/openings-2017-01`. In a checkout that is not linked to the site,
+and wherever `foliwake dev` runs in Docker, as it does with the `foliwake` command from npm, nobody can be asked about the
+names: the board has no numbers, Australia has no voice, `foliwake dev` warns, and the link checker says "Not checked".
+With the engine on your computer and the folder linked to the site, all of it is there. The file of 2 GB is too large to
+be fetched by itself: `foliwake asset fetch --item chess/openings-2017-01` once (it also writes the file into the folder
+you are in: do not commit it).
+
+Each demo in its own folder works without the showroom's files: Every Opening uses a month of 31 MB that its guide builds,
+and the story of Australia has no voice there.
 
 ### The screenshots of the home page
 

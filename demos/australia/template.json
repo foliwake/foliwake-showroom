@@ -1,4 +1,4 @@
 {
-  "leaveOut": ["content/audio"],
+  "leaveOut": ["content/showroom.md", "voice/records"],
   "note": "The recorded voice is not free to reuse. HOW-IT-IS-MADE.md, section 6, says how to record your own."
 }

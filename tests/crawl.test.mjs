@@ -1,78 +1,61 @@
-// When the link checker accepts a data file that is not there, and when it does not.
+// What the link checker accepts of files of the media catalog, and what it does not.
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
-import { tmpdir } from 'node:os';
-import path from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 const CRAWL = fileURLToPath(new URL('../tools/crawl.mjs', import.meta.url));
-const POINTER = {
-  schema: 'foliwake-pointer/1', sha256: 'a'.repeat(64), bytes: 31_000_000, type: 'application/vnd.foliwake.fwix',
-};
-const CONFIG = { sites: [{ sources: [{ id: 'chess', settings: { root: './content' } }] }] };
+const FILE = `/media/${'a'.repeat(64)}.fwix`;
+const UNCHECKED = '<li>warning CONTENT_ASSET_UNCHECKED: this folder is not linked to a site</li>';
 
-/** A folder of a site with these files in content/data/. */
-function siteWith(files) {
-  const folder = mkdtempSync(path.join(tmpdir(), 'crawl-'));
-  mkdirSync(path.join(folder, 'content/data'), { recursive: true });
-  writeFileSync(path.join(folder, 'foliwake.config.json'), JSON.stringify(CONFIG));
-  for (const [name, text] of Object.entries(files)) writeFileSync(path.join(folder, 'content/data', name), text);
-  return folder;
-}
-
-/** Serves one page that links `address`; every request for a .fwix file gets `status`. */
-async function serve(address, status) {
+/** Serves one page that links `address`; a file gets `status`. Only `foliwake dev` has `diagnostics`. */
+async function serve(address, status, diagnostics) {
   const requests = [];
+  const answers = {
+    '/': [200, `<a href="${address}">Data</a>`],
+    '/_dev/diagnostics': [diagnostics ? 200 : 404, diagnostics],
+  };
   const server = createServer((request, response) => {
-    const isPage = request.url === '/';
-    if (!isPage) requests.push(request.method);
-    response.writeHead(isPage ? 200 : status, { 'content-type': isPage ? 'text/html' : 'text/plain' });
-    response.end(isPage ? `<a href="${address}">Data</a>` : '');
+    const [code, text] = answers[request.url] ?? [status, ''];
+    if (!answers[request.url]) requests.push(request.method);
+    response.writeHead(code, { 'content-type': answers[request.url] ? 'text/html' : 'text/plain' });
+    response.end(text);
   });
   await new Promise((resolve) => { server.listen(0, '127.0.0.1', resolve); });
   return { server, requests, origin: `http://127.0.0.1:${server.address().port}` };
 }
 
-async function crawl({ files = {}, address = '/media/chess/data/a.fwix', status = 404 }) {
-  const folder = siteWith(files);
-  const { server, requests, origin } = await serve(address, status);
-  const child = spawn(process.execPath, [CRAWL, origin, '1'], { cwd: folder });
+async function crawl({ address = FILE, status = 404, diagnostics = '' }) {
+  const { server, requests, origin } = await serve(address, status, diagnostics);
+  const child = spawn(process.execPath, [CRAWL, origin, '1']);
   let output = '';
   for (const stream of [child.stdout, child.stderr]) stream.on('data', (text) => { output += text; });
   const exit = await new Promise((resolve) => { child.on('close', resolve); });
   server.close();
-  rmSync(folder, { recursive: true });
   return { exit, output, requests };
 }
 
-test('a missing data file is accepted, and reported, when its pointer stands in its place', async () => {
-  for (const address of ['/media/chess/data/a.fwix', '/media/data/a.fwix']) {
-    const { exit, output } = await crawl({ files: { 'a.fwix.ptr': JSON.stringify(POINTER) }, address });
-    assert.equal(exit, 0, output);
-    assert.match(output, /Not checked: .* only its pointer content\/data\/a\.fwix\.ptr/);
-  }
+test('a link that leads nowhere is accepted, and reported, when dev could not look the name up', async () => {
+  const { exit, output } = await crawl({ address: '#', diagnostics: UNCHECKED });
+  assert.equal(exit, 0, output);
+  assert.match(output, /Not checked: links to files of the media catalog, 1 on \//);
 });
 
-test('a missing data file is a problem without a valid pointer', async () => {
-  const broken = JSON.stringify({ ...POINTER, sha256: 'short' });
-  for (const files of [{}, { 'a.fwix.ptr': broken }, { 'a.fwix.ptr': '' }, { 'b.fwix.ptr': JSON.stringify(POINTER) }]) {
-    const { exit, output } = await crawl({ files });
+test('a link that leads nowhere is a problem on a published site, and in dev for any other reason', async () => {
+  for (const diagnostics of ['', 'No diagnostics: every page is OK.']) {
+    const { exit, output } = await crawl({ address: '#', diagnostics });
     assert.equal(exit, 1, output);
+    assert.match(output, /address "#": 1 on \//);
   }
 });
 
-test('a data file that is here but is not served is a problem', async () => {
-  const { exit } = await crawl({ files: { 'a.fwix': 'data', 'a.fwix.ptr': JSON.stringify(POINTER) } });
-  assert.equal(exit, 1);
-});
-
-test('a missing file of a published site is a problem, and so is any other answer than 404', async () => {
-  const files = { 'a.fwix.ptr': JSON.stringify(POINTER) };
-  assert.equal((await crawl({ files, address: `/media/${POINTER.sha256}.fwix` })).exit, 1);
-  assert.equal((await crawl({ files, status: 503 })).exit, 1);
+test('any answer but the file is a problem, whatever dev says', async () => {
+  for (const status of [403, 404, 502, 503]) {
+    for (const diagnostics of ['', UNCHECKED]) {
+      assert.equal((await crawl({ status, diagnostics })).exit, 1, `${status}`);
+    }
+  }
 });
 
 test('a data file that is served is asked for its headers only', async () => {

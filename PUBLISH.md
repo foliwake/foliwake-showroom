@@ -6,8 +6,8 @@ the first time. Follow its steps in this order: several of them fail, or fail la
 The steps were tried on a local server with SeaweedFS as the S3-compatible store. Parts that this could not show are
 marked **not tried**.
 
-Names used below: `$SERVER` is the address of the server's dashboard. `foliwake` is the command from npm, 0.16.0 or
-newer (`npm install -g foliwake@0.18.0`): older ones have no `asset` command. Sign in once with `foliwake login
+Names used below: `$SERVER` is the address of the server's dashboard. `foliwake` is the command from npm, 0.28.0 or
+newer (`npm install -g foliwake@0.28.0`): older ones cannot put every file into the media catalog. Sign in once with `foliwake login
 $SERVER`, as the owner of the installation.
 
 ## 1. The engine
@@ -15,8 +15,9 @@ $SERVER`, as the owner of the installation.
 Every Opening reads a file of 2 GB. The server needs an engine that accepts indexed files over 64 MiB: one with the pull
 requests [135](https://github.com/foliwake/foliwake/pull/135), [136](https://github.com/foliwake/foliwake/pull/136),
 [138](https://github.com/foliwake/foliwake/pull/138) and [143](https://github.com/foliwake/foliwake/pull/143). An older
-one refuses the page `/chess` with `CONTENT_DATA_TOO_LARGE`. The public image `ghcr.io/foliwake/foliwake:main` has them
-since 16 December 2026. Make a backup before the update:
+one refuses the page `/chess` with `CONTENT_DATA_TOO_LARGE`. It also needs to link files of the
+media catalog, commit `9fd4073` or later: an older one refuses the pages of Every Opening and Australia. The public image
+is `ghcr.io/foliwake/foliwake:main`. Make a backup before the update:
 
 ```sh
 foliwake docker backup <instance>
@@ -111,25 +112,51 @@ foliwake code release cd_… --latest-live --site showroom --server $SERVER
 The first command prints `cd_…`. There are no pages yet, so nothing is shown to anybody. The sources are read with
 this code; with the start project's code they would be refused.
 
-## 6. The data file of Every Opening
+## 6. The files in the media catalog
 
-The file is not in Git; its pointer is. Build it as section 4 of [its guide](demos/chess/HOW-IT-IS-MADE.md) says, with
-`2017-01` in place of `2013-01`; section 13 there says what that takes. Then:
+Large data and recordings are not in Git. They are in the media catalog of the site, and the pages name them. Each name
+must be there before the sync of its section: a sync refuses a page that links a name the catalog does not have.
+
+| Name in the catalog | File | Bytes |
+| --- | --- | --- |
+| `chess/openings-2017-01` | `openings-2017-01.fwix` | 2,097,318,347 |
+| `australia/voice/before-1788` | `before-1788.mp3` | 373,255 |
+| `australia/voice/new-south-wales` | `new-south-wales.mp3` | 296,299 |
+| `australia/voice/van-diemens-land` | `van-diemens-land.mp3` | 211,035 |
+| `australia/voice/swan-river` | `swan-river.mp3` | 226,081 |
+| `australia/voice/south-australia` | `south-australia.mp3` | 492,217 |
+| `australia/voice/victoria` | `victoria.mp3` | 329,840 |
+| `australia/voice/queensland` | `queensland.mp3` | 402,565 |
+| `australia/voice/northern-territory` | `northern-territory.mp3` | 293,634 |
+| `australia/voice/federation` | `federation.mp3` | 280,782 |
+| `australia/voice/territories` | `territories.mp3` | 484,694 |
+
+**Every Opening.** Build the file as section 4 of [its guide](demos/chess/HOW-IT-IS-MADE.md) says, with `2017-01` in place
+of `2013-01`; section 14 there says what that takes. Then:
 
 ```sh
-shasum -a 256 demos/chess/content/data/openings-2017-01.fwix    # 6ade9c548305…cd373b41b
-foliwake asset add demos/chess/content/data/openings-2017-01.fwix --site showroom --server $SERVER
-foliwake asset status demos/chess/content --site showroom --server $SERVER    # openings-2017-01: present
-git status                                                      # clean: the pointer did not change
+shasum -a 256 openings-2017-01.fwix    # 6ade9c5483053a813920638e43679417dbc31dab142f3adc15aeb65cd373b41b
+foliwake asset add openings-2017-01.fwix --as chess/openings-2017-01 --title "Games of January 2017" \
+  --site showroom --server $SERVER
 ```
 
 The command reads the file, sends it in parts, and waits while the server checks all of it. On one laptop, with the
-server and the store on it too, all of this took 3 minutes 20 seconds; over a network, the upload takes as long as your
-connection needs for 2.1 GB. When it is stopped, run it again: it goes on where it was. Until the server has accepted
-the file, a sync of `chess` is refused. Before release 1 the command fails with `SITE_NOT_ADOPTED`.
+server and the store on it too, this took 3 minutes 20 seconds with the command of 16 December 2026; over a network, the
+upload takes as long as your connection needs for 2.1 GB. When it is stopped, run it again: it sends what is missing.
+Before release 1 the command fails with `SITE_NOT_ADOPTED`.
 
-Afterwards move the file out of the folder. As long as it lies there, `foliwake dev` answers slowly and still does not
-serve it, and `npm run check:all` fails.
+**Australia.** The ten recordings are not free to reuse, so they are kept outside this repository too. The SHA-256 of each
+is `audio` in `demos/australia/voice/records/<chapter>.json`. In the folder that has them:
+
+```sh
+for file in *.mp3; do
+  foliwake asset add $file --as australia/voice/${file%.mp3} --site showroom --server $SERVER
+done
+foliwake asset ls --site showroom --server $SERVER    # all eleven names
+```
+
+The page `demos/chess/content/index.md` links `chess/openings-2013-01`. The showroom does not show that page, so its
+catalog needs this name only for somebody who links the folder `demos/chess` itself to the site.
 
 ## 7. The sources and the first sync
 
@@ -284,8 +311,19 @@ foliwake migration prepare cd_… --site showroom --server $SERVER              
 foliwake migration commit --expect sr_…@cd_… --site showroom --server $SERVER
 ```
 
-**A new month of Every Opening.** Send the file first (step 6), and then its pointer and the new link in
+**A new month of Every Opening.** Send the file first, under a name of its own (step 6), and then the new link in
 `demos/chess/content/showroom.md` to `main`. Then publish `chess` and `home` as above.
+
+**A chapter of Australia recorded again.** Send the file to its name with `--update` first, then the new text with
+`voice/records/` to `main`, and publish `australia`. The live page keeps the older version until then, and a rollback
+brings it back. Between the two steps, a preview has the new recording with the old text: do not publish it.
+
+**From pointers and files in Git to the media catalog.** A showroom from before this change needs, in this order: the
+engine (step 1), the names in the catalog (step 6), and, after the change is in `main`, the setting `sources` (step 7),
+because the first page of `/australia` is now `showroom.md`; with the old setting a sync would put it at
+`/australia/showroom`. The block of Every Opening has changed too. A sync checks the pages with the live code, and the
+live code is enough for them, so publish `chess` and `australia` as above, and release the code as below.
+**Not tried** on the server.
 
 **From January 2013 to January 2017.** A showroom that was set up with the small month needs four things first, in this
 order: the engine (step 1), the setting `files` with its `limits` (step 4), the file (step 6), and, after the change is

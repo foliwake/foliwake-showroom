@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import { arrowsOf } from '../components/chess-explorer/arrows.js';
 import { linkOfGame, movesOfLink, playLine, playSquares } from '../components/chess-explorer/line.js';
 import { nameOfLine, readOpening } from '../components/chess-explorer/opening-names.js';
-import { problemOf } from '../components/chess-explorer/openings-file.js';
+import { OpeningsFile, problemOf } from '../components/chess-explorer/openings-file.js';
 import { IndexedFileError } from '../components/chess-explorer/vendor/foliwake-client.js';
 import { describeMove, formatBytes, formatShare, monthOfFile } from '../components/chess-explorer/words.js';
 
@@ -97,6 +97,11 @@ test('an arrow is longer than wide, also for one square and to a piece', () => {
       assert.ok(distance(tail, tip) > distance(barb, otherBarb) * 1.3, uci);
     }
   }
+});
+
+test('without the address of a file the page says so, and nothing is asked for', async () => {
+  const error = await new OpeningsFile(undefined).movesAt('463b96181691fc9c').catch((reason) => reason);
+  assert.equal(problemOf(error), 'noFile');
 });
 
 test('every failure of the file is a problem the page has words for; another error is a bug', () => {

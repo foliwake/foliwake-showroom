@@ -72,6 +72,7 @@
       "emptyHelp": "One month of games covers the common openings well and runs out a few moves later. Take a move back, or start from an opening below.",
       "isMate": "Checkmate. The game is over.",
       "isDraw": "The game is over: a draw.",
+      "noFile": "The file of games is not here, so there are no numbers. The board works without them.",
       "offline": "No connection, so the numbers cannot be read. The board still works, and the numbers come back with the connection.",
       "unavailable": "The server did not send the part of the file with this position.",
       "changed": "The file of games was replaced while you were reading. Open the new one to go on.",

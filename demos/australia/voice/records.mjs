@@ -1,43 +1,31 @@
-// The record beside a recording, `<chapter>.mp3.source.json`: which text the voice read, and when.
-//   sha256  the written chapter, as Foliwake counts it. `foliwake dev` compares it by itself and warns.
-//   spoken  the text that was read aloud. It also changes with the rules in spoken.mjs. `npm test` compares it.
-//   audio   the recording itself: another file needs new times.
+// The record of a recording, `voice/records/<chapter>.json`: which text the voice read, and when. The recording itself
+// is in the media catalog of the site. A chapter with a record has a recording there.
+//   spoken  the hash of the text that was read aloud. It also changes with the rules in spoken.mjs. `npm test`
+//           compares it.
+//   audio   the SHA-256 of the recording, which the catalog names too. Another file needs new times.
 //   starts  when each sentence begins, in seconds, and when the last one ends. The page
 //           has the same list in the settings of the chapter.
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { LINK, PICTURE } from './chapters.mjs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { urlOf } from './chapters.mjs';
 
+const FOLDER = 'voice/records';
 const hash = (data) => createHash('sha256').update(data).digest('hex');
-export const urlOf = (file) => new URL(`../${file}`, import.meta.url);
-const recordUrlOf = ({ file }) => urlOf(`${file}.source.json`);
+const recordUrlOf = ({ id }) => urlOf(`${FOLDER}/${id}.json`);
 
-/** Foliwake's rule: the pieces of text in their order, joined by spaces. A link or emphasis is a piece of its own. */
-function writtenText(blocks) {
-  return blocks.join(' ')
-    .replace(PICTURE, ' ')
-    .replace(LINK, ' $1 ')
-    .replace(/^## |\*/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-export const hasRecording = ({ file }) => existsSync(urlOf(file));
-
-/** The record as it must be for the text and the recording that are here now, without the times. */
-export function recordOf({ file, blocks, spoken }) {
-  return {
-    schema: 'narration-source/1',
-    sha256: hash(writtenText(blocks)),
-    spoken: hash(spoken),
-    audio: hash(readFileSync(urlOf(file))),
-  };
-}
+/** Whether the file is on this computer. It has to be only while it is new. */
+export const hasFile = ({ file }) => existsSync(urlOf(file));
+export const hasRecording = (chapter) => existsSync(recordUrlOf(chapter));
 
 /** The record that was written with the recording; empty without one. */
 export function savedRecordOf(chapter) {
-  const record = recordUrlOf(chapter);
-  return existsSync(record) ? JSON.parse(readFileSync(record, 'utf8')) : {};
+  return hasRecording(chapter) ? JSON.parse(readFileSync(recordUrlOf(chapter), 'utf8')) : {};
+}
+
+/** The record as it must be now, without the times: for this text, and for the recording when its file is here. */
+export function recordOf(chapter) {
+  const audio = hasFile(chapter) ? hash(readFileSync(urlOf(chapter.file))) : savedRecordOf(chapter).audio;
+  return { spoken: hash(chapter.spoken), audio };
 }
 
 /** The saved times, as long as they belong to this text and this recording. */
@@ -48,5 +36,6 @@ export function validStartsOf(chapter) {
 }
 
 export function saveRecord(chapter, starts) {
+  mkdirSync(urlOf(FOLDER), { recursive: true });
   writeFileSync(recordUrlOf(chapter), `${JSON.stringify({ ...recordOf(chapter), starts })}\n`);
 }

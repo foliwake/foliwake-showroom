@@ -55,14 +55,15 @@ What it does not do: it loads no map tiles and no map library. It shows no borde
 
 | Path | What it is |
 | --- | --- |
-| `content/` | The pages, their pictures, the recordings in `content/audio/`, and in `content/data/` the files that the map loads. Authors work here. |
+| `content/` | The pages, their pictures, and in `content/data/` the files that the map loads. Authors work here. |
+| `content/showroom.md` | The story with the links to the recorded voice. Only the showroom has the recordings, so your copy does not have this file. `npm run voice -- --save` writes it from `content/index.md` |
 | `content/data/borders.json` | The table of the borders: years, parts, documents. Authors work here too. |
 | `content/data/australia.json` | The table of names: the pages with their addresses, and the names of the map |
 | `content/data/events.json` | The table of events that the story tells |
 | `models/`, `collections/` | What the fields of each table are, and which file each collection reads: code |
 | `pipeline/geometry.json` | Where the map writes the names, and the ruled lines: drawing only |
 | `pipeline/*.mjs` | The scripts that build the files in `content/data/` from the table |
-| `voice/` | What the voice reads: the rules for years, dates and degrees, and a script that says what to record |
+| `voice/` | What the voice reads: the rules for years, dates and degrees, and a script that says what to record. `voice/records/` notes which text each recording reads |
 | `pipeline/outlines/` | The outlines of today's states, from Natural Earth: the input of the scripts |
 | `components/australia-map/` | The block of the map: its fields, styles and scripts |
 | `templates/australia/` | The look of every page of this demo, and its typeface |
@@ -76,10 +77,10 @@ What it does not do: it loads no map tiles and no map library. It shows no borde
 
 ## 3. Versions {#versions}
 
-This guide was followed on 16 December 2026 with Node.js 22.23, the `foliwake` command 0.16.0, and the server image `ghcr.io/foliwake/foliwake:main` at commit `03c04c0`. If `foliwake dev` says `unknown key "files"`, your image of the server is too old: `docker pull ghcr.io/foliwake/foliwake:main`. You need Node.js 22.22 or newer, Git, and Docker 23 or newer with Compose 2.24 or newer. The project has no dependencies, so there is no lockfile and nothing to install for it.
+This guide was followed on 16 December 2026 with Node.js 22.23, the `foliwake` command 0.16.0, and the server image `ghcr.io/foliwake/foliwake:main` at commit `03c04c0`. The steps with recordings (section 6) were run on 28 December 2026 with two chapters, the command 0.28.0 and a server at commit `9fd4073`, started without Docker. If `foliwake dev` says `unknown key "files"`, your image of the server is too old: `docker pull ghcr.io/foliwake/foliwake:main`. You need Node.js 22.22 or newer, Git, and Docker 23 or newer with Compose 2.24 or newer. The project has no dependencies, so there is no lockfile and nothing to install for it.
 
 ```sh
-npm install -g foliwake@0.18.0
+npm install -g foliwake@0.28.0
 foliwake --version
 ```
 
@@ -90,13 +91,13 @@ Foliwake is an early beta: commands can change between versions.
 It needs no account. One command downloads this demo into a new folder, without the recordings of the voice, checks it, and makes the first commit of a repository of its own, because a Foliwake server takes code from commits:
 
 ```sh
-npx foliwake@0.18.0 create my-australia --template australia
+npx foliwake@0.28.0 create my-australia --template australia
 cd my-australia
 ```
 
 The name of the folder is also the name of your site in section 9: at most 12 lowercase letters, digits and hyphens. If you choose another one, use it wherever `my-australia` stands below.
 
-The recordings are not free to reuse (`DATA-LICENSE`), so the command leaves them out, and the links to them too. The story works without them, and no button for a voice is shown. Section 6 says how to add your own.
+The recordings are not free to reuse (`DATA-LICENSE`). They are not in the repository but in the Media of the showroom's site, and your copy does not link them. The story works without them, and no button for a voice is shown. Section 6 says how to add your own.
 
 Build the borders. The input is in the folder, so this needs no network:
 
@@ -108,7 +109,7 @@ git status --short      # prints nothing: the same input gives the same files
 Now check the folder and look at the pages:
 
 ```sh
-npm test                # 28 tests pass
+npm test                # 34 tests pass
 npm run check           # 0 errors: the server runs the same checks on the code
 foliwake dev --watch    # leave it running; it starts the engine in Docker
 ```
@@ -162,30 +163,41 @@ The result is `content/data/colonies.geojson`, one shape for each row.
 
 `content/data/places.geojson`, the towns, is written by hand.
 
-**How the files get to the site.** There is no separate upload. In section 9, `foliwake connect` sends the code of your last commit, and `foliwake preview` sends everything in `content/`: the pages, the pictures, the borders and, when you have recorded a voice, the recordings. They end in the storage of your server: in this guide its own disk, a Docker volume; an S3-compatible bucket, when a server is installed with one. The commands are the same.
+**How the files get to the site.** There is no separate upload. In section 9, `foliwake connect` sends the code of your last commit, and `foliwake preview` sends everything in `content/`: the pages, the pictures and the borders. Only the recordings of a voice go another way: into the Media of your site, its store of named files, with a command of their own (below). All of it ends in the storage of your server: in this guide its own disk, a Docker volume; an S3-compatible bucket, when a server is installed with one. The commands are the same.
 
 **The voice.** The text of the page is the transcript: what is spoken is what is written, and only the way of saying it is settled elsewhere. `voice/spoken.mjs` holds these rules: "141° E" is "one hundred and forty-one degrees east", "26 January 1788" is "the twenty-sixth of January seventeen eighty-eight". Pictures and the lines about them are not read.
 
-To add a voice of your own, read the text yourself or use a speech service:
+To add a voice of your own, read the text yourself or use a speech service. The recordings go to your server, so make the site first (section 9, up to `foliwake connect`):
 
-1. `npm run voice` prints the text for each chapter, its number of characters and the file to write, for example `content/audio/queensland.mp3`.
+1. `npm run voice` prints the text for each chapter, its number of characters and the file to write, for example `voice/recordings/queensland.mp3`. Git ignores this folder.
 2. Record the chapters. You need not do all of them: a chapter without a recording is passed over.
 3. Make the files small. Speech needs one channel and 48 kbit/s, about 350 KB for a minute:
 
    ```sh
-   ffmpeg -i queensland-original.mp3 -map_metadata -1 -ac 1 -b:a 48k content/audio/queensland.mp3
+   ffmpeg -i queensland-original.mp3 -map_metadata -1 -ac 1 -b:a 48k voice/recordings/queensland.mp3
    ```
 
-4. `npm run voice -- --save` puts a link to each recording into its chapter and writes a small record beside it: a hash of the text that was read.
-5. Optional: `npm run voice -- --measure` finds out when each sentence begins and notes it in the record and in the chapter (`voice-starts`). It needs [whisper.cpp](https://github.com/ggml-org/whisper.cpp) with its model `large-v3-turbo`, and nothing leaves your computer. Without it the page estimates the times from the length of the sentences, so the mark in the text and the years can be some seconds early or late.
+4. `npm run voice -- --save` puts a link to each recording into its chapter in `content/index.md`, `[Listen to this chapter](asset:australia/voice/queensland)`, and writes a small record, `voice/records/queensland.json`: a hash of the text that was read, and the SHA-256 of the recording. For each new file it prints the command that sends it:
+
+   ```sh
+   foliwake asset add voice/recordings/queensland.mp3 --as australia/voice/queensland
+   ```
+
+   Run these commands. `foliwake preview` refuses the page while it links a name that Media does not have (`CONTENT_ASSET_UNKNOWN`).
+5. Commit `content/index.md` and `voice/records/`.
+6. Optional: `npm run voice -- --measure` finds out when each sentence begins and notes it in the record and in the chapter (`voice-starts`). It needs [whisper.cpp](https://github.com/ggml-org/whisper.cpp) with its model `large-v3-turbo`, and nothing leaves your computer. Without it the page estimates the times from the length of the sentences, so the mark in the text and the years can be some seconds early or late.
 
    ```sh
    WHISPER_MODEL=~/models/ggml-large-v3-turbo.bin npm run voice -- --measure
    ```
 
-When the text of a chapter changes later, `npm test` fails and names the chapter, and `foliwake dev` shows a warning. Then record it again, and run `--save` and `--measure` again.
+Listen to it in the preview. The `foliwake dev` of the npm command runs in Docker, without your sign-in, so there a link to Media leads nowhere: the terminal says `CONTENT_ASSET_UNCHECKED`, the words "Listen to this chapter" stand in the text, and there is no button for the voice.
 
-Recordings are large for Git: ten of them are 3.4 MB, and a server takes at most 512 KiB of history from a folder without a repository address (section 13). On your own computer, keep them out of Git, with a file `content/audio/.gitignore` that says `*.mp3`. `foliwake preview` sends the files of the folder, committed or not. Keep the originals in a safe place.
+When the text of a chapter changes later, `npm test` fails and names the chapter; nothing else warns. Then record it again, and run `--save` and `--measure` again. `--save` now prints the command with `--update`: the name gets a second version. Live pages keep the version they were published with until you preview and publish the story again, so the new text and the new recording go live together.
+
+To take a recording out, delete its file and its record, and run `--save`.
+
+Why the recordings are not in Git: ten of them are 3.4 MB, Git keeps every one that was ever committed, and a server takes at most 512 KiB of history from a folder without a repository address (section 13). `foliwake asset fetch --item australia/voice/queensland` brings one back from the server. Keep the originals in a safe place.
 
 ## 7. The Foliwake configuration {#the-foliwake-configuration}
 
@@ -199,7 +211,7 @@ Recordings are large for Git: ten of them are 3.4 MB, and a server takes at most
 ]
 ```
 
-`"files": {}` allows GeoJSON and MP3 files. Without it, a link to such a file is an error.
+`"files": {}` allows GeoJSON files beside the pages. Without it, a link to such a file is an error. A link to Media does not need it.
 
 The files themselves do not say where they are published. That is why the same files can be a site of their own and a section of the showroom.
 
@@ -242,7 +254,7 @@ The table of documents at the end of the page is still written by hand, because 
 yet. `npm test` checks that it equals the rows of `borders` that have a `change`.
 
 **In the showroom** the same pages live below `/australia`. The showroom reads this folder with rules of its own, in the
-`foliwake.config.json` at the top of its repository. Its copy of the table of names has `/australia` in front of every
+`foliwake.config.json` at the top of its repository, and with `content/showroom.md`, the story with the voice, as the first page. Its copy of the table of names has `/australia` in front of every
 address.
 
 ## 8. The page {#the-page}
@@ -397,7 +409,7 @@ If nothing changed, `npm run borders` writes the same bytes, and `foliwake publi
 - **Another country.** Put your outlines into `pipeline/outlines/states.json`: a code and its rings for each part. Write your own table, and change the extent `CONTINENT` in `components/australia-map/drawing.js` and the years in `australia-map.js`. Countries that lie across 180° need more work.
 - **Another story.** Replace the chapters in `content/index.md`. `npm test` tells you when a chapter points to a name that does not exist in its years.
 - **Another look.** Colours of the page are at the top of `templates/australia/australia.css`, colours of the map at the top of `components/australia-map/australia-map.css`.
-- **More pictures and recordings.** With them the history of your repository soon passes 512 KiB, and then the server no longer takes the code from your folder. Put the repository on GitHub or GitLab and give its address to `foliwake connect` in place of `none`.
+- **More pictures.** With them the history of your repository soon passes 512 KiB, and then the server no longer takes the code from your folder. Put the repository on GitHub or GitLab and give its address to `foliwake connect` in place of `none`.
 - **This guide.** Edit `HOW-IT-IS-MADE.md` and run `npm run guide`, which writes the page you are reading from it.
 
 When you are done, remove the server and everything on it:

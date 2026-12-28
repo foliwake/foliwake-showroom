@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createVoice, sentenceAt } from '../components/australia-map/voice.js';
-import { AUDIO_LINK, readChapters } from '../voice/chapters.mjs';
+import { AUDIO_LINK, itemOf, readChapters } from '../voice/chapters.mjs';
 import { hasRecording, recordOf, savedRecordOf, validStartsOf } from '../voice/records.mjs';
 import { spokenParagraph, spokenTitle } from '../voice/spoken.mjs';
 
@@ -31,6 +31,7 @@ test('every recording was made from the text as it is now', () => {
   for (const chapter of chapters.filter(hasRecording)) {
     const advice = `${chapter.id}: the text changed. Record it again, then run: npm run voice -- --save`;
     const { starts, ...saved } = savedRecordOf(chapter);
+    assert.match(saved.audio, /^[0-9a-f]{64}$/, chapter.id);
     assert.deepEqual(saved, recordOf(chapter), advice);
   }
 });
@@ -55,7 +56,7 @@ test('the sentence being read: by the measured times, or by the length of the te
 test('a chapter links its own recording when there is one, and only then', () => {
   for (const chapter of chapters) {
     const links = chapter.blocks.flatMap((block) => AUDIO_LINK.exec(block)?.[1] ?? []);
-    assert.deepEqual(links, hasRecording(chapter) ? [`${chapter.id}.mp3`] : [], chapter.id);
+    assert.deepEqual(links, hasRecording(chapter) ? [itemOf(chapter.id)] : [], chapter.id);
   }
 });
 

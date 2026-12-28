@@ -49,7 +49,7 @@ demos/<demo>/
 
   ```json
   {
-    "leaveOut": ["content/audio"],
+    "leaveOut": ["content/showroom.md", "voice/records"],
     "note": "The recorded voice is not free to reuse. HOW-IT-IS-MADE.md, section 6, says how to record your own."
   }
   ```
@@ -58,15 +58,20 @@ demos/<demo>/
     showroom needs. Each of them must exist.
   - A link to such a file must be a paragraph of its own; it is left out too. A link inside a sentence makes the command
     refuse the demo.
+  - A link to a file of the media catalog, `[…](asset:…)`, is **not** left out, and the site of a copy does not have the
+    file: until its author adds one, `foliwake dev` warns and a preview refuses the page. So either the guide makes that
+    file, as in Every Opening, or only `content/showroom.md` has the link, as in Australia.
   - `note` is one line of at most 300 characters. The command prints it.
   - In the `foliwake.config.json` of the demo, a rule of `mappings` may have only `match` and `path`. One more form is
     taken: `{ "match": "showroom.md", "ignore": true }`, for one Markdown file that `leaveOut` leaves out
     (`content/showroom.md`). The copy gets neither the file nor the rule. It needs create-foliwake 0.17.0 or newer.
   - A demo with `"collections": {}` (structured content) needs create-foliwake 0.18.0 or newer.
 - **No `.github/`** in the folder: this repository has one set of checks.
-- **No large data file in Git**, now or in its history: check with `git rev-list --objects --all`. A `.fwix` file is
-  named in a `.gitignore` of the demo, and its pointer, `<file>.fwix.ptr`, is committed. `foliwake asset add` writes it.
-  The link checker then says "Not checked" where the file is missing. Without a valid pointer it fails.
+- **No large file in Git**, now or in its history: check with `git rev-list --objects --all`. Large data and recordings go
+  into the media catalog of the site, with names that begin with the demo's folder: `foliwake asset add <file> --as
+  <demo>/<name>`, and the page links `[…](asset:<demo>/<name>)`. PUBLISH.md, step 6, lists every name; a test compares.
+  The operator adds the files before the merge. What a build leaves in the folder is named in a `.gitignore` of the demo.
+  Where the names cannot be looked up, the link checker says "Not checked".
 - **The shared files** (`styles/styles.css`, `scripts/components.js`, `components/guide-contents/`, `tools/crawl.mjs`,
   `tools/guide.mjs`, `access.yaml`, `jsconfig.json`, `.gitignore`, `LICENSE`) are written into the folder by step 4. A
   different version in the demo is overwritten: put what the demo needs into its template, and what it ignores into a
@@ -84,16 +89,17 @@ git rm -r demos/<demo>/.github
 Every commit of that history comes along, large files too. If a large file was ever committed there, copy the files
 instead and name the source commit in the commit message.
 
-Then change, in the demo: section 4 of its guide and its README, which begin with `npx foliwake@0.18.0 create my-<demo>
+Then change, in the demo: section 4 of its guide and its README, which begin with `npx foliwake@0.28.0 create my-<demo>
 --template <demo>` (see Kitchen Notes), and every mention of its old repository.
 
 ## 4. Connect it
 
 1. **`foliwake.config.json`**: copy the source `kitchen-notes` and replace the name in every line. Then look at `files`,
    beside `sources`. It is one setting for the whole site:
-   - `{}` lets pages link GeoJSON and MP3 files. Australia needs that.
-   - `"allow"` adds further kinds and keeps those. Every Opening needs `{ "allow": ["indexed"] }`; write that in place
-     of `{}`, and it serves Australia too. A test compares the setting with what each demo asks for.
+   - `{}` lets pages link GeoJSON and MP3 files beside them. Australia needs that. Files of the media catalog need no
+     setting to be linked.
+   - `"allow"` adds further kinds and keeps those. Every Opening needs `{ "allow": ["indexed"] }`, for the file
+     beside the page in section 5 of its guide; write that in place of `{}`, and it serves Australia too. A test compares the setting with what each demo asks for.
    - A demo with data files needs an engine that knows `files`, and `indexed` needs `cf965e75` or later: an older engine
      refuses the whole configuration. A page must read a `.fwix` file in parts, at most 2 MiB at a time.
    - `"limits"` raises the size of a kind. The live page of Every Opening reads a file of 2 GB, and without it 100 MB
@@ -103,8 +109,8 @@ Then change, in the demo: section 4 of its guide and its README, which begin wit
      `index.md` the one of the demo. The showroom ignores `index.md` in its `mappings`, and a copy of the demo leaves
      `showroom.md` out (`template.json`). The demo's own `mappings` ignore `showroom.md`, so `foliwake page check` in
      the demo's folder does not read the data of the showroom. The two need different ids, because a sync compares
-     ignored pages too. Every Opening does this, and a test checks that its two pages differ in the id and the link to
-     the data only.
+     ignored pages too. Every Opening and Australia do this, and a test checks that the two pages differ in the id and in
+     what belongs to files of the media catalog only.
 2. **`content/frame/<demo>.md`**: copy `content/frame/kitchen-notes.md`; a new `id`, `path`, title and three links.
 3. **`content/data/demo.json`**: two rows, `<demo>` and `<demo>-guide`.
 4. **`content/index.md`**: its entry (section 5), and a picture of the demo's first page, a PNG of 1440 × 1260 pixels.
@@ -165,5 +171,5 @@ python3 -m http.server 8011 --bind 127.0.0.1 --directory /tmp/showroom    # leav
 
 ```sh
 FOLIWAKE_SHOWROOM_ARCHIVE=http://127.0.0.1:8011/showroom.tar.gz \
-  npx foliwake@0.18.0 create my-kitchen --template kitchen-notes
+  npx foliwake@0.28.0 create my-kitchen --template kitchen-notes
 ```

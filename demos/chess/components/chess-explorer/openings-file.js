@@ -12,8 +12,12 @@ const PROBLEMS = {
   RANGE_NOT_SUPPORTED: 'unavailable',
 };
 
-/** Why a lookup failed: `offline`, `unavailable`, `changed` or `damaged`. */
+/** The page has no address of a data file. */
+class NoFileError extends Error {}
+
+/** Why a lookup failed: `noFile`, `offline`, `unavailable`, `changed` or `damaged`. */
 export function problemOf(error) {
+  if (error instanceof NoFileError) return 'noFile';
   if (error instanceof RecordError) return 'damaged';
   if (!(error instanceof IndexedFileError)) throw error;
   if (error.code === 'HTTP') return error.status === null ? 'offline' : 'unavailable';
@@ -50,6 +54,7 @@ export class OpeningsFile {
   }
 
   async #open() {
+    if (!this.#url) throw new NoFileError();
     this.#opening ??= openIndexedFile(this.#url, { accept: [FORMAT_TAG] });
     try {
       this.#file = await this.#opening;

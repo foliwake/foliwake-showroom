@@ -111,14 +111,13 @@ function listenToList(ctx, states, player) {
 
 export default defineBlock('chess-explorer', (fields, ctx) => {
   const link = dataLinks(ctx.root).find(({ kind }) => kind === 'indexed');
-  if (!link) return undefined;
-  const file = new OpeningsFile(link.url);
+  const file = new OpeningsFile(link?.url); // `foliwake dev` gives no address when it cannot ask for the file
   const states = createStates(ctx);
   const player = createPlayer(ctx, states);
   const lookup = createLookup(ctx, file, states);
   const actions = createActions(states, player, lookup, file);
   const page = {
-    month: monthOfFile(link.name) ?? ctx.field('data').textContent,
+    month: monthOfFile(link?.name) ?? ctx.field('data').textContent,
     openings: linkOpenings(ctx.field('openings')),
   };
   const stage = document.createElement('div');
