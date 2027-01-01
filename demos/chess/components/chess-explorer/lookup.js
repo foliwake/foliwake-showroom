@@ -15,6 +15,7 @@ export function createLookup(ctx, file, states) {
     running = new AbortController();
     const { signal } = running;
     const hadFocus = ctx.root.contains(document.activeElement);
+    const before = readSoFar(file);
     startLoading(states);
     slideLastMove(ctx.root, states);
     const answer = await askFile(file, states.line.value.game, signal);
@@ -22,11 +23,19 @@ export function createLookup(ctx, file, states) {
     states.showsAll.value = false;
     states.answer.value = answer;
     states.facts.value = file.facts() ?? states.facts.value;
+    states.cost.value = costSince(before, file);
     if (hadFocus) requestAnimationFrame(() => keepFocus(ctx.root));
     await countGames(ctx, file, states);
   }
 
   return { show, stop: () => running.abort() };
+}
+
+const readSoFar = (file) => file.facts() ?? { bytes: 0, requests: 0 };
+
+function costSince(before, file) {
+  const { bytes, requests } = readSoFar(file);
+  return { bytes: bytes - before.bytes, requests: requests - before.requests };
 }
 
 function startLoading(states) {

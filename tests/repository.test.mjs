@@ -10,6 +10,7 @@ const CODE_FOLDERS = ['components', 'scripts', 'styles', 'templates', 'tests', '
 const MEDIA_LINK = /^\[[^\]]*\]\(asset:([a-z0-9/_-]+)\)$/gm; // a paragraph of its own
 const VOICE_STARTS = /^voice-starts: .*\n/gm;
 const PAGE_ID = /^id: (.+)$/m;
+const SHOWROOM_GUIDE = 'showroom-how-this-is-made.md'; // written by tools/guide.mjs
 const IMPORT = /(?:from|import)\s*\(?\s*['"]([^'"]+)['"]/g;
 
 const urlOf = (path) => new URL(`../${path}`, import.meta.url);
@@ -113,17 +114,19 @@ test('every page of a demo has an id of its own, the ignored ones too', () => {
 });
 
 const mediaLinksIn = (page) => [...read(page).matchAll(MEDIA_LINK)].map((match) => match[1]);
-/** The files of Media that each first page of a demo links: in the demo's own folder, and in the showroom. */
+/** The files of Media that the pages of a demo link: in the demo's own folder, and in the showroom. */
 const MEDIA_FILES = {
   'demos/chess/content/index.md': ['chess/openings-2013-01'],
   'demos/chess/content/showroom.md': ['chess/openings-2017-01'],
+  'demos/chess/content/how-this-is-made.md': ['chess/openings-2013-01'],
+  'demos/chess/content/showroom-how-this-is-made.md': ['chess/openings-2017-01'],
   'demos/australia/content/index.md': [],
   'demos/australia/content/showroom.md': ['before-1788', 'new-south-wales', 'van-diemens-land', 'swan-river',
     'south-australia', 'victoria', 'queensland', 'northern-territory', 'federation', 'territories']
     .map((chapter) => `australia/voice/${chapter}`),
 };
 
-test('the first pages of the demos link exactly their files of Media', () => {
+test('the pages of the demos link exactly their files of Media', () => {
   for (const [page, names] of Object.entries(MEDIA_FILES)) assert.deepEqual(mediaLinksIn(page), names, page);
   assert.ok(!read('demos/australia/content/index.md').includes('voice-starts:'), 'a copy gets a page without a voice');
 });
@@ -232,6 +235,17 @@ test('`foliwake create --template` can take every demo', () => {
     const { settings, mappings } = readJson(`demos/${demo}/foliwake.config.json`).sites[0].sources[0];
     for (const rule of mappings) assertTakenRule(demo, rule, { root: settings.root, leaveOut });
     assert.ok(mappings.some((rule) => 'path' in rule), `${demo}: at least one rule gives a "path"`);
+  }
+});
+
+test('the showroom has its own page "How this is made" where the demo writes one for it', () => {
+  const { sources } = readJson('foliwake.config.json').sites[0];
+  for (const demo of demos.filter((name) => existsSync(urlOf(`demos/${name}/content/${SHOWROOM_GUIDE}`)))) {
+    const { mappings } = sources.find(({ id }) => id === demo);
+    const rule = mappings.find(({ match }) => match === SHOWROOM_GUIDE);
+    assert.deepEqual(rule, { match: SHOWROOM_GUIDE, path: `/${demo}/how-this-is-made`, metadata: frameOf(demo) });
+    assert.equal(mappings.find(({ match }) => match === 'how-this-is-made.md')?.ignore, true, demo);
+    assert.ok(readJson(`demos/${demo}/template.json`).leaveOut.includes(`content/${SHOWROOM_GUIDE}`), demo);
   }
 });
 

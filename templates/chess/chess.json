@@ -1,4 +1,4 @@
 {
   "label": "Every Opening",
-  "blocks": ["chess-explorer", "guide-contents"]
+  "blocks": ["chess-explorer", "chess-follow", "chess-file"]
 }

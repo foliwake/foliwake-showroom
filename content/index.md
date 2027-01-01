@@ -9,7 +9,7 @@ authoring: blocks-v3
 
 # Sites you can open, read and copy
 
-Every demo here is a working site, with a guide that takes you from an empty folder to the same pages on a server of your own.
+Every demo here is a working site. Its guide, on the site or on GitHub, takes you from an empty folder to the same pages on a server of your own.
 
 No demo has a database or an API behind it: pages and data are prepared files in an S3-compatible bucket, published together.
 
@@ -26,7 +26,7 @@ No demo has a database or an API behind it: pages and data are prepared files in
 - **What you see** A chess board, and how often each reply was played from the position on it.
 - **What to try** Play a few moves, then take one back and choose another reply.
 - **What it shows** How to publish a file that is too big for Git: ten million games in one file of 2 GB, sent with one command, and each move reads about 27 kB of it.
-- **The guide** [How Every Opening is made](demo:chess-guide)
+- **How it works** [How Every Opening is made](demo:chess-guide), with a link to the guide
 - **Data and licence** Games from the Lichess open database, CC0. Texts and chess pieces made for this demo, under CC0 1.0. The code is Apache-2.0.
 - **What it does not show** More than one month at a time, and advice on good moves.
 

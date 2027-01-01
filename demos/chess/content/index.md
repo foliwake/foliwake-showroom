@@ -47,4 +47,4 @@ The address of the page changes with every move. Send it to somebody, and they s
 
 They are counted from the rated games that Lichess published for one month, under the [CC0 dedication](https://database.lichess.org/). A game counts once for a position and a reply, however often it came back to it, and only its first 15 moves by each side are counted. There are no names of players in the file.
 
-All of it is one prepared file. After each move the page works out where the position stands in that file and asks for that part only. [How this is made](chess:how-this-is-made) shows the whole way, from the games to this page.
+All of it is one prepared file. After each move the page works out where the position stands in that file and asks for that part only. [How this is made](chess:how-this-is-made) shows the requests, one move at a time.

@@ -1,23 +1,9 @@
 /* The explorer: board and buttons on the left, the list on the right, what the file holds below.
-   On a phone everything is one column, the board first. */
+   On a phone everything is one column, the board first. The board itself is in templates/chess/chess.css. */
 
 @layer blocks {
   [data-component="chess-explorer"] {
     h2 { margin: 0 0 0.5rem; }
-
-    button {
-      padding: 0.4rem 0.8rem;
-      border: 1px solid var(--color-border);
-      border-radius: 4px;
-      font: inherit;
-      color: inherit;
-      background: var(--color-surface);
-      cursor: pointer;
-    }
-
-    button:hover { border-color: var(--color-accent); }
-    button:disabled { color: var(--color-muted); background: none; cursor: default; }
-    button:disabled:hover { border-color: var(--color-border); }
 
     .chess-stage {
       display: grid;
@@ -41,7 +27,7 @@
         margin-bottom: calc(var(--chess-room) + 3rem - var(--board));
         border-radius: 4px;
         visibility: visible; /* the block itself is hidden while it loads */
-        background: repeating-conic-gradient(var(--chess-dark) 0 25%, var(--chess-light) 0 50%) 0 0 / 25% 25%;
+        background: var(--chess-empty-board);
         content: "";
       }
     }
@@ -51,65 +37,7 @@
       align-content: start;
     }
 
-    /* The board */
-
     .chess-play { width: min(100%, calc(100vh - 9rem), 36rem); container-type: inline-size; }
-    .chess-board { position: relative; border-radius: 4px; overflow: hidden; user-select: none; }
-    .chess-board [role="row"] { display: grid; grid-template-columns: repeat(8, 1fr); }
-    .chess-square { position: relative; aspect-ratio: 1; background-color: var(--chess-light); color: #0a1513; }
-    .chess-square[data-shade="dark"] { background-color: var(--chess-dark); }
-    .chess-square[data-last] { background-image: linear-gradient(rgb(242 165 22 / 0.35) 0 0); }
-
-    .chess-square i {
-      position: absolute;
-      padding: 0.1em 0.3em;
-      font: 600 clamp(0.6rem, 2.1cqi, 0.8rem)/1.2 var(--font-body);
-      pointer-events: none;
-    }
-
-    .chess-file { inset: auto 0 0 auto; }
-    .chess-rank { inset: 0 auto auto 0; }
-
-    .chess-square button {
-      position: absolute;
-      z-index: 2;
-      inset: 0;
-      padding: 0;
-      border: 0;
-      border-radius: 0;
-      background: none;
-    }
-
-    .chess-square button:focus-visible {
-      outline: 3px solid #4b1763;
-      outline-offset: -3px;
-      box-shadow: inset 0 0 0 5px #fff;
-    }
-
-    .chess-square button[aria-pressed] { background: rgb(242 165 22 / 0.6); }
-    .chess-square button[data-dragging] { z-index: 3; cursor: grabbing; }
-
-    .chess-square button[data-target]::after {
-      position: absolute;
-      inset: 33%;
-      border: 2px solid #fff;
-      border-radius: 50%;
-      background: #4b1763;
-      content: "";
-    }
-
-    .chess-square button[data-target]:has(svg)::after { inset: 4%; border: 4px solid #4b1763; background: none; }
-
-    .chess-arrow { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-    .chess-arrow path { fill: var(--chess-arrow); stroke: #5c3700; stroke-width: 0.025; stroke-linejoin: round; }
-    .chess-arrow[data-on="false"] path { opacity: 0.25; }
-
-    .chess-piece { display: block; width: 100%; height: 100%; stroke-width: 1.6; stroke-linejoin: round; }
-    .chess-piece-lines { fill: none; stroke-linecap: round; }
-    .chess-piece-white { fill: var(--chess-white); stroke: var(--chess-black); }
-    .chess-piece-black { fill: var(--chess-black); stroke: var(--chess-black); }
-    .chess-piece-black .chess-piece-lines { stroke: #cdbfe0; }
-
     .chess-controls { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0 0; }
     .chess-controls button { flex: 1 0 auto; min-width: 8.5rem; }
 
@@ -179,20 +107,6 @@
     [data-field="openings"] a { display: block; padding: 0.4rem 0; text-decoration: none; }
     [data-field="openings"] b { display: block; text-decoration: underline; }
     [data-field="openings"] span { color: var(--color-muted); }
-
-    .chess-promotion {
-      padding: 1.25rem;
-      border: 0;
-      border-radius: 6px;
-      color: inherit;
-      background: var(--color-surface);
-    }
-
-    .chess-promotion::backdrop { background: rgb(29 20 40 / 0.55); }
-    .chess-promotion p { font-weight: 600; }
-    .chess-promotion button { width: 5.5rem; }
-    .chess-promotion form { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .chess-promotion form p { flex-basis: 100%; margin: 0; }
 
     @media (min-width: 34rem) {
       --chess-room: 87rem;

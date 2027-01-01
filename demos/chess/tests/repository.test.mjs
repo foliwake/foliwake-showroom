@@ -1,15 +1,16 @@
 // What the engine cannot know about this repository: that its parts agree with each other.
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 import { readOpening } from '../components/chess-explorer/opening-names.js';
-import { guidePage } from '../tools/guide.mjs';
+import { guidePages } from '../tools/guide.mjs';
 
 const MAX_COLUMNS = 120;
 const NOT_OURS = /^scripts\/components\.js$|\.venv\//; // the loader of `foliwake create`, and Python packages
 const CODE_FOLDERS = ['components', 'pipeline', 'scripts', 'styles', 'templates', 'tests', 'tools'];
-const NOT_LINKED = ['nav', 'footer', 'showroom']; // showroom.md replaces index.md on showroom.foliwake.org
+// On showroom.foliwake.org two pages of its own replace index.md and how-this-is-made.md.
+const NOT_LINKED = ['nav', 'footer', 'showroom', 'showroom-how-this-is-made'];
 
 const byId = (a, b) => a.id.localeCompare(b.id);
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
@@ -54,8 +55,15 @@ test('every listed opening names its row of openings, with the same name and mov
   assert.deepEqual(listed.toSorted(byId), rows.toSorted(byId));
 });
 
-test('the guide on the site is HOW-IT-IS-MADE.md', () => {
-  assert.equal(read('content/how-this-is-made.md'), guidePage(read('HOW-IT-IS-MADE.md')), 'run: npm run guide');
+const readIfPresent = (path) => (existsSync(new URL(`../${path}`, import.meta.url)) ? read(path) : null);
+
+test('"How this is made" is PAGE.md with the data file of the first page', () => {
+  const pages = guidePages(readIfPresent);
+  assert.ok(pages.length > 0);
+  for (const { file, text } of pages) {
+    assert.equal(read(file), text, 'run: npm run guide');
+    assert.ok(!text.includes('{{'), `${file} has a place that was not filled`);
+  }
 });
 
 test(`code lines have at most ${MAX_COLUMNS} columns`, () => {

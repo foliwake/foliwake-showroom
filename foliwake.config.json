@@ -22,6 +22,12 @@
             { "match": "nav.md", "ignore": true, "note": "the showroom has content/frame/chess.md" },
             { "match": "index.md", "ignore": true, "note": "in the showroom, showroom.md is the first page" },
             { "match": "footer.md", "path": "/chess/footer" },
+            { "match": "how-this-is-made.md", "ignore": true, "note": "in the showroom, showroom-how-this-is-made.md is this page" },
+            {
+              "match": "showroom-how-this-is-made.md",
+              "path": "/chess/how-this-is-made",
+              "metadata": { "header": "/frame/chess", "footer": "/chess/footer" }
+            },
             {
               "match": "showroom.md",
               "path": "/chess",

@@ -1,0 +1,60 @@
+/* The board, and below it, or beside it where there is room, what was read for the position. The board's own look is in
+   templates/chess/chess.css. */
+
+@layer blocks {
+  [data-component="chess-follow"] {
+    --found-room: 8.25rem; /* the longest text about a position */
+    --controls-room: 2.75rem;
+    --gap: 0.75rem;
+
+    margin-bottom: 1.5rem;
+
+    .chess-follow-stage { display: grid; gap: var(--gap); }
+    .chess-follow-board { container-type: inline-size; }
+
+    .chess-found { min-height: var(--found-room); line-height: 1.45; font-variant-numeric: tabular-nums; }
+    .chess-found[aria-busy="true"] { opacity: 0.45; transition: opacity 0.1s 0.2s; }
+    .chess-found p { margin: 0 0 0.35rem; color: var(--color-muted); }
+    .chess-found .chess-cost { margin: 0; color: var(--color-text); }
+    .chess-cost strong { margin-inline-end: 0.15em; font: 700 2rem/1.25 var(--font-heading); }
+
+    .chess-follow-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin: 0; }
+    .chess-follow-controls button { min-height: var(--controls-room); }
+    button[aria-disabled="true"] { border-color: var(--color-border); color: var(--color-muted); background: none; }
+    button[aria-disabled="true"] { cursor: default; }
+
+    /* An empty board and the room for the rest, until the block arrives, so that the text below does not jump. Without
+       scripts, or when the block fails, nothing is kept free. */
+    @media (scripting: enabled) {
+      &:not([data-component-status="error"], :has(.chess-follow-stage > *)) {
+        display: flow-root; /* keeps the margin below the empty board inside the block */
+
+        &::before {
+          display: block;
+          width: min(100%, var(--board, 100%));
+          aspect-ratio: 1;
+          margin-bottom: var(--below, calc(var(--found-room) + var(--controls-room) + 2 * var(--gap)));
+          border-radius: 4px;
+          visibility: visible; /* the block itself is hidden while it loads */
+          background: var(--chess-empty-board);
+          content: "";
+        }
+
+        [data-field="data"] { display: none; }
+      }
+    }
+
+    @media (max-width: 24.5rem) { --found-room: 9.75rem; }
+
+    @media (min-width: 44rem) {
+      --board: 25rem;
+      --below: 0;
+
+      .chess-follow-stage { grid-template: auto 1fr / var(--board) 1fr; gap: 1rem 1.75rem; }
+      .chess-follow-board { grid-row: 1 / 3; }
+      .chess-found p { margin-bottom: 0.75rem; }
+      .chess-cost strong { display: block; font-size: 2.75rem; }
+      .chess-follow-controls { align-self: end; grid-template-columns: 1fr; }
+    }
+  }
+}

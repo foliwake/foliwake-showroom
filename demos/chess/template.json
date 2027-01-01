@@ -1,6 +1,7 @@
 {
   "leaveOut": [
-    "content/showroom.md"
+    "content/showroom.md",
+    "content/showroom-how-this-is-made.md"
   ],
   "note": "The board needs the games of January 2013, a file of 31 MB that is not in Git. HOW-IT-IS-MADE.md, sections 4 to 6, says how to build and link it."
 }
