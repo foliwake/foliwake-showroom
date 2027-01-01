@@ -10,7 +10,6 @@
     "dev": "foliwake dev --watch",
     "test": "node --test \"tests/*.test.mjs\"",
     "crawl": "node tools/crawl.mjs",
-    "guide": "node tools/guide.mjs",
     "drawings": "sh tools/drawings.sh"
   },
   "engines": {

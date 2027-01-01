@@ -7,7 +7,7 @@ Small sites made with [Foliwake](https://foliwake.org), to open, read and copy:
 | --- | --- | --- |
 | [Every Opening](https://showroom.foliwake.org/chess) | How to publish a file that is too big for Git: a chess board that reads small pieces of one file of 2 GB | [Guide](demos/chess/HOW-IT-IS-MADE.md) |
 | [Australia](https://showroom.foliwake.org/australia) | A story with a map that follows the years, and a voice that reads it | [Guide](demos/australia/HOW-IT-IS-MADE.md) |
-| [Kitchen Notes](https://showroom.foliwake.org/kitchen-notes) | Ten recipes on one time scale | [Guide](demos/kitchen-notes/HOW-IT-IS-MADE.md) |
+| [Kitchen Notes](https://showroom.foliwake.org/kitchen-notes) | Ten recipes on one time scale | [First steps](https://showroom.foliwake.org/kitchen-notes/how-this-is-made), [guide](demos/kitchen-notes/HOW-IT-IS-MADE.md) |
 | [Halfpenny Coffee](https://cafe.showroom.foliwake.org/) | The site of a café that does not exist, made of eight plain blocks. A repository of its own, [foliwake/foliwake-cafe](https://github.com/foliwake/foliwake-cafe): copy it with `git clone` or `npx degit foliwake/foliwake-cafe my-cafe`, not with `--template` | [Guide](https://github.com/foliwake/foliwake-cafe/blob/main/HOW-IT-IS-MADE.md) |
 
 No demo has a database or an API behind it: pages and data are prepared files in an S3-compatible bucket, published
@@ -45,7 +45,7 @@ a site of its own, and the home page only links to it.
 | `content/frame/` | The header of the home page, the same as on foliwake.org, the footer, and one header for each demo with the way back |
 | `components/showroom-demo/`, `templates/home/`, `collections/demo.json` | The code of the home page |
 | `content/data/demo.json` | The table of the demos and their guides, which the home page links |
-| `components/guide-contents/` | The contents beside each guide. Written here and copied into every demo |
+| `components/guide-contents/` | The contents beside a guide. Written here and copied into every demo except Kitchen Notes, whose page "How this is made" is a short tutorial |
 | The other files in `components/`, `templates/`, `models/`, `collections/`, `content/data/` | Copies from the demos |
 | `styles/`, `scripts/`, `access.yaml` | The frame that all demos share |
 | `foliwake.config.json` | The sources: which folder fills which section, and the addresses of its pages |

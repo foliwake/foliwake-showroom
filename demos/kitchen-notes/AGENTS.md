@@ -10,7 +10,7 @@ Stop and report when a result is different.
 | `npm test` | `pass 13`, `fail 0` |
 | `npm run check` | `0 errors, 0 warnings` |
 | `foliwake dev --port 3000` (keep it running) | `content OK, no diagnostics` |
-| `node tools/crawl.mjs http://127.0.0.1:3000 12` | `12 pages, 41 addresses, 0 problems` |
+| `node tools/crawl.mjs http://127.0.0.1:3000 12` | `12 pages, 45 addresses, 0 problems` |
 
 ## Change a recipe
 
@@ -24,7 +24,8 @@ Stop and report when a result is different.
 1. Create `content/<name>.md` with a new `id` that starts with `kitchen-`. Do not write a `path`.
 2. Add a row for `<name>` to `content/data/kitchen.json`: its `id`, `label` and `href` (`/<name>`).
 3. Link to it as `[text](kitchen:<name>)`. Never write an address such as `/flatbread`: it breaks in the showroom.
-4. Raise the expected number of pages: `pages` in `package.json`, here, and in `HOW-IT-IS-MADE.md`. In the showroom's
+4. Raise the expected number of pages: `pages` in `package.json`, here, and in `HOW-IT-IS-MADE.md`. Raise the number
+   in "Publish 14 pages" in `content/how-this-is-made.md` too: it counts the header and the footer, and a test checks it. In the showroom's
    repository, raise `pages` in the top `package.json` too.
 
 ## Publish on a local server
@@ -43,9 +44,9 @@ and `foliwake publish` needs `--yes --with-code` when the preview has new code.
 ## Do not
 
 - In the showroom's repository, do not edit the shared files here (`styles/styles.css`, `scripts/components.js`,
-  `components/guide-contents/`, `tools/crawl.mjs`, `tools/guide.mjs`, `tools/media-links.mjs`, `access.yaml`,
-  `jsconfig.json`, `.gitignore`, `LICENSE`). Edit the ones at the top and run `npm run copies` there. The same command
+  `tools/crawl.mjs`, `tools/media-links.mjs`, `access.yaml`, `jsconfig.json`, `.gitignore`, `LICENSE`). Edit the ones at the top and run `npm run copies` there. The same command
   copies the blocks of this folder to the top.
-- Do not edit `content/how-this-is-made.md`: edit `HOW-IT-IS-MADE.md` and run `npm run guide`.
+- Do not copy `HOW-IT-IS-MADE.md` into `content/how-this-is-made.md`. The page is a short tutorial for a first visit:
+  eight steps, one idea in each, and no tests, versions or limits.
 - Do not publish, roll back or delete on a server unless the person who asked you said so.
 - Do not commit keys, tokens or the folder `.foliwake/`.
