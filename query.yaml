@@ -1,9 +1,7 @@
 version: 1
-# The pages for search engines: /sitemap.xml lists what this index lists. The header and the footer are never in it.
+# The list of all pages, at /query-index.json.
 indices:
   pages:
     include: ["/**"]
     target: /query-index.json
     properties: [title, description]
-sitemap:
-  source: pages

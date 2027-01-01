@@ -5,7 +5,7 @@
   "description": "The site showroom.foliwake.org: the home page and every demo.",
   "license": "Apache-2.0",
   "scripts": {
-    "check": "npx @foliwake/site-check@0.14.1",
+    "check": "npx @foliwake/site-check@0.32.0",
     "check:all": "sh tools/check-all.sh",
     "copies": "node tools/copies.mjs",
     "crawl": "node tools/crawl.mjs",

@@ -1,4 +1,6 @@
 version: 1
+# /sitemap.xml lists every live page that anybody may read, without the header and the footer.
+sitemap: true
 delivery:
   # Live pages load scripts, styles and images from their own host only. It holds for every demo.
   csp: strict
