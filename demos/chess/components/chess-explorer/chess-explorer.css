@@ -28,6 +28,29 @@
 
     .chess-stage > * { min-width: 0; }
 
+    /* An empty board, and room for the first list, until they arrive, so that the page below does not jump. The heights
+       are those of the first position; without scripts, or when the block fails, nothing is kept free. */
+    --chess-room: 103rem;
+
+    @media (scripting: enabled) {
+      &:not([data-component-status="error"], :has(.chess-stage))::before {
+        --board: min(100%, calc(100vh - 9rem), 36rem);
+        display: block;
+        width: var(--board);
+        aspect-ratio: 1;
+        margin-bottom: calc(var(--chess-room) + 3rem - var(--board));
+        border-radius: 4px;
+        visibility: visible; /* the block itself is hidden while it loads */
+        background: repeating-conic-gradient(var(--chess-dark) 0 25%, var(--chess-light) 0 50%) 0 0 / 25% 25%;
+        content: "";
+      }
+    }
+
+    .chess-stage:is(:empty, :has([aria-busy="true"])):not(:has(.chess-moves)) {
+      min-height: var(--chess-room);
+      align-content: start;
+    }
+
     /* The board */
 
     .chess-play { width: min(100%, calc(100vh - 9rem), 36rem); container-type: inline-size; }
@@ -172,10 +195,12 @@
     .chess-promotion form p { flex-basis: 100%; margin: 0; }
 
     @media (min-width: 34rem) {
+      --chess-room: 87rem;
       [data-field="openings"] { grid-template-columns: 1fr 1fr; }
     }
 
     @media (min-width: 60rem) {
+      --chess-room: 48rem;
       .chess-stage { grid-template-columns: minmax(0, 36rem) minmax(0, 1fr); }
       .chess-holdings { grid-column: 1 / -1; }
       [data-field="openings"] { grid-template-columns: repeat(3, 1fr); }
