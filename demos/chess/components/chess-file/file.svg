@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 170">
+  <style>
+    .paper { fill: #fbfaff; stroke: #574b69; stroke-width: 2; }
+    .part { fill: #d5cee2; }
+    .read { fill: #f2a516; stroke: #5c3700; stroke-width: 2; }
+    .way { fill: none; stroke: #a05cc0; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .number { fill: #a05cc0; }
+    text { fill: #fff; font: 700 20px sans-serif; text-anchor: middle; }
+  </style>
+  <rect class="paper" x="2" y="56" width="636" height="112" rx="6"/>
+  <path class="paper" d="M86 56v112M222 56v112"/>
+  <rect class="read" x="14" y="69" width="60" height="86" rx="4"/>
+  <rect class="part" x="98" y="69" width="20" height="24" rx="3"/>
+  <rect class="part" x="129" y="69" width="20" height="24" rx="3"/>
+  <rect class="read" x="160" y="69" width="20" height="24" rx="3"/>
+  <rect class="part" x="191" y="69" width="20" height="24" rx="3"/>
+  <rect class="part" x="98" y="100" width="20" height="24" rx="3"/>
+  <rect class="part" x="129" y="100" width="20" height="24" rx="3"/>
+  <rect class="part" x="160" y="100" width="20" height="24" rx="3"/>
+  <rect class="part" x="191" y="100" width="20" height="24" rx="3"/>
+  <rect class="part" x="98" y="131" width="20" height="24" rx="3"/>
+  <rect class="part" x="129" y="131" width="20" height="24" rx="3"/>
+  <rect class="part" x="160" y="131" width="20" height="24" rx="3"/>
+  <rect class="part" x="191" y="131" width="20" height="24" rx="3"/>
+  <rect class="part" x="234" y="69" width="20" height="24" rx="3"/>
+  <rect class="part" x="265" y="69" width="20" height="24" rx="3"/>
+  <rect class="part" x="296" y="69" width="20" height="24" rx="3"/>
+  <rect class="part" x="327" y="69" width="20" height="24" rx="3"/>
+  <rect class="part" x="358" y="69" width="20" height="24" rx="3"/>
+  <rect class="part" x="389" y="69" width="20" height="24" rx="3"/>
+  <rect class="part" x="420" y="69" width="20" height="24" rx="3"/>
+  <rect class="part" x="451" y="69" width="20" height="24" rx="3"/>
+  <rect class="read" x="482" y="69" width="20" height="24" rx="3"/>
+  <rect class="part" x="513" y="69" width="20" height="24" rx="3"/>
+  <rect class="part" x="544" y="69" width="20" height="24" rx="3"/>
+  <rect class="part" x="575" y="69" width="20" height="24" rx="3"/>
+  <rect class="part" x="606" y="69" width="20" height="24" rx="3"/>
+  <rect class="part" x="234" y="100" width="20" height="24" rx="3"/>
+  <rect class="part" x="265" y="100" width="20" height="24" rx="3"/>
+  <rect class="part" x="296" y="100" width="20" height="24" rx="3"/>
+  <rect class="part" x="327" y="100" width="20" height="24" rx="3"/>
+  <rect class="part" x="358" y="100" width="20" height="24" rx="3"/>
+  <rect class="part" x="389" y="100" width="20" height="24" rx="3"/>
+  <rect class="part" x="420" y="100" width="20" height="24" rx="3"/>
+  <rect class="part" x="451" y="100" width="20" height="24" rx="3"/>
+  <rect class="part" x="482" y="100" width="20" height="24" rx="3"/>
+  <rect class="part" x="513" y="100" width="20" height="24" rx="3"/>
+  <rect class="part" x="544" y="100" width="20" height="24" rx="3"/>
+  <rect class="part" x="575" y="100" width="20" height="24" rx="3"/>
+  <rect class="part" x="606" y="100" width="20" height="24" rx="3"/>
+  <rect class="part" x="234" y="131" width="20" height="24" rx="3"/>
+  <rect class="part" x="265" y="131" width="20" height="24" rx="3"/>
+  <rect class="part" x="296" y="131" width="20" height="24" rx="3"/>
+  <rect class="part" x="327" y="131" width="20" height="24" rx="3"/>
+  <rect class="part" x="358" y="131" width="20" height="24" rx="3"/>
+  <rect class="part" x="389" y="131" width="20" height="24" rx="3"/>
+  <rect class="part" x="420" y="131" width="20" height="24" rx="3"/>
+  <rect class="part" x="451" y="131" width="20" height="24" rx="3"/>
+  <rect class="part" x="482" y="131" width="20" height="24" rx="3"/>
+  <rect class="part" x="513" y="131" width="20" height="24" rx="3"/>
+  <rect class="part" x="544" y="131" width="20" height="24" rx="3"/>
+  <rect class="part" x="575" y="131" width="20" height="24" rx="3"/>
+  <rect class="part" x="606" y="131" width="20" height="24" rx="3"/>
+  <path class="way" d="M61 20h92m34 0h288"/>
+  <path class="way" d="M44 37v25m-7-8 7 8 7-8"/>
+  <circle class="number" cx="44" cy="20" r="17"/>
+  <text x="44" y="27">1</text>
+  <path class="way" d="M170 37v25m-7-8 7 8 7-8"/>
+  <circle class="number" cx="170" cy="20" r="17"/>
+  <text x="170" y="27">2</text>
+  <path class="way" d="M492 37v25m-7-8 7 8 7-8"/>
+  <circle class="number" cx="492" cy="20" r="17"/>
+  <text x="492" y="27">3</text>
+</svg>

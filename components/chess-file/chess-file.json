@@ -1,0 +1,21 @@
+{
+  "$schema": "../../.foliwake/schemas/block-1.schema.json",
+  "label": {
+    "en": "The parts of an indexed file"
+  },
+  "description": {
+    "en": "A drawing of the data file with the three parts that one lookup reads, marked 1, 2 and 3, and a line for each number."
+  },
+  "fields": [
+    {
+      "name": "parts",
+      "type": "list",
+      "label": {
+        "en": "The three parts"
+      },
+      "help": {
+        "en": "Three lines, shown with the numbers 1, 2 and 3: the start of the file, an index page and a block."
+      }
+    }
+  ]
+}

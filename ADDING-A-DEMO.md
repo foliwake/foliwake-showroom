@@ -39,7 +39,8 @@ demos/<demo>/
 - **A block imports** only `@foliwake/block-kit` and files of blocks with the same code name.
 - **`package.json`** has the scripts `check` and `test`, and `"pages"`: the number of pages the link checker must find.
 - **`content/how-this-is-made.md`** is written from `HOW-IT-IS-MADE.md` by `npm run guide`, which adds the list of the
-  sections and their anchors. A test of the demo compares them.
+  sections and their anchors. A demo that explains itself better in a few words has a `PAGE.md`: then the page is written
+  from it, and the guide is read on GitHub, as in Every Opening. A test of the demo compares them.
 - **`DATA-LICENSE`** holds the full text of CC0 1.0 for our own texts and drawings, below one sentence that names what
   it covers. Copy it from Kitchen Notes and change that sentence. Then list every third-party item that it does not
   cover, with its source and licence: data (OpenStreetMap, Natural Earth, Lichess), pictures and fonts. They keep their
@@ -111,7 +112,8 @@ Then change, in the demo: section 4 of its guide and its README, which begin wit
      `showroom.md` out (`template.json`). The demo's own `mappings` ignore `showroom.md`, so `foliwake page check` in
      the demo's folder does not read the data of the showroom. The two need different ids, because a sync compares
      ignored pages too. Every Opening and Australia do this, and a test checks that the two pages differ in the id and
-     in what belongs to files of the media catalog only.
+     in what belongs to files of the media catalog only. With a `PAGE.md`, `npm run guide` also writes
+     `content/showroom-how-this-is-made.md` with the link of `showroom.md`, and it needs the same rules as `showroom.md`.
 2. **`content/frame/<demo>.md`**: copy `content/frame/kitchen-notes.md`; a new `id`, `path`, title and three links.
 3. **`content/data/demo.json`**: two rows, `<demo>` and `<demo>-guide`.
 4. **`content/index.md`**: its entry (section 5), and a picture of the demo's first page, a PNG of 1440 × 1260 pixels.

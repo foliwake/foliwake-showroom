@@ -1,0 +1,54 @@
+{
+  "$schema": "../../.foliwake/schemas/block-1.schema.json",
+  "label": {
+    "en": "Follow a move"
+  },
+  "description": {
+    "en": "A small chess board that says how many bytes of the data file were read for each position, and in how many requests. The file is one indexed file (.fwix) that the block links. The site must allow the kind: \"files\": {\"allow\": [\"indexed\"]}."
+  },
+  "fields": [
+    {
+      "name": "data",
+      "type": "text",
+      "label": {
+        "en": "Data file"
+      },
+      "help": {
+        "en": "One link to the .fwix file. The month in its name is shown: openings-2013-01.fwix."
+      }
+    }
+  ],
+  "ui": {
+    "en": {
+      "board": "Chess board. Arrow keys move between squares, Enter picks a piece up and puts it down.",
+      "canMoveHere": "can move here",
+      "emptySquare": "empty",
+      "white": "White",
+      "black": "Black",
+      "p": "Pawn",
+      "n": "Knight",
+      "b": "Bishop",
+      "r": "Rook",
+      "q": "Queen",
+      "k": "King",
+      "promotion": "The pawn becomes a",
+      "requests": "read in {requests} requests",
+      "oneRequest": "read in 1 request",
+      "nothing": "0 kB",
+      "soFar": "So far {read} of {size}, in {requests} requests.",
+      "start": "{count} games of {month} started here. The thickest arrow is the most popular move, {move}.",
+      "games": "{count} games went on from here. The thickest arrow is the most popular reply, {move}.",
+      "oneGame": "One game went on from here, with {move}.",
+      "loading": "Reading the games…",
+      "empty": "No game of {month} went on from here. Take a move back to see the numbers again.",
+      "isMate": "Checkmate. The game is over.",
+      "isDraw": "The game is over: a draw.",
+      "noFile": "The file of games is not here, so there are no numbers. The board works without them.",
+      "offline": "No connection, so the numbers cannot be read. They come back with the connection.",
+      "unavailable": "The numbers cannot be read right now. Reload the page to try again.",
+      "play": "Play {move}",
+      "noPlay": "No move to play",
+      "back": "Take back"
+    }
+  }
+}

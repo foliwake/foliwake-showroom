@@ -331,7 +331,7 @@ foliwake migration commit --expect sr_…@cd_… --site showroom --server $SERVE
 ```
 
 **A new month of Every Opening.** Send the file first, under a name of its own (step 6), and then the new link in
-`demos/chess/content/showroom.md` to `main`. Then publish `chess` and `home` as above.
+`demos/chess/content/showroom.md` to `main`, after `npm run guide` in `demos/chess`. Then publish `chess` and `home` as above.
 
 **A chapter of Australia recorded again.** Send the file to its name with `--update` first, then the new text with
 `voice/records/` to `main`, and publish `australia`. The live page keeps the older version until then, and a rollback

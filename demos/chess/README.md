@@ -17,6 +17,8 @@ The data file is not in Git, and without it the board has no numbers. Sections 4
 and show it. Then `npx foliwake@0.28.0 dev --watch` shows the board at `http://127.0.0.1:3000/`.
 
 - [HOW-IT-IS-MADE.md](HOW-IT-IS-MADE.md): from an empty folder to the published page, a second month, and one step back.
+- [PAGE.md](PAGE.md): the text of the page
+  [How this is made](https://showroom.foliwake.org/chess/how-this-is-made), for developers: what the board requests, and what runs on the server.
 - [AGENTS.md](AGENTS.md): the same steps as instructions an AI agent can check.
 - [DATA-SOURCES.md](DATA-SOURCES.md): where the games come from, and the licences of everything used.
 

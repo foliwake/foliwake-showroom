@@ -1,0 +1,17 @@
+/* The file as a drawing, and what the browser reads of it. The numbers in the drawing are those of the list. */
+
+@layer blocks {
+  [data-component="chess-file"] {
+    margin-block: 1.25rem;
+
+    &::before {
+      display: block;
+      aspect-ratio: 640 / 170;
+      background: url("./file.svg") center / contain no-repeat;
+      content: "";
+    }
+
+    ul { margin-top: 0.75rem; padding-inline-start: 1.5rem; list-style: decimal; }
+    li::marker { font-weight: 700; }
+  }
+}

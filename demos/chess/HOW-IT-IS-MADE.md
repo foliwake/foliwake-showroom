@@ -1,11 +1,3 @@
----
-id: chess-how-this-is-made
-title: How this is made
-description: Publish a data file that is too big for Git, know which version of it a page uses, and read single records of it in the browser.
-template: chess
-authoring: blocks-v3
----
-
 # How Every Opening is made
 
 This guide uses a small file on purpose. 31 MB builds in half a minute and needs nothing but your own computer. Real data is often much larger: [the live demo](https://showroom.foliwake.org/chess) answers from one file of 2 GB, with ten million games. You will use the same commands and the same code. What changes is the size of the file and where your server keeps it.
@@ -36,16 +28,18 @@ On the way you build a chess board that shows what people played in the same pos
 | Path | What it is |
 | --- | --- |
 | `content/` | The pages. `index.md` links the data file and lists the openings to try |
-| `content/showroom.md` | The same first page with the link to January 2017. Only the showroom uses it; your copy does not have it |
+| `content/showroom.md`, `content/showroom-how-this-is-made.md` | The same two pages with the link to January 2017. Only the showroom uses them; your copy does not have them |
+| `PAGE.md`, `tools/guide.mjs` | The text of the page "How this is made", and the script that writes the page from it: `npm run guide` |
 | `content/data/` | The data file, once you have built it, and two tables |
-| `components/chess-explorer/` | The one block: its fields, styles and scripts |
-| `components/chess-explorer/vendor/` | Two packages that the block uses: the rules of chess, and the reader of the data file |
-| `templates/chess/` | The look of the pages |
+| `components/chess-explorer/` | The block of the first page: its fields, styles and scripts |
+| `components/chess-follow/`, `components/chess-file/` | The two blocks of "How this is made": the small board with the cost of each position, and the drawing of the file |
+| `components/chess-explorer/vendor/` | Two packages that the blocks use: the rules of chess, and the reader of the data file |
+| `templates/chess/` | The look of the pages, and of the board that the blocks share |
 | `content/data/chess.json`, `content/data/openings.json`, `models/`, `collections/` | Two tables: the pages, with the name and address of each, and the openings of the list, with their ECO codes |
 | `pipeline/` | The builder of the data file, in Python, with its last step in JavaScript |
 | `tests/` | Tests of the scripts, of the builder, and that the parts of the folder agree |
 | `tools/` | A link checker, and the script that writes `vendor/` |
-| `components/guide-contents/`, `tools/guide.mjs` | The contents beside this guide, and the script that writes this page from `HOW-IT-IS-MADE.md` |
+| `components/guide-contents/` | A list of contents for a long guide. All demos have it; this one does not use it |
 | `styles/styles.css`, `scripts/components.js` | The frame that all demos share, and the loader that starts the blocks |
 | `foliwake.config.json`, `site.yaml`, `access.yaml` | Settings: which files a page may link, the addresses of the pages, the header and the footer |
 
@@ -132,7 +126,8 @@ so for now link the file in your folder. In `content/index.md`, write:
 [Games of January 2013](./data/openings-2013-01.fwix)
 ```
 
-in place of `[Games of January 2013](asset:chess/openings-2013-01)`. A file beside the page may be linked because of the
+in place of `[Games of January 2013](asset:chess/openings-2013-01)`, and run `npm run guide`, which takes the link over
+into the second page, `content/how-this-is-made.md`. A file beside the page may be linked because of the
 setting `"files": { "allow": ["indexed"] }` in `foliwake.config.json`. Then:
 
 ```sh
@@ -150,7 +145,7 @@ In a second terminal, in the same folder:
 node tools/crawl.mjs http://127.0.0.1:3000 2
 ```
 
-It follows every link and must end with `2 pages, 10 addresses, 0 problems`. One of the addresses is the script that reloads the page after a change; without `--watch` there are 9. Stop `foliwake dev` with Ctrl+C.
+It follows every link and must end with `2 pages, 11 addresses, 0 problems`. One of the addresses is the script that reloads the page after a change; without `--watch` there are 10. Stop `foliwake dev` with Ctrl+C.
 
 Nothing has been uploaded yet: this server reads the file from your folder. It does so up to 64 MiB; a larger file has
 to be in Media.
@@ -216,7 +211,7 @@ chess/openings-2013-01  indexed  fwix 30.0 MB  v1
 ## 7. The name in the page <!-- #pointers -->
 
 **The page links the name, not a file.** If you changed the link in `content/index.md` in section 5, change it back now:
-`git checkout content/index.md`. It is the line that `asset add` has printed:
+`git checkout content/index.md content/how-this-is-made.md`. It is the line that `asset add` has printed:
 
 ```md
 [Games of January 2013](asset:chess/openings-2013-01)
@@ -297,7 +292,7 @@ openings-2013-01.fwix, 31,468,838 bytes
 
 The index of this file fits into the first 64 KiB. The file of 2 GB has 182,768 blocks, and its index has two levels: a short one in front that leads to 112 pages of about 15 kB, and one of these leads to the block. So a lookup there takes one request more.
 
-**The four steps.** This is the code of the block `components/chess-explorer/`, without what draws the board.
+**The four steps.** This is the code of the block `components/chess-explorer/`, which the board of "How this is made" uses too, without what draws the board.
 
 1. **Find the link.** The page that the server sends holds the link of section 7, but its address is now made of the
    hash of the file, `/media/c369cd36…565a8.fwix`. In `foliwake dev` it has another form. The name and the kind of the
@@ -407,7 +402,7 @@ Change the link in `content/index.md`:
 [Games of February 2013](asset:chess/openings-2013-02)
 ```
 
-Then the same three steps as before: file, commit, page.
+Run `npm run guide`, which takes the link over into "How this is made". Then the same three steps as before: file, commit, page.
 
 ```sh
 foliwake asset add content/data/openings-2013-02.fwix --as chess/openings-2013-02 \
@@ -418,7 +413,7 @@ foliwake preview
 foliwake publish
 ```
 
-`publish` lists one page. It now begins with 123,961 games of February 2013. No code was changed: the script takes the
+`publish` lists two pages. The board now begins with 123,961 games of February 2013. No code was changed: the script takes the
 month from the name, and every other number from the file.
 
 February has a name of its own, because January is not wrong now and another page may show it. When you build the
@@ -520,7 +515,8 @@ file then needs the bucket of section 6. A builder of your own, for records that
   blocks cannot read collections yet, so it keeps reading the names and moves from the list.
 - **Another look.** Colours and fonts are at the top of `templates/chess/chess.css`, and the pieces are in `components/chess-explorer/pieces.js`.
 - **Other words.** All words of the board are in `components/chess-explorer/chess-explorer.json`.
-- **This guide.** Edit `HOW-IT-IS-MADE.md` and run `npm run guide`, which writes the page you are reading from it.
+- **The page "How this is made".** Edit `PAGE.md` and run `npm run guide`. It writes `content/how-this-is-made.md` and
+  takes the link to the data file from `content/index.md`, so run it again after every change of that link.
 
 When you are done, remove the server and everything on it:
 
@@ -552,10 +548,11 @@ The builder works in three steps:
 | Data file | 31,468,838 bytes | 32,038,769 bytes |
 | Time to build, 9 workers | 35 s | 33 s |
 
-**How the page draws it.** `lookup.js` reads the moves from the address, such as `#moves=e4.c5`, and `line.js` plays them with the rules of `vendor/chess.js`. The address is the only memory of the page. That is why a link reopens a position, and why the Back button of the browser takes a move back. `answer.js` turns the record into rows, and `explorer-view.js` draws the board, the list and the line below the board from its parts. `player.js` and `dragging.js` turn clicks, keys and dragging into the next address.
+**How the page draws it.** `lookup.js` reads the moves from the address, such as `#moves=e4.c5`, and `line.js` plays them with the rules of `vendor/chess.js`. The address is the only memory of the page. That is why a link reopens a position, and why the Back button of the browser takes a move back. `answer.js` turns the record into rows, and `explorer-view.js` draws the list and the line below the board. `playing.js` holds the board one can play on, which "How this is made" uses too. `player.js` and `dragging.js` turn clicks, keys and dragging into the next address.
 
-**In the showroom** the same pages live below `/chess`, and `content/showroom.md` takes the place of `index.md`. The two
-differ in their ids and in the link to the data: here `asset:chess/openings-2013-01`, there
+**In the showroom** the same pages live below `/chess`, and `content/showroom.md` takes the place of `index.md`,
+`content/showroom-how-this-is-made.md` that of `how-this-is-made.md`. They differ in their ids and in the link to the
+data: here `asset:chess/openings-2013-01`, there
 `asset:chess/openings-2017-01`. The showroom has address rules of its own for this folder, and a header with the way
 back.
 
