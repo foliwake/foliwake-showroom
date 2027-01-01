@@ -12,6 +12,7 @@
     --color-code: #e6edf6;
     --kitchen-work: #1d3f94;
     --kitchen-wait: #f2c230;
+    --kitchen-rim: #1d3f94;
     --kitchen-speckle: transparent;
     --font-body: Seravek, "Gill Sans Nova", Ubuntu, Calibri, "DejaVu Sans", source-sans-pro, sans-serif;
     --font-heading: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Hiragino Maru Gothic ProN",
@@ -52,10 +53,60 @@
   h1, h2, h3 { font-weight: 700; }
   h1 + p { max-width: 34rem; font-size: 1.25rem; line-height: 1.5; color: var(--color-muted); }
 
-  /* The guide: one readable column. */
   main > section { max-width: var(--text-width); }
   main > section:has([data-component="kitchen-shelf"]) { max-width: none; }
   main > section h2 { margin-top: 2.5rem; }
+
+  /* The first steps ("How this is made"): one column in the middle, and a plate with a number for each step. */
+  main:has(> [data-section-style="step"]) {
+    counter-reset: first-steps;
+
+    & > section { width: 100%; max-width: 44rem; margin-inline: auto; }
+    & > section + section { margin-top: clamp(4.5rem, 12vw, 7.5rem); }
+    & h1 + p { max-width: 38rem; }
+    & h2 { margin: 0 0 1rem; font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem); line-height: 1.15; }
+    & p:has(> img) { margin-block: 2rem; }
+
+    & img {
+      width: 100%;
+      border: 2px solid var(--color-border);
+      border-radius: 1.25rem;
+    }
+
+    & blockquote {
+      margin: 0 0 1rem;
+      padding-inline-start: 1.25rem;
+      border-inline-start: 4px solid var(--kitchen-wait);
+      font-size: 1.25rem;
+    }
+
+    & blockquote p { margin: 0; }
+  }
+
+  [data-section-style="step"] > h2::before {
+    display: grid;
+    place-content: center;
+    width: 4rem;
+    height: 4rem;
+    margin-bottom: 1.25rem;
+    border: 5px solid var(--kitchen-rim);
+    border-radius: 50%;
+    background: var(--color-surface);
+    font-size: 1.75rem;
+    line-height: 1;
+    color: var(--color-accent);
+    counter-increment: first-steps;
+    content: counter(first-steps);
+  }
+
+  [data-section-style="learned"] {
+    padding-top: clamp(3rem, 8vw, 4.5rem);
+    border-top: 2px solid var(--color-border);
+
+    & ul { margin-bottom: 2rem; padding-inline-start: 1.25rem; font-size: 1.25rem; }
+    & li { margin-bottom: 0.5rem; }
+    & li::marker { color: var(--kitchen-wait); }
+  }
 
   /* A recipe: the title beside its plate, then ingredients beside the method. */
   main:has([data-component="kitchen-ingredients"]) {

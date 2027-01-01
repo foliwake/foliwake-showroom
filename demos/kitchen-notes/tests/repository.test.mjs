@@ -3,8 +3,6 @@ import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { guidePage } from '../tools/guide.mjs';
-
 const MAX_COLUMNS = 120;
 const FROM_CREATE_FOLIWAKE = 'scripts/components.js'; // the block loader, kept as `foliwake create` wrote it
 const CODE_FOLDERS = ['components', 'scripts', 'styles', 'templates', 'tests', 'tools'];
@@ -59,8 +57,14 @@ test('every recipe writes "Servings: 4" and "Name: amount", as the labels of kit
   }
 });
 
-test('the guide on the site is HOW-IT-IS-MADE.md', () => {
-  assert.equal(read('content/how-this-is-made.md'), guidePage(read('HOW-IT-IS-MADE.md')), 'run: npm run guide');
+test('the first steps name a sentence of the soup and the number of pages that the dashboard shows', () => {
+  const steps = read('content/how-this-is-made.md');
+  const [, sentence] = /^> (.+)$/m.exec(steps);
+  assert.ok(read('content/lentil-soup.md').includes(sentence), sentence);
+  const named = [...steps.matchAll(/Publish (\d+) pages/g)].map((match) => Number(match[1]));
+  const published = pageNames.length + NOT_LINKED.length;
+  assert.ok(named.length > 0);
+  assert.deepEqual(named, named.map(() => published));
 });
 
 test(`code lines have at most ${MAX_COLUMNS} columns`, () => {

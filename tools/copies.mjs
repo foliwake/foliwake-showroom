@@ -22,10 +22,15 @@ const HOME = 'home'; // the source of content/ in foliwake.config.json
 const SHARED = [
   '.gitignore', 'LICENSE', 'access.yaml', 'jsconfig.json',
   'scripts/components.js', 'styles/styles.css',
-  ...['crawl', 'guide', 'media-links'].map((name) => `tools/${name}.mjs`),
+  'tools/crawl.mjs', 'tools/media-links.mjs',
+];
+/** For the demos whose page "How this is made" is written from HOW-IT-IS-MADE.md. */
+const GUIDE = [
+  'tools/guide.mjs',
   ...['css', 'example.md', 'js', 'json'].map((ending) => `components/guide-contents/guide-contents.${ending}`),
   'components/guide-contents/code-blocks.js', 'components/guide-contents/code-tokens.js',
 ];
+const WITH_TUTORIAL = ['kitchen-notes']; // that page is a short tutorial, written by hand
 
 const inRoot = (file) => path.join(ROOT, file);
 const readJson = (file) => JSON.parse(readFileSync(inRoot(file), 'utf8'));
@@ -75,7 +80,7 @@ function collectionCopies(demo, source) {
 function codeCopies(demo) {
   const toRoot = (source) => path.relative(`demos/${demo}`, source);
   const own = CODE_FOLDERS.flatMap((folder) => filesIn(`demos/${demo}/${folder}`))
-    .filter((source) => !SHARED.includes(toRoot(source)));
+    .filter((source) => ![...SHARED, ...GUIDE].includes(toRoot(source)));
   return own.flatMap((source) => {
     const target = toRoot(source);
     if (/^collections\/[^/]+\.json$/.test(target)) return collectionCopies(demo, source);
@@ -96,7 +101,8 @@ function oneEach(copies) {
 }
 
 function sharedCopies(demo) {
-  return SHARED.map((source) => ({ source, target: `demos/${demo}/${source}`, bytes: readFileSync(inRoot(source)) }));
+  const files = WITH_TUTORIAL.includes(demo) ? SHARED : [...SHARED, ...GUIDE];
+  return files.map((source) => ({ source, target: `demos/${demo}/${source}`, bytes: readFileSync(inRoot(source)) }));
 }
 
 function readIfPresent(file) {

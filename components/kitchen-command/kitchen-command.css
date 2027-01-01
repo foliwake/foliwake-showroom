@@ -1,0 +1,42 @@
+@layer blocks {
+  [data-component="kitchen-command"] {
+    position: relative;
+    min-height: 4rem;
+    margin-block: 1.5rem;
+    padding: 1.1rem 6.5rem 1.1rem 1.25rem; /* the button stands in the space at the end */
+    border: 2px solid var(--color-border);
+    border-radius: 1.25rem;
+    background: var(--color-surface);
+
+    & p { margin: 0; line-height: 1.6; }
+    & code { font-size: 1rem; overflow-wrap: normal; }
+    & code span { white-space: nowrap; }
+
+    & button {
+      position: absolute;
+      inset-block-start: 0.7rem;
+      inset-inline-end: 0.75rem;
+      min-width: 5rem;
+      min-height: 2.5rem;
+      padding: 0.3rem 0.6rem;
+      border: 2px solid var(--color-border);
+      border-radius: 0.75rem;
+      background: var(--color-page);
+      color: var(--color-accent);
+      font: 700 0.9375rem/1.2 var(--font-body);
+      cursor: pointer;
+    }
+
+    & button:hover { border-color: currentColor; }
+  }
+
+  /* On a phone a command needs the whole width: the button stands below it. */
+  @media (max-width: 36rem) {
+    [data-component="kitchen-command"] {
+      padding: 1rem 1rem 4rem;
+
+      & code { font-size: 0.9375rem; }
+      & button { inset-block: auto 0.7rem; }
+    }
+  }
+}
