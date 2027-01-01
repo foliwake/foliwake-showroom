@@ -11,7 +11,9 @@ cd my-kitchen
 npx foliwake@0.28.0 dev --watch        # http://127.0.0.1:3000/
 ```
 
-- [HOW-IT-IS-MADE.md](HOW-IT-IS-MADE.md): how to make a copy, change it, publish it, and take one step back.
+- [The first steps](https://showroom.foliwake.org/kitchen-notes/how-this-is-made): eight small steps, and you publish in
+  the dashboard. Start here.
+- [HOW-IT-IS-MADE.md](HOW-IT-IS-MADE.md): the full guide for developers, from a copy to publishing with commands.
 - [AGENTS.md](AGENTS.md): the same steps as instructions an AI agent can check.
 
 Code: Apache-2.0 ([LICENSE](LICENSE)). Recipes, texts and drawings: CC0 1.0

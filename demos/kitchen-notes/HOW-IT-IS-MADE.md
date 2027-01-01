@@ -8,11 +8,11 @@ authoring: blocks-v3
 
 # How Kitchen Notes is made
 
-Follow this guide from an empty folder, and you end with the same pages on a server on your own computer: published, changed, and taken one step back.
+Follow this guide from an empty folder, and you end with the same pages on a server on your own computer: published, changed, and taken one step back. It is the full guide for developers. The page [How this is made](https://showroom.foliwake.org/kitchen-notes/how-this-is-made) is the short one: eight steps, and you publish in the dashboard.
 
 ## 1. What you get
 
-- A cookbook of ten recipes, a list of them on one time scale, and this guide: 12 pages.
+- A cookbook of ten recipes, a list of them on one time scale, and a page with the first steps: 12 pages.
 - Every page is a Markdown file. The scripts add to pages that already work without them.
 - The author's cycle: change a file, look at a preview, publish exactly what you looked at. On your own copy, one command takes the change back.
 
@@ -23,11 +23,10 @@ What it does not do: there is no search, no form, no account for readers and no 
 | Path | What it is |
 | --- | --- |
 | `content/` | The pages, one Markdown file each, and their pictures. Authors work here. |
-| `components/kitchen-*/` | The four blocks: their fields, styles and scripts |
+| `components/kitchen-*/` | The five blocks: their fields, styles and scripts |
 | `templates/kitchen/` | The look of every page of this demo |
 | `content/data/kitchen.json` | The table of pages: the name of each page and its address. Authors work here too. |
 | `models/`, `collections/` | What the fields of the table are, and which file the collection reads |
-| `components/guide-contents/`, `tools/guide.mjs` | The contents beside this guide, and the script that writes this page from `HOW-IT-IS-MADE.md` |
 | `styles/styles.css` | The frame that all demos of the showroom share: header, footer, plain defaults |
 | `scripts/components.js` | The loader that starts the blocks, as `foliwake create` wrote it |
 | `drawings/` | The drawings as SVG. `npm run drawings` writes the pictures of `content/images/` |
@@ -73,7 +72,7 @@ The first time, `foliwake dev` downloads the engine: a Docker image of about 240
 node tools/crawl.mjs http://127.0.0.1:3000 12
 ```
 
-It follows every link and must end with `12 pages, 42 addresses, 0 problems`.
+It follows every link and must end with `12 pages, 45 addresses, 0 problems`.
 
 ## 5. Run it locally
 
@@ -87,7 +86,7 @@ The recipes and the drawings were made for this demo; nothing comes from another
 
 **How the files get to the site.** There is no separate upload. In section 9, `foliwake connect` sends the code of your last commit, and `foliwake preview` sends the pages and the pictures of `content/`. They end in the storage of your server: in this guide its own disk, a Docker volume; an S3-compatible bucket, when a server is installed with one. The commands are the same.
 
-The pictures in the folder take about 300 KB. Each drawing is written out at 720 pixels for its recipe and at 216 pixels for the list.
+The pictures in the folder take about 400 KB. Each drawing is written out at 720 pixels for its recipe and at 216 pixels for the list.
 
 ## 7. The Foliwake configuration
 
@@ -243,7 +242,7 @@ If nothing changed, `foliwake publish` says "Nothing to publish" and makes no re
   when they disagree.
 - **Another look.** Colours and fonts are at the top of `templates/kitchen/kitchen.css`.
 - **Photographs.** Put them next to the pages as JPEG, PNG or WebP; the engine makes smaller sizes. With photographs the history of your repository soon passes 512 KiB, and then the server no longer takes the code from your folder. Put the repository on GitHub or GitLab and give its address to `foliwake connect` in place of `none`.
-- **This guide.** Edit `HOW-IT-IS-MADE.md` and run `npm run guide`, which writes the page you are reading from it.
+- **The first steps.** They are an ordinary page, `content/how-this-is-made.md`. A test compares two of its details with the site: the sentence to change, and the number of pages to publish.
 
 When you are done, remove the server and everything on it:
 

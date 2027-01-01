@@ -40,7 +40,8 @@ demos/<demo>/
 - **`package.json`** has the scripts `check` and `test`, and `"pages"`: the number of pages the link checker must find.
 - **`content/how-this-is-made.md`** is written from `HOW-IT-IS-MADE.md` by `npm run guide`, which adds the list of the
   sections and their anchors. A demo that explains itself better in a few words has a `PAGE.md`: then the page is written
-  from it, and the guide is read on GitHub, as in Every Opening. A test of the demo compares them.
+  from it, and the guide is read on GitHub, as in Every Opening. A test of the demo compares them. Kitchen Notes is the
+  exception: its page is a short tutorial, written by hand, and `tools/copies.mjs` names it in `WITH_TUTORIAL`.
 - **`DATA-LICENSE`** holds the full text of CC0 1.0 for our own texts and drawings, below one sentence that names what
   it covers. Copy it from Kitchen Notes and change that sentence. Then list every third-party item that it does not
   cover, with its source and licence: data (OpenStreetMap, Natural Earth, Lichess), pictures and fonts. They keep their
@@ -75,7 +76,7 @@ demos/<demo>/
   named in a `.gitignore` of the demo. Where the names cannot be looked up, the link checker says "Not checked".
 - **The shared files** (`styles/styles.css`, `scripts/components.js`, `components/guide-contents/`, `tools/crawl.mjs`,
   `tools/guide.mjs`, `tools/media-links.mjs`, `access.yaml`, `jsconfig.json`, `.gitignore`, `LICENSE`) are written into
-  the folder by step 4. A different version in the demo is overwritten: put what the demo needs into its template, and
+  the folder by step 4. Kitchen Notes does not get the two that make a guide. A different version in the demo is overwritten: put what the demo needs into its template, and
   what it ignores into a second `.gitignore` in a folder below.
 
 ## 3. Bring it in
