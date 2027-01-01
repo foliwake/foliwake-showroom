@@ -40,6 +40,7 @@
         aspect-ratio: 1;
         margin-bottom: calc(var(--chess-room) + 3rem - var(--board));
         border-radius: 4px;
+        visibility: visible; /* the block itself is hidden while it loads */
         background: repeating-conic-gradient(var(--chess-dark) 0 25%, var(--chess-light) 0 50%) 0 0 / 25% 25%;
         content: "";
       }
